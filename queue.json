@@ -10,7 +10,10 @@
      "story": "2026-11-30/app_00_teaser_story.jpg",
      "caption": "Adalılar için, adada. 🏝️\nBülten, topluluk, vapur tarifeleri, ikinci el ilanlar ve yerel hizmetler. Hepsi tek uygulamada.\nÇok yakında. Haberdar olmak için bizi takip et. 🧡\n\n#adakolay #adalar #büyükada #heybeliada #burgazada #kınalıada #adalılar",
      "alt": "ada'kolay uygulamasının ana ekranı; bülten, tarifeler ve ilan kartları görünüyor.",
-     "status": "pending"
+     "status": "published",
+     "published_at": "2026-11-30T13:17:29+03:00",
+     "media_id": "18162584806504826",
+     "story_media_id": "17983164722915354"
     },
     {
      "id": "app_new_tarifeler_3adim",
@@ -71,7 +74,10 @@
      "story": "2026-11-30/pos_00_net_story.jpg",
      "caption": "İnternet gitti, satış devam. 🔌\nVeritabanı kasa bilgisayarında durur; bağlantı kesilse de satışa devam edersin. Günlük otomatik yedek de cabası.\nÜcretsiz deneme için DM. Kart bilgisi istenmez.\n\n#restoranprogramı #marketprogramı #kasayazılımı #pos #adakolay #kafe #işletme",
      "alt": "Üstü çizili wifi simgesi ve 'Satış devam ediyor' etiketi.",
-     "status": "pending"
+     "status": "published",
+     "published_at": "2026-11-30T13:17:29+03:00",
+     "media_id": "17937886770142323",
+     "story_media_id": "18075322355606178"
     },
     {
      "id": "pos_new_akis_carousel",
