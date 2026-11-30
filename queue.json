@@ -13,6 +13,14 @@
      "status": "pending"
     },
     {
+     "id": "app_new_tarifeler_3adim",
+     "post": "2026-11-30/new_app_tarifeler_3adim_post.jpg",
+     "story": "2026-11-30/new_app_tarifeler_3adim_story.jpg",
+     "caption": "Vapur saati 3 adımda. ⛴️\nTarifeler modülüyle kalkış ve varış iskelesini seç, en yakın seferleri gör.\nÇok yakında ada'kolay'da. 🧡\n\n#adakolay #vapur #adalarvapuru #şehirhatları #mavimarmara #adalar #büyükada",
+     "alt": "Tarifeler ekranından yakın plan: kalkış ve varış iskelesi seçimi ve üç adım listesi.",
+     "status": "pending"
+    },
+    {
      "id": "app_01_bulten",
      "post": "2026-11-30/app_01_bulten_post.jpg",
      "story": "2026-11-30/app_01_bulten_story.jpg",
@@ -63,6 +71,19 @@
      "story": "2026-11-30/pos_00_net_story.jpg",
      "caption": "İnternet gitti, satış devam. 🔌\nVeritabanı kasa bilgisayarında durur; bağlantı kesilse de satışa devam edersin. Günlük otomatik yedek de cabası.\nÜcretsiz deneme için DM. Kart bilgisi istenmez.\n\n#restoranprogramı #marketprogramı #kasayazılımı #pos #adakolay #kafe #işletme",
      "alt": "Üstü çizili wifi simgesi ve 'Satış devam ediyor' etiketi.",
+     "status": "pending"
+    },
+    {
+     "id": "pos_new_akis_carousel",
+     "post": "2026-11-30/new_pos_akis_slide1.jpg",
+     "carousel": [
+      "2026-11-30/new_pos_akis_slide1.jpg",
+      "2026-11-30/new_pos_akis_slide2.jpg",
+      "2026-11-30/new_pos_akis_slide3.jpg"
+     ],
+     "story": "2026-11-30/new_pos_akis_story.jpg",
+     "caption": "Sipariş masada başlar, kasada biter. 🧾\n1️⃣ Masa: garson siparişi telefondan alır.\n2️⃣ Mutfak: adisyon mutfak yazıcısına ve ekranına düşer.\n3️⃣ Kasa: ödeme tek adisyonda bölünür; nakit, kart, yemek kartı, döviz.\nÜcretsiz demo için DM.\n\n#restoranprogramı #garson #adisyon #pos #adakolay #kafe #restoran",
+     "alt": "Üç adımlı akış: Masa, Mutfak, Kasa.",
      "status": "pending"
     },
     {
