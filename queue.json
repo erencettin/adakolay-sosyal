@@ -45,7 +45,10 @@
           "story": "2026-11-30/app_02_topluluk_story.jpg",
           "caption": "Adanın sesi, bir akışta. 🗣️\nSoru sor, fotoğraf ve video paylaş, adadaki gelişmeleri komşularınla birlikte takip et.\nÇok yakında. 🧡\n\n#adakolay #adalılar #topluluk #adalar #komşuluk #büyükada #heybeliada",
           "alt": "Uygulamanın Topluluk akışı; soru ve fotoğraf paylaşımları.",
-          "status": "pending"
+          "status": "published",
+          "published_at": "2026-12-01T15:58:04Z",
+          "media_id": "18124788175944603",
+          "story_id": "18159014854549546"
         },
         {
           "id": "app_03_tarifeler",
@@ -122,7 +125,12 @@
           "story": "2026-11-30/pos_02_qr_story.jpg",
           "caption": "Menü masada, sipariş cebinde. 📲\nMasadaki QR koddan menü açılır; müşteri garson çağırabilir ve sipariş verebilir.\nÜcretsiz demo için DM.\n\n#qrmenü #restoran #kafe #dijitalmenü #adakolay #pos",
           "alt": "QR kod ve 'Menüyü aç', 'Garson çağır' düğmeleri.",
-          "status": "pending"
+          "status": "published",
+          "published_at": "2026-12-01T15:58:04Z",
+          "media_id": "18660512866039305",
+          "story_id": "18133882885831034",
+          "fb_post_id": "1498479103346137_122098274871569524",
+          "fb_story_id": "4538124689778376"
         },
         {
           "id": "pos_03_trial",
