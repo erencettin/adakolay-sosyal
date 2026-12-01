@@ -51,11 +51,30 @@
           "story_id": "18159014854549546"
         },
         {
+          "id": "reel_app_adalilar",
+          "type": "reel",
+          "video": "2026-12-01/reel_app_adalilar.mp4",
+          "cover": "2026-12-01/reel_app_adalilar_cover.jpg",
+          "caption": "Adalılar için, adada. 🏝️\nBülten, topluluk, vapur tarifeleri, ikinci el ilanlar ve yerel hizmetler. Hepsi tek uygulamada.\nÇok yakında. Haberdar olmak için bizi takip et. 🧡\n\n#adakolay #adalar #adalılar #büyükada #heybeliada #burgazada #kınalıada",
+          "alt": "Uygulamanın beş modülünü tanıtan kısa video.",
+          "status": "pending"
+        },
+        {
           "id": "app_03_tarifeler",
           "post": "2026-12-01/new_tarifeler_post.jpg",
           "story": "2026-12-01/new_tarifeler_story.jpg",
           "caption": "Vapur saati cebinde. ⛴️\nŞehir Hatları ve Mavi Marmara seferleri tek ekranda. Kalkışa kalan süre kilit ekranında.\nÇok yakında. 🧡\n\n#adakolay #vapur #adalarvapuru #şehirhatları #mavimarmara #adalar #büyükada",
           "alt": "Lacivert-turkuaz zeminde vapur çizimi; Şehir Hatları ve Mavi Marmara etiketleri.",
+          "status": "pending",
+          "type": "post"
+        },
+        {
+          "id": "reel_app_bir_gun",
+          "type": "reel",
+          "video": "2026-12-01/reel_app_bir_gun.mp4",
+          "cover": "2026-12-01/reel_app_bir_gun_cover.jpg",
+          "caption": "Adada bir gün. ☀️\nSabah vapur saati, öğlen nöbetçi eczane, akşam adadaki duyurular. Hepsi ada'kolay'da.\nÇok yakında. 🧡\n\n#adakolay #adalar #vapur #nöbetçieczane #büyükada #heybeliada",
+          "alt": "Sabah, öğlen, akşam: tarifeler, yerel hizmetler ve bülten.",
           "status": "pending"
         },
         {
@@ -64,7 +83,8 @@
           "story": "2026-12-01/new_ilan_story.jpg",
           "caption": "Adada ikinci el, bir dokunuş uzakta. 🏷️\nAda içinde alım-satım ilanı ver, satıcıya telefonla ulaş.\nÇok yakında. 🧡\n\n#adakolay #ikinciel #adailanları #adalar #büyükada #heybeliada #burgazada",
           "alt": "Turuncu 'İkinci el' fiyat etiketi; bisiklet, eşya ve telefon etiketleri.",
-          "status": "pending"
+          "status": "pending",
+          "type": "post"
         },
         {
           "id": "app_05_yerel",
@@ -72,7 +92,8 @@
           "story": "2026-12-01/new_yerel_story.jpg",
           "caption": "Eczaneden ustaya, ada bir arada. 🧰\nNöbetçi eczane, veteriner, berber, usta. Çalışma saatleri aynı yerde.\nÇok yakında. 🧡\n\n#adakolay #nöbetçieczane #adalar #yerelhizmetler #büyükada #heybeliada",
           "alt": "Nöbetçi eczane, veteriner, berber ve usta satırları.",
-          "status": "pending"
+          "status": "pending",
+          "type": "post"
         }
       ]
     },
@@ -133,11 +154,30 @@
           "fb_story_id": "4538124689778376"
         },
         {
+          "id": "reel_pos_kasa",
+          "type": "reel",
+          "video": "2026-12-01/reel_pos_kasa.mp4",
+          "cover": "2026-12-01/reel_pos_kasa_cover.jpg",
+          "caption": "Kasa programı seçerken bunlara bak. 👀\nBarkodlu satış ve stok, QR menü, ÖKC/TSM entegrasyonu; internet kesilse de satış devam eder.\nÜcretsiz demo için DM. Kart bilgisi istenmez.\nadakolay.com\n\n#restoranprogramı #marketprogramı #kasaprogramı #qrmenü #adakolay #pos",
+          "alt": "Kasa programı özelliklerini sıralayan kısa video.",
+          "status": "pending"
+        },
+        {
           "id": "pos_03_trial",
           "post": "2026-12-01/new_trial_post.jpg",
           "story": "2026-12-01/new_trial_story.jpg",
           "caption": "Kart bilgisi istemeden ücretsiz dene. ✅\nRestoran, market, QR menü, garson ve ÖKC/TSM entegrasyonu. Windows 10 ve 11'de çalışır, Türkçe destek var.\nDemo için DM, ya da adakolay.com\n\n#restoranprogramı #marketprogramı #ücretsizdeneme #adakolay #pos",
           "alt": "Kart bilgisi istemeden dene; Restoran, Market, QR Menü, Garson ve ÖKC/TSM işaretli liste.",
+          "status": "pending",
+          "type": "post"
+        },
+        {
+          "id": "reel_pos_akis",
+          "type": "reel",
+          "video": "2026-12-01/reel_pos_akis.mp4",
+          "cover": "2026-12-01/reel_pos_akis_cover.jpg",
+          "caption": "Sipariş masada başlar, kasada biter. 🧾\n1️⃣ Masa: garson siparişi telefondan alır.\n2️⃣ Mutfak: adisyon mutfak yazıcısına ve ekranına düşer.\n3️⃣ Kasa: ödeme bölünür; nakit, kart, yemek kartı, döviz.\nÜcretsiz demo için DM.\n\n#restoranprogramı #garson #adisyon #kafe #adakolay #pos",
+          "alt": "Masa, mutfak, kasa adımlarını anlatan kısa video.",
           "status": "pending"
         }
       ]
