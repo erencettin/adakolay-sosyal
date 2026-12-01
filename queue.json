@@ -32,7 +32,12 @@
           "story": "2026-11-30/app_01_bulten_story.jpg",
           "caption": "Adanda olanı ilk sen öğren. 📣\nDuyurular, kesintiler, anketler ve etkinlikler. Yalnızca seçtiğin adadan gelir.\nÇok yakında ada'kolay'da. 🧡\n\n#adakolay #adabülteni #adalar #büyükada #heybeliada #burgazada #kınalıada",
           "alt": "Uygulamanın Bülten ekranı; duyuru ve anket kartları.",
-          "status": "pending"
+          "status": "published",
+          "published_at": "2026-12-01T08:57:43Z",
+          "media_id": "18102121901437167",
+          "story_media_id": "18120419147016972",
+          "fb_post_id": "1498479103346137_122098034565569524",
+          "fb_story_id": "1904199617416609"
         },
         {
           "id": "app_02_topluluk",
@@ -106,7 +111,10 @@
           "story": "2026-11-30/pos_01_garson_story.jpg",
           "caption": "Sipariş masada alınır, mutfağa anında düşer. 📱➡️🧾\nGarson siparişi telefondan alır; adisyon mutfak yazıcısına ve ekranına gider.\nÜcretsiz demo için DM.\n\n#garson #restoranpos #adisyon #mutfak #adakolay #restoran #kafe",
           "alt": "Garson telefonundan gönderilen sipariş, mutfak fişine dönüşüyor.",
-          "status": "pending"
+          "status": "published",
+          "published_at": "2026-12-01T08:57:43Z",
+          "media_id": "18205142014386966",
+          "story_media_id": "17903598894391229"
         },
         {
           "id": "pos_02_qr",
