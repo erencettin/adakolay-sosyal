@@ -15,10 +15,11 @@ CSS='''*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1920p
 .kick{display:inline-block;align-self:flex-start;font-weight:600;font-size:32px;padding:14px 30px;border-radius:99px;background:#FF5A2D;color:#fff;margin-bottom:34px}
 h1{font-weight:700;font-size:112px;line-height:1.06;letter-spacing:-.035em}
 @keyframes up{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:scale(.55)}65%{transform:scale(1.07)}to{opacity:1;transform:scale(1)}}
 .tile{animation:pop .65s cubic-bezier(.2,.8,.2,1) .05s both}.kick{animation:up .5s cubic-bezier(.2,.8,.2,1) .25s both}
 h1{animation:up .65s cubic-bezier(.2,.8,.2,1) .35s both}p{animation:up .6s cubic-bezier(.2,.8,.2,1) .6s both}
-.it{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+.it{animation:fade .45s ease-out both}
 .it{display:flex;align-items:center;gap:26px;border-radius:30px;padding:24px 32px;margin-top:18px;font-weight:600;font-size:44px;letter-spacing:-.02em}
 .it .n{min-width:64px;height:64px;border-radius:50%;background:#FF5A2D;color:#fff;font-weight:700;font-size:38px;display:flex;align-items:center;justify-content:center}
 .sm .tile{width:190px;height:190px;border-radius:54px;margin-bottom:36px}.sm h1{font-size:96px}.sm p{font-size:40px;margin-top:22px}
@@ -56,7 +57,7 @@ def scene(th,i,n,kick,title,body,icon=None,items=None,outro=False):
     light=th in('cream','sand','teal')
     cb='rgba(23,20,18,.07)' if light else 'rgba(255,255,255,.13)'
     if th=='orange': cb='rgba(23,20,18,.18)'
-    its=''.join(f'<div class=it style="background:{cb};animation-delay:{.85+j*.28:.2f}s"><div class=n style="{"background:#171412" if th=="orange" else ""}">{j+1}</div><div>{t}</div></div>' for j,t in enumerate(items)) if items else ''
+    its=''.join(f'<div class=it style="background:{cb};animation-delay:{.8+j*.18:.2f}s"><div class=n style="{"background:#171412" if th=="orange" else ""}">{j+1}</div><div>{t}</div></div>' for j,t in enumerate(items)) if items else ''
     if items: ic=ic.replace('width="170" height="170"','width="110" height="110"')
     return f'''<html><head><style>{CSS}</style></head><body><div class=s style="background:{bg};color:{fg}">
 <div class=blob style="width:1100px;height:1100px;right:-480px;top:-300px;background:{bl}"></div>
