@@ -53,18 +53,20 @@
         {
           "id": "reel_app_adalilar",
           "type": "reel",
-          "video": "2026-12-01/reel_app_adalilar.mp4",
+          "video": "2026-12-01/reel_app_adalilar_muzikli.mp4",
           "cover": "2026-12-01/reel_app_adalilar_cover.jpg",
           "caption": "Adalılar için, adada. 🏝️\nBülten, topluluk, vapur tarifeleri, ikinci el ilanlar ve yerel hizmetler. Hepsi tek uygulamada.\nÇok yakında. Haberdar olmak için bizi takip et. 🧡\n\n#adakolay #adalar #adalılar #büyükada #heybeliada #burgazada #kınalıada",
           "alt": "Uygulamanın beş modülünü tanıtan kısa video.",
           "status": "published",
           "published_at": "2026-12-02T10:00:00Z",
-          "media_id": "18044919974844189",
+          "media_id": "18115568369237435",
           "story_id": "18606466399070616",
           "fb_post_id": "1498479103346137_122098823181569524",
           "fb_story_id": "1742765064078387",
           "fb_old_post_id_deleted": "1498479103346137_122098818063569524",
-          "fb_video_musical": "2026-12-01/reel_app_adalilar_muzikli.mp4"
+          "fb_video_musical": "2026-12-01/reel_app_adalilar_muzikli.mp4",
+          "old_media_id_archived": "18044919974844189",
+          "musical_republished_at": "2026-12-02"
         },
         {
           "id": "app_03_tarifeler",
@@ -172,18 +174,20 @@
         {
           "id": "reel_pos_kasa",
           "type": "reel",
-          "video": "2026-12-01/reel_pos_kasa.mp4",
+          "video": "2026-12-01/reel_pos_kasa_muzikli.mp4",
           "cover": "2026-12-01/reel_pos_kasa_cover.jpg",
           "caption": "Kasa programı seçerken bunlara bak. 👀\nBarkodlu satış ve stok, QR menü, ÖKC/TSM entegrasyonu; internet kesilse de satış devam eder.\nÜcretsiz demo için DM. Kart bilgisi istenmez.\nadakolay.com\n\n#restoranprogramı #marketprogramı #kasaprogramı #qrmenü #adakolay #pos",
           "alt": "Kasa programı özelliklerini sıralayan kısa video.",
           "status": "published",
           "published_at": "2026-12-02T10:00:00Z",
-          "media_id": "18248079721314416",
+          "media_id": "18352395202284496",
           "story_id": "17912997240666906",
           "fb_post_id": "1498479103346137_122098821357569524",
           "fb_story_id": "1493613206032015",
           "fb_old_post_id_deleted": "1498479103346137_122098818303569524",
-          "fb_video_musical": "2026-12-01/reel_pos_kasa_muzikli.mp4"
+          "fb_video_musical": "2026-12-01/reel_pos_kasa_muzikli.mp4",
+          "old_media_id_archived": "18248079721314416",
+          "musical_republished_at": "2026-12-02"
         },
         {
           "id": "pos_03_trial",
