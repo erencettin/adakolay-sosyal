@@ -112,6 +112,14 @@ REELS['reel_app_yayinda']=[
  ('cream','4 · Su, tüp, ortak sepet',f'Günlük ihtiyaçlar {O}birkaç dokunuşta.{Z}','Pratik siparişler:','drop',['Damacana ve tüp, saati siz seçin','Ortak sepette herkes kendi ürününü ekler']),
  ('teal','5 · Adadan haberler',f'Duyuru, eczane, {OT}ikinci el.{Z}','Adaya dair her şey aynı uygulamada:','mega',['Belediye duyuruları ve kesintiler','Nöbetçi eczane ve yerel hizmetler','İkinci el ilanlar']),
  ('orange','Şimdi indir',f'Linke tıkla, {K}hemen indir.{Z}','Google Play ve App Store · Kınalıada, Burgazada, Heybeliada, Büyükada','check')]
+REELS['reel_app_moduller']=[
+ ('cream','Adalar uygulaması',f'Adaya dair {O}her şey burada.{Z}','Bülten, Topluluk, İlanlar ve Yerel hizmetler.','sun'),
+ ('dark','1 · Bülten',f'Adanda olanı {O}ilk sen{Z} öğren.','Yalnızca seçtiğin adadan:','mega',['Duyurular ve kesintiler','Anketler ve etkinlikler']),
+ ('cream','2 · Topluluk',f'Adanın sesi, {O}bir akışta.{Z}','Komşularınla aynı akışta:','chat',['Soru sor','Fotoğraf ve video paylaş']),
+ ('sand','3 · İlanlar',f'Adada al, {O}adada sat.{Z}','İkinci el alım-satım:','tag',['İlanını ver','Satıcıya telefonla ulaş']),
+ ('teal','4 · Yerel hizmetler',f'Eczaneden ustaya, {OT}ada bir arada.{Z}','Çalışma saatleriyle tek listede:','cross',['Nöbetçi eczane','Veteriner, berber, usta']),
+ ('orange','Şimdi indir',f'Linke tıkla, {K}hemen indir.{Z}','Google Play ve App Store\'da "adakolay"','check')]
+NOVOICE={'reel_app_moduller'}
 SES={
 'reel_app_yayinda':['ada kolay Adalar uygulaması artık Google Play ve App Store\'da.','Adanın restoranları, fırınları ve marketleri kapıya geliyor.','Siparişin her adımı, kilit ekranından canlı takip edilir.','Şehir Hatları ve Mavi Marmara seferleri tek yerde. Kalkışa kalan süre kilit ekranında.','Su, tüp ve ortak sepet de birkaç dokunuşta.','Duyurular, nöbetçi eczane ve ikinci el ilanlar da uygulamada.','Dört adada hizmette. Linke tıklayın, hemen indirin.'],
 'reel_app_adalilar':['Vapur saati, ilan, eczane. Hepsi ayrı yerde mi?','Bülten: duyurular, kesintiler, anketler, etkinlikler.','Toplulukta soru sor, fotoğraf ve video paylaş.','Tarifelerde iskeleyi seç, en yakın seferleri gör.','İlanlarda adada al, adada sat. Satıcıya telefonla ulaş.','Nöbetçi eczane, veteriner, berber, usta. Hepsi tek listede.','Çok yakında. Takip et, haberdar ol.'],
@@ -121,7 +129,7 @@ SES={
 'reel_app_gunluk':['Hepsi tek yerden gelse? Yemek, market, su, tüp.','Adanın restoranları, fırınları, marketleri kapında.','Damacana ve tüpü birkaç dokunuşla sipariş et.','Arkadaşlarınla tek siparişte birleş.','Siparişini kilit ekranından canlı takip et.','Adanı seç, sipariş ver, takip et.','Çok yakında. Takip et, haberdar ol.']}
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 if ONLY: REELS={k:v for k,v in REELS.items() if k in ONLY}
-X=0.5; FPS=30; ANIM=1.6; VOICE='en-US-AvaMultilingualNeural'
+X=0.5; FPS=30; ANIM=2.0; VOICE='en-US-AvaMultilingualNeural'
 import hashlib, wave
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 def dur(p): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))
@@ -140,9 +148,10 @@ async def render(name,sc,Ds):
             th,kick,title,body,icon,*ex=s
             await pg.set_content(scene(th,i,len(sc),kick,title,body,icon,ex[0] if ex else None)); await pg.wait_for_timeout(300)
             d=f'{TMP}/{name}_{i}'; os.makedirs(d,exist_ok=True)
-            n=int(ANIM*FPS)
+            sp=1.7 if name in NOVOICE else 1.0
+            n=int(ANIM/sp*FPS)
             for f in range(n+1):
-                await pg.evaluate("t=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=t})",f/FPS*1000)
+                await pg.evaluate("t=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=t})",f/FPS*1000*sp)
                 await pg.screenshot(path=f'{d}/{f:03d}.jpg',type='jpeg',quality=93)
             if i==0: await pg.screenshot(path=f'{TMP}/{name}_cover.png')
         await b.close()
@@ -172,15 +181,19 @@ def music(dur_s,bpm,seed,out):
 def video(name,n,Ds,starts,vo,total,seed):
     clips=[]
     for i in range(n):
-        c=f'{TMP}/{name}_{i}.mp4'; hold=max(Ds[i]-ANIM,0)
+        c=f'{TMP}/{name}_{i}.mp4'; hold=max(Ds[i]-ANIM/(1.7 if name in NOVOICE else 1.0),0)
         subprocess.run(['ffmpeg','-y','-v','error','-framerate',str(FPS),'-i',f'{TMP}/{name}_{i}/%03d.jpg','-vf',f'tpad=stop_mode=clone:stop_duration={hold:.3f},format=yuv420p','-t',f'{Ds[i]:.3f}','-c:v','libx264','-preset','veryfast','-crf','18','-r',str(FPS),c],check=True); clips.append(c)
     inp=sum([['-i',c] for c in clips],[]); f='';last='[0:v]'
     for i in range(1,n):
-        f+=f"{last}[{i}:v]xfade=transition=fade:duration={X}:offset={starts[i]:.3f}[v{i}];"; last=f'[v{i}]'
+        f+=f"{last}[{i}:v]xfade=transition={'smoothleft' if not vo else 'fade'}:duration={X}:offset={starts[i]:.3f}[v{i}];"; last=f'[v{i}]'
     silent=f'{TMP}/{name}_sessiz.mp4'
     subprocess.run(['ffmpeg','-y','-v','error']+inp+['-filter_complex',f.rstrip(';'),'-map',last,'-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r',str(FPS),silent],check=True)
     # ses: sahne basina anlatim + ducking'li muzik
     mus=f'{TMP}/{name}_muzik.wav'; music(total,100+seed*4,seed,mus)
+    if not vo:
+        subprocess.run(['ffmpeg','-y','-v','error','-i',silent,'-i',mus,'-filter_complex',f'[1:a]volume=1.0,loudnorm=I=-16:TP=-1.5,afade=t=out:st={total-1.2:.2f}:d=1.2[out]','-map','0:v','-map','[out]','-c:v','copy','-c:a','aac','-b:a','160k','-t',f'{total:.3f}','-movflags','+faststart',f'{OUT}/{name}_muzikli.mp4'],check=True)
+        from PIL import Image
+        Image.open(f'{TMP}/{name}_cover.png').convert('RGB').save(f'{OUT}/{name}_cover.jpg',quality=92); return
     vin=sum([['-i',v] for v in vo],[]); parts=''
     for i in range(n): parts+=f"[{i+2}:a]adelay={int((starts[i]+0.4)*1000)}|{int((starts[i]+0.4)*1000)}[a{i}];"
     parts+=''.join(f'[a{i}]' for i in range(n))+f'amix=inputs={n}:normalize=0,asplit=2[v1][v2];[1:a]volume=0.55[m];[m][v1]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=450[md];[md][v2]amix=inputs=2:weights=0.6 1:normalize=0,loudnorm=I=-15:TP=-1.5[out]'
@@ -188,8 +201,12 @@ def video(name,n,Ds,starts,vo,total,seed):
     from PIL import Image
     Image.open(f'{TMP}/{name}_cover.png').convert('RGB').save(f'{OUT}/{name}_cover.jpg',quality=92)
 for seed,(name,sc) in enumerate(REELS.items()):
-    vo=[tts(t) for t in SES[name]]; assert len(vo)==len(sc),name
-    Ds=[max(3.6,dur(v)+1.1) for v in vo]; starts=[0.0]
+    if name in NOVOICE:
+        X=0.6; vo=[]; Ds=[3.4]*len(sc)
+    else:
+        X=0.5; vo=[tts(t) for t in SES[name]]; assert len(vo)==len(sc),name
+        Ds=[max(3.6,dur(v)+1.1) for v in vo]
+    starts=[0.0]
     for i in range(1,len(sc)): starts.append(starts[-1]+Ds[i-1]-X)
     total=starts[-1]+Ds[-1]
     asyncio.run(render(name,sc,Ds)); video(name,len(sc),Ds,starts,vo,total,seed); print(name,round(total,1),'sn')

@@ -149,6 +149,53 @@ D['yayinda']=lambda: f"""
 <div class=grid>{''.join(tile(*f) for f in FEAT)}</div><div class=sg><span>Yemek &amp; Market</span><span>Su &amp; Tüp</span><span>Ortak sepet</span><span>Canlı takip</span><span>Vapur tarifeleri</span><span>Bülten</span><span>Yerel hizmetler</span><span>İkinci el</span></div>
 <div class=row><div class=bd><span>Google Play</span><span>App Store</span></div><div><div class=rt1>Linke tıkla, indir.</div><div class=rt2>Google Play ve App Store'da "adakolay"</div></div><svg class=arr width="90" height="90" viewBox="0 0 80 80"><path d="M40 12v48M18 40l22 22 22-22" stroke="#FF5A2D" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>"""
 
+# --- ADALAR UYGULAMASI: dört modül (Bülten, Topluluk, İlanlar, Yerel Hizmetler) ---
+BADGE_DIR=os.path.join(os.path.dirname(os.path.abspath(__file__)),'rozetler')
+def badge_row():
+    # Resmî Google Play / App Store rozetleri tasarim/rozetler/google-play.(png|svg) ve app-store.(png|svg) olarak konursa kullanılır;
+    # yoksa metin rozeti çıkar. Logoları kodla ÇİZME.
+    import glob
+    def pick(n):
+        for e in ('svg','png'):
+            p=os.path.join(BADGE_DIR,f'{n}.{e}')
+            if os.path.exists(p): return p
+    g,a=pick('google-play'),pick('app-store')
+    if g and a:
+        def uri(p):
+            ext=p.rsplit('.',1)[1]; mt='image/svg+xml' if ext=='svg' else 'image/png'
+            return f'data:{mt};base64,'+base64.b64encode(open(p,'rb').read()).decode()
+        return f'<div class=bdg><img src="{uri(g)}"><img src="{uri(a)}"></div>'
+    return '<div class=bdg><span>Google Play</span><span>App Store</span></div>'
+IC2['tag']='<path d="M30 12h30a8 8 0 0 1 8 8v30a8 8 0 0 1-2 5L42 68a8 8 0 0 1-11 0L12 49a8 8 0 0 1 0-11L28 14a8 8 0 0 1 2-2z" fill="#fff"/><circle cx="54" cy="26" r="6" fill="#FF5A2D"/>'
+IC2['cross']='<path d="M40 12v56M12 40h56" stroke="#fff" stroke-width="16" stroke-linecap="round"/>'
+MODS=[('mega','Bülten','Duyurular, kesintiler, anketler ve etkinlikler','#2A2420','#fff','#c9c2bc'),
+      ('chat','Topluluk','Soru sor, fotoğraf ve video paylaş','#F8F5F2','#171412','#5a504a'),
+      ('tag','İlanlar','Adada al, adada sat','#F3E5D8','#171412','#5a504a'),
+      ('cross','Yerel hizmetler','Nöbetçi eczane, veteriner, berber, usta','#E3F3F4','#0E3B47','#41666d')]
+def mtile(ic,t,d,bg,fg,soft,extra=''):
+    return f'<div class=mt style="background:{bg};color:{fg};{extra}"><svg width="92" height="92" viewBox="0 0 80 80"><rect width="80" height="80" rx="24" fill="#FF5A2D"/><g transform="translate(8 8) scale(.8)">{IC2[ic]}</g></svg><div class=mn>{t}</div><div class=md style="color:{soft}">{d}</div></div>'
+D['moduller']=lambda: f"""
+<style>.mt{{border-radius:44px;padding:34px 34px 38px;box-shadow:0 14px 0 rgba(0,0,0,.28);display:flex;flex-direction:column;gap:10px}}
+.mn{{font-weight:700;font-size:44px;letter-spacing:-.03em;margin-top:14px}}.md{{font-size:27px;line-height:1.3}}
+.mg{{display:grid;grid-template-columns:1fr 1fr;gap:26px}}.mg>div:nth-child(even){{transform:translateY(34px)}}
+.story .mg{{grid-template-columns:1fr;gap:26px}}.story .mg>div:nth-child(even){{transform:none}}
+.story .mt{{flex-direction:row;align-items:center;flex-wrap:wrap;column-gap:30px;padding:30px 36px}}.story .mt svg{{flex:none}}.story .mn{{margin:0;font-size:56px}}.story .md{{width:100%;font-size:32px}}
+.story .mt:nth-child(1){{transform:rotate(-1.6deg) translateX(-10px)}}.story .mt:nth-child(2){{transform:rotate(1.4deg) translateX(14px)}}.story .mt:nth-child(3){{transform:rotate(-1.2deg) translateX(-6px)}}.story .mt:nth-child(4){{transform:rotate(1.6deg) translateX(10px)}}
+.bdg{{display:flex;gap:18px;align-items:center}}.bdg span{{background:#fff;color:#171412;font-weight:700;font-size:28px;padding:18px 28px;border-radius:20px;white-space:nowrap}}.bdg img{{height:90px}}
+.dl{{display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;z-index:2}}.dlt{{font-weight:700;font-size:40px;letter-spacing:-.03em;color:#fff}}.dls{{font-size:26px;color:#d9d2cb;margin-top:4px}}
+.story .dl{{flex-direction:column;align-items:flex-start;gap:20px}}.story .dlt{{font-size:54px}}.story .dls{{font-size:32px}}.story .bdg span{{font-size:40px;padding:24px 44px}}.story .bdg img{{height:120px}}
+.story h1{{font-size:104px}}.post h1{{font-size:90px}}</style>
+<div class=c style="background:#171412;color:#fff">
+<div class=blob style="width:700px;height:700px;right:-330px;top:-390px;background:#FF5A2D"></div>
+<div class=blob style="width:760px;height:760px;left:-360px;bottom:-380px;background:#2a2420"></div>
+<div class=hd>{logo('#fff')}<div class=pill style="background:#fff;color:#171412">ADALAR UYGULAMASI</div></div>
+<div style="height:44px"></div>
+<h1>Adaya dair<br>her şey <span style="color:#FF5A2D">burada.</span></h1>
+<div class=vis style="display:flex;flex-direction:column;justify-content:space-between;margin-top:36px">
+<div class=mg>{''.join(mtile(*m) for m in MODS)}</div>
+<div class=dl style="margin-top:56px"><div><div class=dlt>Linke tıkla, indir.</div><div class=dls>Google Play ve App Store'da "adakolay"</div></div>{badge_row()}</div>
+</div></div>"""
+
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 async def main():
     async with async_playwright() as p:
