@@ -259,15 +259,6 @@
           "status": "pending"
         },
         {
-          "id": "pos_03_trial",
-          "post": "2026-12-01/new_trial_post.jpg",
-          "story": "2026-12-01/new_trial_story.jpg",
-          "caption": "Kart bilgisi istemeden ücretsiz dene. ✅\nRestoran, market, QR menü, garson ve ÖKC/TSM entegrasyonu. Windows 10 ve 11'de çalışır, Türkçe destek var.\nDemo için DM, ya da adakolay.com\n\n#restoranprogramı #marketprogramı #ücretsizdeneme #adakolay #pos",
-          "alt": "Kart bilgisi istemeden dene; Restoran, Market, QR Menü, Garson ve ÖKC/TSM işaretli liste.",
-          "status": "pending",
-          "type": "post"
-        },
-        {
           "id": "reel_pos_akis",
           "type": "reel",
           "video": "2026-12-01/reel_pos_akis_sesli.mp4",
@@ -275,6 +266,15 @@
           "caption": "Sipariş masada başlar, kasada biter. 🧾\n1️⃣ Masa: garson siparişi telefondan alır.\n2️⃣ Mutfak: adisyon mutfak yazıcısına ve ekranına düşer.\n3️⃣ Kasa: ödeme bölünür; nakit, kart, yemek kartı, döviz.\nÜcretsiz demo için DM.\n\n#restoranprogramı #garson #adisyon #kafe #adakolay #pos",
           "alt": "Masa, mutfak, kasa adımlarını anlatan kısa video.",
           "status": "pending"
+        },
+        {
+          "id": "pos_03_trial",
+          "post": "2026-12-01/new_trial_post.jpg",
+          "story": "2026-12-01/new_trial_story.jpg",
+          "caption": "Kart bilgisi istemeden ücretsiz dene. ✅\nRestoran, market, QR menü, garson ve ÖKC/TSM entegrasyonu. Windows 10 ve 11'de çalışır, Türkçe destek var.\nDemo için DM, ya da adakolay.com\n\n#restoranprogramı #marketprogramı #ücretsizdeneme #adakolay #pos",
+          "alt": "Kart bilgisi istemeden dene; Restoran, Market, QR Menü, Garson ve ÖKC/TSM işaretli liste.",
+          "status": "pending",
+          "type": "post"
         },
         {
           "id": "pos_04_barkod",
