@@ -14,6 +14,9 @@ CSS='''*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1920p
 .tile{width:300px;height:300px;border-radius:84px;display:flex;align-items:center;justify-content:center;margin-bottom:64px;box-shadow:0 14px 0 rgba(0,0,0,.14)}
 .kick{display:inline-block;align-self:flex-start;font-weight:600;font-size:32px;padding:14px 30px;border-radius:99px;background:#FF5A2D;color:#fff;margin-bottom:34px}
 h1{font-weight:700;font-size:112px;line-height:1.06;letter-spacing:-.035em}
+.it{display:flex;align-items:center;gap:26px;border-radius:30px;padding:24px 32px;margin-top:18px;font-weight:600;font-size:44px;letter-spacing:-.02em}
+.it .n{min-width:64px;height:64px;border-radius:50%;background:#FF5A2D;color:#fff;font-weight:700;font-size:38px;display:flex;align-items:center;justify-content:center}
+.sm .tile{width:190px;height:190px;border-radius:54px;margin-bottom:36px}.sm h1{font-size:96px}.sm p{font-size:40px;margin-top:22px}
 p{font-size:44px;line-height:1.38;margin-top:34px;max-width:900px}
 '''
 IC={
@@ -39,45 +42,54 @@ IC={
 T={'dark':('#171412','#fff','#2a2420','#FF5A2D','#c9c2bc'),'cream':('#F8F5F2','#171412','#FBD5C5','#FF5A2D','#5a504a'),
  'sea':('#0E3B47','#fff','#0F6B78','#FF5A2D','#CFE3E6'),'sand':('#F3E5D8','#171412','#FFCDA0','#FF5A2D','#5a504a'),
  'teal':('#E3F3F4','#0E3B47','#BFE3E6','#0E6F7C','#41666d'),'orange':('#FF5A2D','#fff','#E84A1F','#171412','#FFE3DA')}
-def scene(th,i,n,kick,title,body,icon=None,outro=False):
+def scene(th,i,n,kick,title,body,icon=None,items=None,outro=False):
     bg,fg,bl,tile,soft=T[th]
     dots=''.join(f'<i class="{"on" if k==i else ""}"></i>' for k in range(n))
     lc=fg
     ic=f'<div class=tile style="background:{tile}"><svg width="170" height="170" viewBox="0 0 80 80">{IC[icon]}</svg></div>' if icon else ''
     k=f'<div class=kick style="{"background:#171412" if th=="orange" else ""}">{kick}</div>' if kick else ''
+    light=th in('cream','sand','teal')
+    cb='rgba(23,20,18,.07)' if light else 'rgba(255,255,255,.13)'
+    if th=='orange': cb='rgba(23,20,18,.18)'
+    its=''.join(f'<div class=it style="background:{cb}"><div class=n style="{"background:#171412" if th=="orange" else ""}">{j+1}</div><div>{t}</div></div>' for j,t in enumerate(items)) if items else ''
+    if items: ic=ic.replace('width="170" height="170"','width="110" height="110"')
     return f'''<html><head><style>{CSS}</style></head><body><div class=s style="background:{bg};color:{fg}">
 <div class=blob style="width:1100px;height:1100px;right:-480px;top:-300px;background:{bl}"></div>
 <div class=blob style="width:800px;height:800px;left:-380px;bottom:-250px;background:{bl};opacity:.6"></div>
 <div class=top><div class=logo style="color:{lc}">ada<b{' style="color:#171412"' if th=="orange" else ''}>'kolay</b></div><div class=dots style="color:{fg}">{dots}</div></div>
-<div class=mid>{ic}{k}<h1>{title}</h1><p style="color:{soft}">{body}</p></div></div></body></html>'''
+<div class="mid{' sm' if items else ''}">{ic}{k}<h1>{title}</h1><p style="color:{soft}">{body}</p>{its}</div></div></body></html>'''
+O='<span style="color:#FF5A2D">'; Z='</span>'; OT='<span style="color:#0E6F7C">'; K='<span style="color:#171412">'
 REELS={
-'reel_app_adalilar':[ # 12-02
- ('cream','Adalılar için','Adada her şey <span style="color:#FF5A2D">tek yerde.</span>','Bülten, topluluk, vapur tarifeleri, ikinci el ilanlar ve yerel hizmetler.','sun'),
- ('dark','Bülten','Adanda olanı <span style="color:#FF5A2D">ilk sen</span> öğren.','Duyurular, kesintiler, anketler ve etkinlikler. Yalnızca seçtiğin adadan gelir.','mega'),
- ('cream','Topluluk','Adanın sesi, <span style="color:#FF5A2D">bir akışta.</span>','Soru sor, fotoğraf ve video paylaş, komşularınla birlikte takip et.','chat'),
- ('sea','Tarifeler','Vapur saati <span style="color:#FF5A2D">cebinde.</span>','Kalkış ve varış iskelesini seç, en yakın seferleri gör.','ferry'),
- ('sand','İlanlar','Adada ikinci el, <span style="color:#FF5A2D">bir dokunuş.</span>','Ada içinde ilan ver, satıcıya telefonla ulaş.','tag'),
- ('teal','Yerel hizmetler','Eczaneden ustaya, <span style="color:#0E6F7C">ada bir arada.</span>','Nöbetçi eczane, veteriner, berber, usta. Çalışma saatleri aynı yerde.','cross'),
- ('orange','Çok yakında','Haberdar olmak için <span style="color:#171412">takip et.</span>','ada\'kolay · Adalar uygulaması','check')],
-'reel_app_bir_gun':[ # 12-04
- ('sand','Adada bir gün','Bir günün <span style="color:#FF5A2D">ada hali.</span>','Sabahtan akşama, ada\'kolay yanında.','sun'),
- ('sea','Sabah','Vapura <span style="color:#FF5A2D">yetişecek misin?</span>','Tarifeler modülüyle kalkış ve varış iskelesini seç, en yakın seferleri gör.','ferry'),
- ('teal','Öğlen','Nöbetçi eczane <span style="color:#0E6F7C">hangisi?</span>','Yerel hizmetlerde nöbetçi eczane, veteriner, berber ve usta aynı yerde.','cross'),
- ('cream','Akşam','Adada olanları <span style="color:#FF5A2D">kaçırma.</span>','Bülten: duyurular, kesintiler, anketler ve etkinlikler. Topluluk: komşularınla birlikte takip et.','mega'),
- ('orange','Çok yakında','Hepsi <span style="color:#171412">tek uygulamada.</span>','ada\'kolay · Haberdar olmak için takip et','check')],
-'reel_pos_kasa':[ # 12-02
- ('dark','Kasa programı','Kasa programında <span style="color:#FF5A2D">ne aramalı?</span>','Restoran, kafe ve market için tek program.','recv'),
- ('cream','Barkodlu satış','Okut, sat, <span style="color:#FF5A2D">stoğu izle.</span>','Barkodlu satış ve stok takibi tek ekranda.','bar'),
- ('dark','QR menü','Menü masada, <span style="color:#FF5A2D">sipariş cebinde.</span>','Masadaki QR koddan menü açılır; müşteri garson çağırabilir ve sipariş verebilir.','qr'),
- ('cream','ÖKC / TSM','Yasal entegrasyon <span style="color:#FF5A2D">hazır.</span>','ÖKC/TSM entegrasyonu ile çalışır.','check'),
- ('dark','İnternet kesilse','Satış <span style="color:#FF5A2D">durmaz.</span>','Veritabanı kasa bilgisayarında durur. Günlük otomatik yedek de var.','wifi'),
- ('orange','Ücretsiz dene','Kart bilgisi <span style="color:#171412">istenmez.</span>','Ücretsiz demo için DM · adakolay.com','check')],
-'reel_pos_akis':[ # 12-04
- ('dark','Restoran akışı','Sipariş masada başlar, <span style="color:#FF5A2D">kasada biter.</span>','3 adımda masadan kasaya.','recv'),
- ('cream','1 · Masa','Garson siparişi <span style="color:#FF5A2D">telefondan</span> alır.','Masada, kağıt kalem olmadan.','phone'),
- ('dark','2 · Mutfak','Adisyon <span style="color:#FF5A2D">mutfağa</span> düşer.','Mutfak yazıcısına ve ekranına gider.','recv'),
- ('cream','3 · Kasa','Ödeme tek adisyonda <span style="color:#FF5A2D">bölünür.</span>','Nakit, kart, yemek kartı, döviz.','coin'),
- ('orange','Ücretsiz dene','Kart bilgisi <span style="color:#171412">istenmez.</span>','Ücretsiz demo için DM · adakolay.com','check')],
+'reel_app_adalilar':[
+ ('cream','Adalılar için',f'Vapur saati, ilan, eczane... {O}hepsi ayrı yerde mi?{Z}','Adalar uygulaması bunları tek yerde toplar. Hızlı tur:','sun'),
+ ('dark','1 · Bülten',f'Adanda olanı {O}ilk sen{Z} öğren.','Yalnızca seçtiğin adadan gelir:','mega',['Duyurular','Kesintiler','Anketler ve etkinlikler']),
+ ('cream','2 · Topluluk',f'Adanın sesi, {O}bir akışta.{Z}','Komşularınla aynı akışta:','chat',['Soru sor','Fotoğraf ve video paylaş','Komşularınla birlikte takip et']),
+ ('sea','3 · Tarifeler',f'Vapura {O}3 adımda{Z} bak.','Şehir Hatları ve Mavi Marmara seferleri:','ferry',['Kalkış iskelesini seç','Varış iskelesini seç','En yakın seferleri gör']),
+ ('sand','4 · İlanlar',f'Adada ikinci el, {O}bir dokunuş.{Z}','Ada içinde alım-satım:','tag',['İlanını ver','Satıcıya telefonla ulaş']),
+ ('teal','5 · Yerel hizmetler',f'Eczaneden ustaya, {OT}ada bir arada.{Z}','Çalışma saatleri aynı yerde:','cross',['Nöbetçi eczane ve veteriner','Berber ve usta']),
+ ('orange','Çok yakında',f'Haberdar olmak için {K}takip et.{Z}','ada\'kolay · Adalar uygulaması','check')],
+'reel_app_bir_gun':[
+ ('sand','Adada bir gün',f'Bir günün {O}ada hali.{Z}','Sabahtan akşama ada\'kolay yanında.','sun'),
+ ('sea','Sabah · Tarifeler',f'Vapura {O}yetişecek misin?{Z}','Tarifeler modülünde:','ferry',['Kalkış ve varış iskelesini seç','En yakın seferleri gör','Kalkışa kalan süre kilit ekranında']),
+ ('teal','Öğlen · Yerel hizmetler',f'Nöbetçi eczane {OT}hangisi?{Z}','Yerel hizmetlerde aynı yerde:','cross',['Nöbetçi eczane','Veteriner, berber, usta','Çalışma saatleri']),
+ ('dark','Akşam · Bülten',f'Adada olanı {O}kaçırma.{Z}','Yalnızca seçtiğin adadan:','mega',['Duyurular ve kesintiler','Anketler ve etkinlikler']),
+ ('cream','Akşam · Topluluk',f'Komşularınla {O}konuş.{Z}','Topluluk akışında:','chat',['Soru sor','Fotoğraf ve video paylaş']),
+ ('orange','Çok yakında',f'Hepsi {K}tek uygulamada.{Z}','ada\'kolay · Haberdar olmak için takip et','check')],
+'reel_pos_kasa':[
+ ('dark','Kasa programı',f'Kasa programında {O}ne aramalı?{Z}','Restoran, kafe ve market için 5 şey:','recv'),
+ ('cream','1 · Barkodlu satış',f'Okut, sat, {O}stoğu izle.{Z}','Market için tek ekran:','bar',['Barkodu okut','Satışı yap','Stoğu takip et']),
+ ('dark','2 · QR menü',f'Menü masada, {O}sipariş cebinde.{Z}','Masadaki QR kodla:','qr',['Müşteri menüyü açar','Garson çağırır','Sipariş verir']),
+ ('cream','3 · ÖKC / TSM',f'Yasal entegrasyon {O}hazır.{Z}','ÖKC/TSM entegrasyonu ile çalışır; ayrıca Türkçe destek var.','check'),
+ ('dark','4 · İnternet kesilse',f'Satış {O}durmaz.{Z}','Veritabanı kasa bilgisayarında durur:','wifi',['İnternet gitse de satış sürer','Günlük otomatik yedek alınır']),
+ ('cream','5 · Ödeme',f'Ödeme tek adisyonda {O}bölünür.{Z}','Dört yöntem bir arada:','coin',['Nakit ve kart','Yemek kartı ve döviz']),
+ ('orange','Ücretsiz dene',f'Kart bilgisi {K}istenmez.{Z}','Ücretsiz demo için DM · adakolay.com','check')],
+'reel_pos_akis':[
+ ('dark','Restoran akışı',f'Sipariş masada başlar, {O}kasada biter.{Z}','Masadan kasaya 3 adım:','recv'),
+ ('cream','1 · Masa',f'Garson siparişi {O}telefondan{Z} alır.','Masada, kağıt kalem olmadan:','phone',['Garson masaya gider','Siparişi telefondan girer']),
+ ('dark','2 · Mutfak',f'Adisyon {O}mutfağa{Z} düşer.','Sipariş anında iletilir:','recv',['Mutfak yazıcısına fiş çıkar','Mutfak ekranında görünür']),
+ ('cream','3 · Kasa',f'Ödeme tek adisyonda {O}bölünür.{Z}','Hesabı istediğin gibi ayır:','coin',['Nakit ve kart','Yemek kartı ve döviz']),
+ ('dark','Bonus',f'İnternet kesilse de {O}satış sürer.{Z}','Günlük otomatik yedek de var.','wifi'),
+ ('orange','Ücretsiz dene',f'Kart bilgisi {K}istenmez.{Z}','Ücretsiz demo için DM · adakolay.com','check')],
 }
 REELS['reel_app_gunluk']=[ # 12-05
  ('cream','Adada günlük ihtiyaç','Yemek, market, su-tüp... <span style="color:#FF5A2D">hepsi tek yerde olsa?</span>','Adalar uygulamasında şunlar da var.','sun'),
@@ -94,8 +106,8 @@ async def render():
         b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1080,'height':1920})
         for name,sc in REELS.items():
             for i,s in enumerate(sc):
-                th,kick,title,body,icon=s
-                await pg.set_content(scene(th,i,len(sc),kick,title,body,icon)); await pg.wait_for_timeout(250)
+                th,kick,title,body,icon,*ex=s
+                await pg.set_content(scene(th,i,len(sc),kick,title,body,icon,ex[0] if ex else None)); await pg.wait_for_timeout(250)
                 await pg.screenshot(path=f'{TMP}/{name}_{i}.png')
         await b.close()
 def video(name,n):
