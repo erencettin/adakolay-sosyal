@@ -1,3 +1,7 @@
+# KURALLAR (kullanıcı onayladı):
+# - "Çok yakında" / "haberdar ol" etiketi veya ifadesi KULLANMA. Uygulama Google Play ve App Store'da YAYINDA; CTA: "Linke tıkla, indir".
+# - Gönderi/story'de gerçek Google Play ve App Store rozetleri tasarim/rozetler/ klasöründeki resmî dosyalardan gelir; logoları kodla ÇİZME.
+# - "etkinlik" ifadesi kullanma (uygulamada yok). Telifli müzik kullanma.
 import asyncio, os
 from playwright.async_api import async_playwright
 OUT=os.environ.get('OUT','../2026-12-01'); os.makedirs(OUT,exist_ok=True)
@@ -19,7 +23,6 @@ h1{font-weight:700;font-size:92px;line-height:1.08;letter-spacing:-.03em;positio
 .vis{position:relative;z-index:2;flex:1;margin-top:20px}
 .story .vis{justify-content:center!important;gap:34px!important}
 .story .ckt{font-size:56px!important}
-.post .soon{display:none}
 .c>*:not(.vis){flex-shrink:0}
 .chip{display:inline-block;font-weight:600;font-size:34px;padding:18px 34px;border-radius:99px}
 '''
@@ -79,7 +82,6 @@ D['ilan']=lambda: f'''
 {tag('Telefonla ara',3,'#fff','#FF5A2D',230,150,36)}
 </div>
 </div>
-<div class=soon style="align-self:center;font-weight:600;font-size:40px;background:#171412;color:#fff;padding:20px 44px;border-radius:99px">Çok yakında 🧡</div>
 </div></div>'''
 def ck(t): return f'<div style="display:flex;align-items:center;gap:22px;font-size:44px;font-weight:600;letter-spacing:-.02em" class="ckt"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#FF5A2D"/><path d="M18 33l10 10 19-21" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>{t}</div>'
 D['trial']=lambda: f'''
@@ -196,13 +198,95 @@ D['moduller']=lambda: f"""
 <div class=dl style="margin-top:56px"><div><div class=dlt>Linke tıkla, indir.</div><div class=dls>Google Play ve App Store'da "adakolay"</div></div>{badge_row()}</div>
 </div></div>"""
 
+# --- NASIL KULLANILIR: Bülten, Topluluk, Tarifeler, İlanlar (carousel nk1..nk6 + story nkstory) ---
+NK_CSS="""<style>
+.nkd{display:flex;gap:12px;align-items:center}.nkd i{width:14px;height:14px;border-radius:50%;background:currentColor;opacity:.25}.nkd i.on{opacity:1;background:#FF5A2D;width:44px;border-radius:9px}
+.stepc{position:relative;display:flex;align-items:center;gap:34px;padding:30px 36px;border-radius:38px;box-shadow:0 10px 0 rgba(0,0,0,.14)}
+.stepn{flex:none;width:92px;height:92px;border-radius:50%;background:#FF5A2D;color:#fff;font-weight:700;font-size:56px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+.stept{font-weight:700;font-size:48px;letter-spacing:-.025em;line-height:1.12}.steps2{font-size:29px;margin-top:6px;opacity:.78}
+.flow{display:flex;flex-direction:column;gap:30px;position:relative;z-index:2}
+.flow .stepc:not(:last-child)::after{content:"";position:absolute;left:82px;top:100%;width:8px;height:30px;background:#FF5A2D;border-radius:4px;z-index:1}
+.swipe{position:relative;z-index:2;font-weight:600;font-size:34px;display:flex;align-items:center;gap:14px}
+.bdg{display:flex;gap:18px;align-items:center}.bdg span{background:#fff;color:#171412;font-weight:700;font-size:34px;padding:22px 38px;border-radius:22px;white-space:nowrap}.bdg img{height:110px}
+</style>"""
+NKT={'bulten':('#171412','#fff','#2A2420','#c9c2bc'),'topluluk':('#F8F5F2','#171412','#fff','#5a504a'),'tarife':('#0E3B47','#fff','#14505e','#CFE3E6'),'ilan':('#F3E5D8','#171412','#fff','#5a504a')}
+def nkdots(i,n=6): return '<div class=nkd>'+''.join(f'<i class="{"on" if k==i else ""}"></i>' for k in range(n))+'</div>'
+def nk_slide(i,key,ic,name,sub,steps,foot=None):
+    bg,fg,card,soft=NKT[key]; lc=fg
+    st=''.join(f'<div class=stepc style="background:{card};color:{"#171412" if card in ("#fff",) else fg}"><div class=stepn>{j+1}</div><div><div class=stept>{t}</div>'+(f'<div class=steps2>{d}</div>' if d else '')+'</div></div>' for j,(t,d) in enumerate(steps))
+    ft=f'<div style="position:relative;z-index:2;margin-top:34px;align-self:flex-start;background:#FF5A2D;color:#fff;font-weight:600;font-size:32px;padding:16px 32px;border-radius:99px">{foot}</div>' if foot else ''
+    return f"""{NK_CSS}<div class=c style="background:{bg};color:{fg}">
+<div class=blob style="width:640px;height:640px;right:-300px;top:-380px;background:{'#FF5A2D' if key=='bulten' else '#FFCDA0' if key=='ilan' else '#0F6B78' if key=='tarife' else '#FBD5C5'}"></div>
+<div class=hd>{logo(lc)}<div class=pill style="background:{'#fff' if key in('bulten','tarife') else '#171412'};color:{'#171412' if key in('bulten','tarife') else '#fff'}">NASIL KULLANILIR</div></div>
+<div style="height:36px"></div>
+<div style="display:flex;align-items:center;gap:30px;position:relative;z-index:2"><svg width="150" height="150" viewBox="0 0 80 80"><rect width="80" height="80" rx="24" fill="#FF5A2D"/><g transform="translate(8 8) scale(.8)">{IC2[ic]}</g></svg><div><div style="font-weight:700;font-size:86px;letter-spacing:-.04em;line-height:1">{name}</div><div style="font-size:36px;color:{soft};margin-top:10px">{sub}</div></div></div>
+<div class=vis style="display:flex;flex-direction:column;justify-content:center;margin-top:40px"><div class=flow>{st}</div>{ft}</div>
+<div style="display:flex;justify-content:space-between;align-items:center;color:{fg};position:relative;z-index:2">{nkdots(i)}<div class=swipe>Kaydır <span style="color:#FF5A2D">→</span></div></div></div>"""
+IC2['tag2']=IC2['tag']
+D['nk1']=lambda: f"""{NK_CSS}<div class=c style="background:#FF5A2D;color:#fff">
+<div class=blob style="width:900px;height:900px;left:-420px;bottom:-460px;background:#E84A1F"></div><div class=blob style="width:700px;height:700px;right:-300px;top:-300px;background:#FF7A52"></div>
+<div class=hd>{logo('#fff').replace("<b>","<b style='color:#171412'>")}<div class=pill style="background:#171412">ADALAR UYGULAMASI</div></div>
+<div style="height:80px"></div>
+<h1 style="font-size:104px">Modülleri<br>nasıl<br><span style="color:#171412">kullanırsın?</span></h1>
+<div class=sub style="color:#fff">4 modül, 3'er adım. Kaydır, öğren.</div>
+<div class=vis style="display:flex;flex-direction:column;justify-content:flex-end;gap:18px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+{''.join(f'<div style="background:#fff;color:#171412;border-radius:30px;padding:22px 26px;display:flex;align-items:center;gap:20px;box-shadow:0 8px 0 rgba(23,20,18,.18)"><svg width="68" height="68" viewBox="0 0 80 80"><rect width="80" height="80" rx="22" fill="#FF5A2D"/><g transform="translate(8 8) scale(.8)">{IC2[ic]}</g></svg><div style="font-weight:700;font-size:38px;letter-spacing:-.02em">{n}</div></div>' for ic,n in [('mega','Bülten'),('chat','Topluluk'),('ferry','Tarifeler'),('tag','İlanlar')])}
+</div><div class=swipe style="justify-content:flex-end;margin-top:14px;color:#171412">Kaydır <span style="color:#fff">→</span></div></div></div>"""
+D['nk2']=lambda: nk_slide(1,'bulten','mega','Bülten','Adanda olanı ilk sen öğren.',[('Adanı seç','O adanın duyuruları gelir'),('Duyuruları ve kesintileri gör','Belediye ve kurum duyuruları'),('Anketlere göz at','Adana dair anketler')])
+D['nk3']=lambda: nk_slide(2,'topluluk','chat','Topluluk','Adanın sesi, bir akışta.',[('Akışı aç','Komşularının paylaşımları'),('Soru sor','Fotoğraf ve video paylaş'),('Komşularınla birlikte takip et','')])
+D['nk4']=lambda: nk_slide(3,'tarife','ferry','Tarifeler','Vapur saati cebinde.',[('Kalkış iskelesini seç',''),('Varış iskelesini seç',''),('En yakın seferleri gör','Şehir Hatları ve Mavi Marmara')],foot='Kalkışa kalan süre kilit ekranında')
+D['nk5']=lambda: nk_slide(4,'ilan','tag','İlanlar','Adada al, adada sat.',[('İlanını ver','Ada içinde ikinci el'),('Adadaki ilanlara göz at',''),('Satıcıya telefonla ulaş','')])
+D['nk6']=lambda: f"""{NK_CSS}<div class=c style="background:#171412;color:#fff">
+<div class=blob style="width:800px;height:800px;right:-380px;top:-380px;background:#FF5A2D"></div><div class=blob style="width:760px;height:760px;left:-360px;bottom:-380px;background:#2a2420"></div>
+<div class=hd>{logo('#fff')}<div class=pill style="background:#fff;color:#171412">ŞİMDİ DENE</div></div>
+<div style="height:90px"></div>
+<h1 style="font-size:100px">Hepsi<br>tek uygulamada.<br><span style="color:#FF5A2D">Hemen indir.</span></h1>
+<div class=sub style="color:#d9d2cb">Bülten, Topluluk, Tarifeler ve İlanlar. Kınalıada, Burgazada, Heybeliada ve Büyükada.</div>
+<style>.nk6 .bdg span{{background:#171412!important;color:#fff!important}}</style><div class="vis nk6" style="display:flex;flex-direction:column;justify-content:flex-end;gap:26px"><div style="background:#fff;color:#171412;border-radius:38px;padding:36px 40px;display:flex;flex-direction:column;gap:22px;position:relative;z-index:2"><div style="font-weight:700;font-size:54px;letter-spacing:-.03em">Linke tıkla, indir.</div>{badge_row().replace('class=bdg','class=bdg style="gap:18px"')}<div style="font-size:28px;color:#5a504a">Google Play ve App Store'da "adakolay"</div></div>
+<div style="display:flex;justify-content:flex-end">{nkdots(5)}</div></div></div>"""
+def nkrow(ic,name,line,bg,fg):
+    return f'<div style="background:{bg};color:{fg};border-radius:42px;padding:34px 40px;display:flex;align-items:center;gap:34px;box-shadow:0 12px 0 rgba(0,0,0,.22)"><svg width="120" height="120" viewBox="0 0 80 80" style="flex:none"><rect width="80" height="80" rx="24" fill="#FF5A2D"/><g transform="translate(8 8) scale(.8)">{IC2[ic]}</g></svg><div><div style="font-weight:700;font-size:60px;letter-spacing:-.035em;line-height:1">{name}</div><div style="font-size:36px;margin-top:10px;opacity:.82">{line}</div></div></div>'
+D['nkstory']=lambda: f"""{NK_CSS}<div class=c style="background:#FF5A2D;color:#fff">
+<div class=blob style="width:1000px;height:1000px;right:-480px;bottom:-420px;background:#E84A1F"></div>
+<div class=hd>{logo('#fff').replace("<b>","<b style='color:#171412'>")}<div class=pill style="background:#171412">YENİ</div></div>
+<div style="height:40px"></div>
+<h1 style="font-size:112px">Nasıl<br>kullanılır?</h1>
+<div class=sub style="color:#fff;margin-top:18px;font-size:38px">4 modül, her biri birkaç dokunuş.</div>
+<div class=vis style="display:flex;flex-direction:column;justify-content:center;gap:26px;margin-top:34px">
+{nkrow('mega','Bülten','Adanı seç, duyuruları gör','#171412','#fff')}{nkrow('chat','Topluluk','Soru sor, fotoğraf paylaş','#F8F5F2','#171412')}{nkrow('ferry','Tarifeler','İskeleyi seç, seferleri gör','#0E3B47','#fff')}{nkrow('tag','İlanlar','İlan ver, satıcıyı ara','#F3E5D8','#171412')}
+<div style="text-align:center;font-weight:700;font-size:44px;margin-top:14px;position:relative;z-index:2">Linke tıkla, indir.</div></div></div>"""
+
+# --- POS: ÖKC/TSM (tutarı cihaza ayrıca yazmayın) ---
+def pnode(n,t,s2,bg,fg,nb='#FF5A2D',nc='#fff'):
+    return f'<div class=pn style="background:{bg};color:{fg}"><div class=pnn style="background:{nb};color:{nc}">{n}</div><div><div class=pnt>{t}</div><div class=pns>{s2}</div></div></div>'
+D['okc']=lambda: f"""<style>.pf{{display:flex;gap:18px;align-items:stretch}}.story .pf{{flex-direction:column;gap:20px}}.pn{{flex:1;border-radius:36px;padding:28px 24px 32px;box-shadow:0 10px 0 rgba(0,0,0,.14)}}.story .pn{{padding:30px 40px;display:flex;align-items:center;gap:30px}}.story .pnn{{margin:0!important;flex:none}}.story .gmp{{display:none}}.story .sub{{font-size:34px!important}}
+.pnn{{width:64px;height:64px;border-radius:50%;background:#FF5A2D;color:#fff;font-weight:700;font-size:38px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}}.pnt{{font-weight:700;font-size:38px;letter-spacing:-.03em;line-height:1.08}}.pns{{font-size:27px;margin-top:10px;opacity:.8;line-height:1.3}}
+.story .pnt{{font-size:52px}}.story .pns{{font-size:32px}}.arrow{{align-self:center;font-weight:700;font-size:44px;color:#FF5A2D;flex:none}}.story .arrow{{transform:rotate(90deg);margin:-8px 0;font-size:40px}}
+.chp{{display:flex;gap:14px;flex-wrap:wrap}}.chp span{{background:#171412;color:#fff;font-weight:600;font-size:30px;padding:16px 30px;border-radius:99px}}.story .chp span{{font-size:36px}}</style>
+<div class=c style="background:#F8F5F2;color:#171412">
+<div class=blob style="width:640px;height:640px;right:-300px;top:-360px;background:#FBD5C5"></div>
+<div class=hd>{logo('#171412')}<div class=pill>ÖKC · TSM</div></div>
+<div style="height:46px"></div>
+<h1>Tutarı cihaza<br><span style="color:#FF5A2D">ayrıca yazmayın.</span></h1>
+<div class=sub style="color:#5a504a">Kasada Nakit ya da Kart'a basın, satır ve tutar yazar kasaya gitsin.</div>
+<div class=vis style="display:flex;flex-direction:column;justify-content:space-evenly;gap:24px;margin-top:26px">
+<div class=pf>{pnode('1','Kasada','Nakit ya da Kart\'a bas','#fff','#171412')}<div class=arrow>→</div>{pnode('2','Yazar kasa','Satır ve tutar cihaza gider','#171412','#fff')}<div class=arrow>→</div>{pnode('3','Fiş','Cihazdan çıkar','#FF5A2D','#fff','#fff','#FF5A2D')}</div>
+<div><div style="font-weight:700;font-size:34px;margin-bottom:14px">TSM ile ödeme</div><div class=chp><span>Masada</span><span>Kapıda</span><span>Android yazar kasa POS</span></div></div>
+<div class=gmp style="font-size:26px;color:#5a504a">GMP-3 bağlantılı yazar kasa POS'larla çalışır. Cihaz desteği marka ve modele göre değişir.</div>
+<div style="font-weight:700;font-size:34px;position:relative;z-index:2">Ücretsiz demo için DM · adakolay.com</div></div></div>"""
+
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
+def fmts(n):
+    # carousel slaytları yalnızca gönderi, nkstory yalnızca story üretir
+    if n=='nkstory': return (('story',1920),)
+    if n.startswith('nk'): return (('post',1350),)
+    return (('post',1350),('story',1920))
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1080,'height':1350})
         for n,f in D.items():
             if ONLY and n not in ONLY: continue
-            for fmt,h in (('post',1350),('story',1920)):
+            for fmt,h in fmts(n):
                 await pg.set_viewport_size({'width':1080,'height':h})
                 await pg.set_content(f'<html><head><style>{CSS}</style></head><body class="{fmt}">{f()}</body></html>')
                 await pg.wait_for_timeout(300)
@@ -212,5 +296,5 @@ asyncio.run(main())
 from PIL import Image
 for n in D:
     if ONLY and n not in ONLY: continue
-    for fmt in('post','story'):
+    for fmt,_ in fmts(n):
         Image.open(f'{n}_{fmt}.png').convert('RGB').save(f'{OUT}/new_{n}_{fmt}.jpg',quality=93)

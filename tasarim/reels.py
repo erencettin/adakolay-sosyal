@@ -1,3 +1,7 @@
+# KURALLAR (kullanıcı onayladı):
+# - "Çok yakında" / "haberdar ol" etiketi veya ifadesi KULLANMA. Uygulama Google Play ve App Store'da YAYINDA; CTA: "Linke tıkla, indir".
+# - Reels'te ZOOM (zoompan) ve titreme/kayma YOK: sahneler sabit kareler, yalnızca sahneler arası yumuşak geçiş.
+# - "etkinlik" ifadesi kullanma (uygulamada yok). Telifli müzik kullanma.
 # ada'kolay reels üretici: sahneleri HTML olarak çizer (Playwright), ffmpeg ile zoom + geçişli MP4 yapar.
 # Kullanım: python3 reels.py  (çıktı: ../2026-12-01/reel_*.mp4 ve reel_*_cover.jpg)
 import asyncio, os, subprocess, sys, shutil
@@ -73,14 +77,14 @@ REELS={
  ('sea','3 · Tarifeler',f'Vapura {O}3 adımda{Z} bak.','Şehir Hatları ve Mavi Marmara seferleri:','ferry',['Kalkış iskelesini seç','Varış iskelesini seç','En yakın seferleri gör']),
  ('sand','4 · İlanlar',f'Adada ikinci el, {O}bir dokunuş.{Z}','Ada içinde alım-satım:','tag',['İlanını ver','Satıcıya telefonla ulaş']),
  ('teal','5 · Yerel hizmetler',f'Eczaneden ustaya, {OT}ada bir arada.{Z}','Çalışma saatleri aynı yerde:','cross',['Nöbetçi eczane ve veteriner','Berber ve usta']),
- ('orange','Çok yakında',f'Haberdar olmak için {K}takip et.{Z}','ada\'kolay · Adalar uygulaması','check')],
+ ('orange','Şimdi indir',f'Linke tıkla, {K}hemen indir.{Z}','Google Play ve App Store\'da "adakolay"','check')],
 'reel_app_bir_gun':[
  ('sand','Adada bir gün',f'Bir günün {O}ada hali.{Z}','Sabahtan akşama ada\'kolay yanında.','sun'),
  ('sea','Sabah · Tarifeler',f'Vapura {O}yetişecek misin?{Z}','Tarifeler modülünde:','ferry',['Kalkış ve varış iskelesini seç','En yakın seferleri gör','Kalkışa kalan süre kilit ekranında']),
  ('teal','Öğlen · Yerel hizmetler',f'Nöbetçi eczane {OT}hangisi?{Z}','Yerel hizmetlerde aynı yerde:','cross',['Nöbetçi eczane','Veteriner, berber, usta','Çalışma saatleri']),
  ('dark','Akşam · Bülten',f'Adada olanı {O}kaçırma.{Z}','Yalnızca seçtiğin adadan:','mega',['Duyurular ve kesintiler','Anketler']),
  ('cream','Akşam · Topluluk',f'Komşularınla {O}konuş.{Z}','Topluluk akışında:','chat',['Soru sor','Fotoğraf ve video paylaş']),
- ('orange','Çok yakında',f'Hepsi {K}tek uygulamada.{Z}','ada\'kolay · Haberdar olmak için takip et','check')],
+ ('orange','Şimdi indir',f'Hepsi {K}tek uygulamada.{Z}','Linke tıkla, indir · Google Play ve App Store','check')],
 'reel_pos_kasa':[
  ('dark','Kasa programı',f'Kasa programında {O}ne aramalı?{Z}','Restoran, kafe ve market için 5 şey:','recv'),
  ('cream','1 · Barkodlu satış',f'Okut, sat, {O}stoğu izle.{Z}','Market için tek ekran:','bar',['Barkodu okut','Satışı yap','Stoğu takip et']),
@@ -104,7 +108,7 @@ REELS['reel_app_gunluk']=[
  ('sand','3 · Ortak sepet',f'Arkadaşlarınla {O}tek sipariş.{Z}','Herkes kendi ürününü ekler:','chat',['Arkadaşlarınla birleş','Herkes kendi ürününü ekler','Kimin ne ödeyeceği hazır']),
  ('teal','4 · Canlı takip',f'Siparişin {OT}kilit ekranında.{Z}','4 adımı canlı gör:','pin',['Alındı, hazırlanıyor','Yolda, teslim','Tahmini varış ve kalan süre']),
  ('sea','Üç adımda',f'Adanı seç, {O}sipariş ver, takip et.{Z}','Teslimat, bülten ve tarifeler adana göre gelir.','check'),
- ('orange','Çok yakında',f'Haberdar olmak için {K}takip et.{Z}','ada\'kolay · Adalar uygulaması','check')]
+ ('orange','Şimdi indir',f'Linke tıkla, {K}hemen indir.{Z}','Google Play ve App Store\'da "adakolay"','check')]
 REELS['reel_app_yayinda']=[
  ('dark','Yayında',f'Adalar için uygulama {O}artık yayında.{Z}','Google Play ve App Store\'da ada\'kolay.','check'),
  ('cream','1 · Yemek ve market',f'Adanın dükkânları {O}kapınızda.{Z}','Restoran, fırın ve market siparişi:','cart',['Adanın işletmelerinden sipariş','Kapıda nakit ya da kartla ödeme']),
@@ -123,11 +127,11 @@ REELS['reel_app_moduller']=[
 NOVOICE={'reel_app_moduller'}
 SES={
 'reel_app_yayinda':['ada kolay Adalar uygulaması artık Google Play ve App Store\'da.','Adanın restoranları, fırınları ve marketleri kapıya geliyor.','Siparişin her adımı, kilit ekranından canlı takip edilir.','Şehir Hatları ve Mavi Marmara seferleri tek yerde. Kalkışa kalan süre kilit ekranında.','Su, tüp ve ortak sepet de birkaç dokunuşta.','Duyurular, nöbetçi eczane ve ikinci el ilanlar da uygulamada.','Dört adada hizmette. Linke tıklayın, hemen indirin.'],
-'reel_app_adalilar':['Vapur saati, ilan, eczane. Hepsi ayrı yerde mi?','Bülten: duyurular, kesintiler, anketler.','Toplulukta soru sor, fotoğraf ve video paylaş.','Tarifelerde iskeleyi seç, en yakın seferleri gör.','İlanlarda adada al, adada sat. Satıcıya telefonla ulaş.','Nöbetçi eczane, veteriner, berber, usta. Hepsi tek listede.','Çok yakında. Takip et, haberdar ol.'],
-'reel_app_bir_gun':['Adada bir gün nasıl geçer? Ada kolay yanında.','Sabah vapura yetişecek misin? En yakın seferleri gör.','Öğlen nöbetçi eczane hangisi? Hepsi aynı yerde.','Akşam duyuruları ve kesintileri kaçırma.','Komşularınla sohbet et.','Hepsi tek uygulamada. Çok yakında.'],
+'reel_app_adalilar':['Vapur saati, ilan, eczane. Hepsi ayrı yerde mi?','Bülten: duyurular, kesintiler, anketler.','Toplulukta soru sor, fotoğraf ve video paylaş.','Tarifelerde iskeleyi seç, en yakın seferleri gör.','İlanlarda adada al, adada sat. Satıcıya telefonla ulaş.','Nöbetçi eczane, veteriner, berber, usta. Hepsi tek listede.','Linke tıklayın, hemen indirin.'],
+'reel_app_bir_gun':['Adada bir gün nasıl geçer? Ada kolay yanında.','Sabah vapura yetişecek misin? En yakın seferleri gör.','Öğlen nöbetçi eczane hangisi? Hepsi aynı yerde.','Akşam duyuruları ve kesintileri kaçırma.','Komşularınla sohbet et.','Hepsi tek uygulamada. Linke tıklayın, hemen indirin.'],
 'reel_pos_kasa':['Kasa programında nelere bakmalı? Beş şey.','Barkodu okut, satışı yap, stoğu takip et.','Q R menü: müşteri menüyü açar, sipariş verir, garson çağırır.','Ö K C ve T S M entegrasyonu hazır.','İnternet kesilse de satış durmaz.','Ödeme bölünür: nakit, kart, yemek kartı, döviz.','Ücretsiz dene. Kart bilgisi istenmez.'],
 'reel_pos_akis':['Sipariş masada başlar, kasada biter.','Masa: garson siparişi telefondan alır.','Mutfak: adisyon yazıcıya ve ekrana düşer.','Kasa: ödeme nakit, kart, yemek kartı veya dövizle bölünür.','İnternet kesilse de satış sürer.','Ücretsiz dene. Kart bilgisi istenmez.'],
-'reel_app_gunluk':['Hepsi tek yerden gelse? Yemek, market, su, tüp.','Adanın restoranları, fırınları, marketleri kapında.','Damacana ve tüpü birkaç dokunuşla sipariş et.','Arkadaşlarınla tek siparişte birleş.','Siparişini kilit ekranından canlı takip et.','Adanı seç, sipariş ver, takip et.','Çok yakında. Takip et, haberdar ol.']}
+'reel_app_gunluk':['Hepsi tek yerden gelse? Yemek, market, su, tüp.','Adanın restoranları, fırınları, marketleri kapında.','Damacana ve tüpü birkaç dokunuşla sipariş et.','Arkadaşlarınla tek siparişte birleş.','Siparişini kilit ekranından canlı takip et.','Adanı seç, sipariş ver, takip et.','Linke tıklayın, hemen indirin.']}
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 if ONLY: REELS={k:v for k,v in REELS.items() if k in ONLY}
 X=0.5; FPS=30; ANIM=2.0; VOICE='en-US-AvaMultilingualNeural'
