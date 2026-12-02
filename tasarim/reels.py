@@ -14,6 +14,11 @@ CSS='''*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1920p
 .tile{width:300px;height:300px;border-radius:84px;display:flex;align-items:center;justify-content:center;margin-bottom:64px;box-shadow:0 14px 0 rgba(0,0,0,.14)}
 .kick{display:inline-block;align-self:flex-start;font-weight:600;font-size:32px;padding:14px 30px;border-radius:99px;background:#FF5A2D;color:#fff;margin-bottom:34px}
 h1{font-weight:700;font-size:112px;line-height:1.06;letter-spacing:-.035em}
+@keyframes up{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.55)}65%{transform:scale(1.07)}to{opacity:1;transform:scale(1)}}
+.tile{animation:pop .65s cubic-bezier(.2,.8,.2,1) .05s both}.kick{animation:up .5s cubic-bezier(.2,.8,.2,1) .25s both}
+h1{animation:up .65s cubic-bezier(.2,.8,.2,1) .35s both}p{animation:up .6s cubic-bezier(.2,.8,.2,1) .6s both}
+.it{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
 .it{display:flex;align-items:center;gap:26px;border-radius:30px;padding:24px 32px;margin-top:18px;font-weight:600;font-size:44px;letter-spacing:-.02em}
 .it .n{min-width:64px;height:64px;border-radius:50%;background:#FF5A2D;color:#fff;font-weight:700;font-size:38px;display:flex;align-items:center;justify-content:center}
 .sm .tile{width:190px;height:190px;border-radius:54px;margin-bottom:36px}.sm h1{font-size:96px}.sm p{font-size:40px;margin-top:22px}
@@ -51,7 +56,7 @@ def scene(th,i,n,kick,title,body,icon=None,items=None,outro=False):
     light=th in('cream','sand','teal')
     cb='rgba(23,20,18,.07)' if light else 'rgba(255,255,255,.13)'
     if th=='orange': cb='rgba(23,20,18,.18)'
-    its=''.join(f'<div class=it style="background:{cb}"><div class=n style="{"background:#171412" if th=="orange" else ""}">{j+1}</div><div>{t}</div></div>' for j,t in enumerate(items)) if items else ''
+    its=''.join(f'<div class=it style="background:{cb};animation-delay:{.85+j*.28:.2f}s"><div class=n style="{"background:#171412" if th=="orange" else ""}">{j+1}</div><div>{t}</div></div>' for j,t in enumerate(items)) if items else ''
     if items: ic=ic.replace('width="170" height="170"','width="110" height="110"')
     return f'''<html><head><style>{CSS}</style></head><body><div class=s style="background:{bg};color:{fg}">
 <div class=blob style="width:1100px;height:1100px;right:-480px;top:-300px;background:{bl}"></div>
@@ -91,35 +96,91 @@ REELS={
  ('dark','Bonus',f'İnternet kesilse de {O}satış sürer.{Z}','Günlük otomatik yedek de var.','wifi'),
  ('orange','Ücretsiz dene',f'Kart bilgisi {K}istenmez.{Z}','Ücretsiz demo için DM · adakolay.com','check')],
 }
-REELS['reel_app_gunluk']=[ # 12-05
- ('cream','Adada günlük ihtiyaç','Yemek, market, su-tüp... <span style="color:#FF5A2D">hepsi tek yerde olsa?</span>','Adalar uygulamasında şunlar da var.','sun'),
- ('dark','Yemek ve market','Yemek ve market <span style="color:#FF5A2D">ada\'da.</span>','Yemek-market bölümü.','cart'),
- ('sea','Su ve tüp','Su ve tüp <span style="color:#FF5A2D">ada\'da.</span>','Su-tüp bölümü.','drop'),
- ('sand','Ortak sepet','Ortak <span style="color:#FF5A2D">sepet.</span>','Adalar uygulamasında ortak sepet özelliği de var.','chat'),
- ('teal','Canlı takip','Canlı <span style="color:#0E6F7C">takip.</span>','Adalar uygulamasında canlı takip de var.','pin'),
- ('orange','Çok yakında','Haberdar olmak için <span style="color:#171412">takip et.</span>','ada\'kolay · Adalar uygulaması','check')]
+REELS['reel_app_gunluk']=[
+ ('cream','Adada günlük ihtiyaç',f'Hepsi tek yerden {O}gelse?{Z}','Yemek, market, su-tüp, ortak sepet ve canlı takip.','sun'),
+ ('dark','1 · Yemek ve market',f'Adanın dükkânları {O}kapında.{Z}','Restoranlar, fırınlar ve marketler:','cart',['Adadan sipariş ver','Kapıda nakit ya da kartla öde']),
+ ('sea','2 · Su ve tüp',f'Damacana ve tüp, {O}birkaç dokunuşta.{Z}','Sipariş ver, saati sen seç:','drop',['Damacana ve tüp seç','Teslim saatini sen seç']),
+ ('sand','3 · Ortak sepet',f'Arkadaşlarınla {O}tek sipariş.{Z}','Herkes kendi ürününü ekler:','chat',['Arkadaşlarınla birleş','Herkes kendi ürününü ekler','Kimin ne ödeyeceği hazır']),
+ ('teal','4 · Canlı takip',f'Siparişin {OT}kilit ekranında.{Z}','4 adımı canlı gör:','pin',['Alındı, hazırlanıyor','Yolda, teslim','Tahmini varış ve kalan süre']),
+ ('sea','Üç adımda',f'Adanı seç, {O}sipariş ver, takip et.{Z}','Teslimat, bülten ve tarifeler adana göre gelir.','check'),
+ ('orange','Çok yakında',f'Haberdar olmak için {K}takip et.{Z}','ada\'kolay · Adalar uygulaması','check')]
+SES={
+'reel_app_adalilar':['Vapur saati, ilan, eczane. Hepsi ayrı yerde mi?','Bülten: duyurular, kesintiler, anketler, etkinlikler.','Toplulukta soru sor, fotoğraf ve video paylaş.','Tarifelerde iskeleyi seç, en yakın seferleri gör.','İlanlarda adada al, adada sat. Satıcıya telefonla ulaş.','Nöbetçi eczane, veteriner, berber, usta. Hepsi tek listede.','Çok yakında. Takip et, haberdar ol.'],
+'reel_app_bir_gun':['Adada bir gün nasıl geçer? Ada kolay yanında.','Sabah vapura yetişecek misin? En yakın seferleri gör.','Öğlen nöbetçi eczane hangisi? Hepsi aynı yerde.','Akşam duyuruları ve kesintileri kaçırma.','Komşularınla sohbet et.','Hepsi tek uygulamada. Çok yakında.'],
+'reel_pos_kasa':['Kasa programında nelere bakmalı? Beş şey.','Barkodu okut, satışı yap, stoğu takip et.','Q R menü: müşteri menüyü açar, sipariş verir, garson çağırır.','Ö K C ve T S M entegrasyonu hazır.','İnternet kesilse de satış durmaz.','Ödeme bölünür: nakit, kart, yemek kartı, döviz.','Ücretsiz dene. Kart bilgisi istenmez.'],
+'reel_pos_akis':['Sipariş masada başlar, kasada biter.','Masa: garson siparişi telefondan alır.','Mutfak: adisyon yazıcıya ve ekrana düşer.','Kasa: ödeme nakit, kart, yemek kartı veya dövizle bölünür.','İnternet kesilse de satış sürer.','Ücretsiz dene. Kart bilgisi istenmez.'],
+'reel_app_gunluk':['Hepsi tek yerden gelse? Yemek, market, su, tüp.','Adanın restoranları, fırınları, marketleri kapında.','Damacana ve tüpü birkaç dokunuşla sipariş et.','Arkadaşlarınla tek siparişte birleş.','Siparişini kilit ekranından canlı takip et.','Adanı seç, sipariş ver, takip et.','Çok yakında. Takip et, haberdar ol.']}
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 if ONLY: REELS={k:v for k,v in REELS.items() if k in ONLY}
-D=3.6; X=0.5
-async def render():
+X=0.5; FPS=30; ANIM=1.6; VOICE='en-US-AvaMultilingualNeural'
+import hashlib, wave
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+def dur(p): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))
+def tts(text):
+    h=hashlib.md5(text.encode()).hexdigest()[:10]; p=f'{TMP}/ses_{h}.mp3'
+    if not os.path.exists(p):
+        env=dict(os.environ)
+        px=os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
+        cmd=[sys.executable,'-m','edge_tts','--voice',VOICE,'--rate=+6%','--text',text,'--write-media',p]+(['--proxy',px] if px else [])
+        subprocess.run(cmd,check=True,env=env)
+    return p
+async def render(name,sc,Ds):
     async with async_playwright() as p:
         b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1080,'height':1920})
-        for name,sc in REELS.items():
-            for i,s in enumerate(sc):
-                th,kick,title,body,icon,*ex=s
-                await pg.set_content(scene(th,i,len(sc),kick,title,body,icon,ex[0] if ex else None)); await pg.wait_for_timeout(250)
-                await pg.screenshot(path=f'{TMP}/{name}_{i}.png')
+        for i,s in enumerate(sc):
+            th,kick,title,body,icon,*ex=s
+            await pg.set_content(scene(th,i,len(sc),kick,title,body,icon,ex[0] if ex else None)); await pg.wait_for_timeout(300)
+            d=f'{TMP}/{name}_{i}'; os.makedirs(d,exist_ok=True)
+            n=int(ANIM*FPS)
+            for f in range(n+1):
+                await pg.evaluate("t=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=t})",f/FPS*1000)
+                await pg.screenshot(path=f'{d}/{f:03d}.jpg',type='jpeg',quality=93)
+            if i==0: await pg.screenshot(path=f'{TMP}/{name}_cover.png')
         await b.close()
-def video(name,n):
+def music(dur_s,bpm,seed,out):
+    import numpy as np
+    sr=44100; beat=60/bpm; t=np.arange(int(sr*dur_s))/sr; o=np.zeros_like(t)
+    def note(f,st,l,a,k='pl'):
+        i=int(st*sr); n=min(int(l*sr),len(o)-i)
+        if n<=0: return
+        tt=np.arange(n)/sr
+        if k=='pl': e=np.exp(-tt*5)*(1-np.exp(-tt*200)); w=np.sin(2*np.pi*f*tt)+.3*np.sin(4*np.pi*f*tt)
+        else: e=np.minimum(tt/.15,1)*np.exp(-tt*1.2); w=np.sin(2*np.pi*f*tt)+.5*np.sin(2*np.pi*f*1.003*tt)
+        o[i:i+n]+=a*e*w
+    F=lambda m:440*2**((m-69)/12)
+    progs=[[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],[[62,65,69],[58,62,65],[55,58,62],[57,61,64]],[[55,59,62],[52,55,59],[60,64,67],[62,66,69]]]
+    pr=progs[seed%3]
+    for bb in range(int(dur_s/(beat*4))+1):
+        ch=pr[bb%4]; t0=bb*beat*4
+        for m in ch: note(F(m-12),t0,beat*4,.05,'pad')
+        note(F(ch[0]-24),t0,beat*2,.16); note(F(ch[0]-24),t0+beat*2,beat*2,.12)
+        for k in range(8): note(F(ch[k%3]+12+(12 if k%4==3 else 0)),t0+k*beat/2,beat,.09)
+        for k in range(4):
+            i=int((t0+k*beat)*sr); tt=np.arange(int(.15*sr))/sr
+            if i+len(tt)<len(o): o[i:i+len(tt)]+=.22*np.sin(2*np.pi*(120*np.exp(-tt*30)+40)*tt)*np.exp(-tt*18)
+    o=o/np.max(np.abs(o))*.55*np.minimum(1,t/.5)*np.minimum(1,(dur_s-t)/1.5)
+    with wave.open(out,'w') as w: w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((o*32767).astype(np.int16).tobytes())
+def video(name,n,Ds,starts,vo,total,seed):
     clips=[]
     for i in range(n):
-        c=f'{TMP}/{name}_{i}.mp4'
-        subprocess.run(['ffmpeg','-y','-v','error','-i',f'{TMP}/{name}_{i}.png','-vf',f"zoompan=z='1+0.0005*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={int(D*30)}:s=1080x1920:fps=30,format=yuv420p",'-c:v','libx264','-preset','veryfast','-crf','20',c],check=True); clips.append(c)
+        c=f'{TMP}/{name}_{i}.mp4'; hold=max(Ds[i]-ANIM,0)
+        subprocess.run(['ffmpeg','-y','-v','error','-framerate',str(FPS),'-i',f'{TMP}/{name}_{i}/%03d.jpg','-vf',f'tpad=stop_mode=clone:stop_duration={hold:.3f},format=yuv420p','-t',f'{Ds[i]:.3f}','-c:v','libx264','-preset','veryfast','-crf','18','-r',str(FPS),c],check=True); clips.append(c)
     inp=sum([['-i',c] for c in clips],[]); f='';last='[0:v]'
     for i in range(1,n):
-        off=i*(D-X); f+=f"{last}[{i}:v]xfade=transition=fade:duration={X}:offset={off:.2f}[v{i}];"; last=f'[v{i}]'
-    subprocess.run(['ffmpeg','-y','-v','error']+inp+['-filter_complex',f.rstrip(';'),'-map',last,'-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-movflags','+faststart','-r','30',f'{OUT}/{name}.mp4'],check=True)
+        f+=f"{last}[{i}:v]xfade=transition=fade:duration={X}:offset={starts[i]:.3f}[v{i}];"; last=f'[v{i}]'
+    silent=f'{TMP}/{name}_sessiz.mp4'
+    subprocess.run(['ffmpeg','-y','-v','error']+inp+['-filter_complex',f.rstrip(';'),'-map',last,'-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r',str(FPS),silent],check=True)
+    # ses: sahne basina anlatim + ducking'li muzik
+    mus=f'{TMP}/{name}_muzik.wav'; music(total,100+seed*4,seed,mus)
+    vin=sum([['-i',v] for v in vo],[]); parts=''
+    for i in range(n): parts+=f"[{i+2}:a]adelay={int((starts[i]+0.4)*1000)}|{int((starts[i]+0.4)*1000)}[a{i}];"
+    parts+=''.join(f'[a{i}]' for i in range(n))+f'amix=inputs={n}:normalize=0,asplit=2[v1][v2];[1:a]volume=0.55[m];[m][v1]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=450[md];[md][v2]amix=inputs=2:weights=0.6 1:normalize=0,loudnorm=I=-15:TP=-1.5[out]'
+    subprocess.run(['ffmpeg','-y','-v','error','-i',silent,'-i',mus]+vin+['-filter_complex',parts,'-map','0:v','-map','[out]','-c:v','copy','-c:a','aac','-b:a','160k','-t',f'{total:.3f}','-movflags','+faststart',f'{OUT}/{name}_sesli.mp4'],check=True)
     from PIL import Image
-    Image.open(f'{TMP}/{name}_0.png').convert('RGB').save(f'{OUT}/{name}_cover.jpg',quality=92)
-asyncio.run(render())
-for k,v in REELS.items(): video(k,len(v)); print(k)
+    Image.open(f'{TMP}/{name}_cover.png').convert('RGB').save(f'{OUT}/{name}_cover.jpg',quality=92)
+for seed,(name,sc) in enumerate(REELS.items()):
+    vo=[tts(t) for t in SES[name]]; assert len(vo)==len(sc),name
+    Ds=[max(3.2,dur(v)+0.9) for v in vo]; starts=[0.0]
+    for i in range(1,len(sc)): starts.append(starts[-1]+Ds[i-1]-X)
+    total=starts[-1]+Ds[-1]
+    asyncio.run(render(name,sc,Ds)); video(name,len(sc),Ds,starts,vo,total,seed); print(name,round(total,1),'sn')
