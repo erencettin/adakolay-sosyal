@@ -187,12 +187,12 @@ def video(name,n,Ds,starts,vo,total,seed):
     clips=[]
     for i in range(n):
         c=f'{TMP}/{name}_{i}.mp4'; hold=max(Ds[i]-(1/FPS if name in NOVOICE else ANIM),0)
-        subprocess.run(['ffmpeg','-y','-v','error','-framerate',str(FPS),'-i',f'{TMP}/{name}_{i}/%03d.jpg','-vf',f'tpad=stop_mode=clone:stop_duration={hold:.3f},format=yuv420p','-t',f'{Ds[i]:.3f}','-c:v','libx264','-preset','veryfast','-crf','18','-r',str(FPS),c],check=True); clips.append(c)
+        subprocess.run(['ffmpeg','-y','-v','error','-framerate',str(FPS),'-i',f'{TMP}/{name}_{i}/%03d.jpg','-vf',f'tpad=stop_mode=clone:stop_duration={hold:.3f},format=yuv420p','-t',f'{Ds[i]:.3f}','-c:v','libx264','-preset','slow','-crf','12','-r',str(FPS),c],check=True); clips.append(c)
     inp=sum([['-i',c] for c in clips],[]); f='';last='[0:v]'
     for i in range(1,n):
         f+=f"{last}[{i}:v]xfade=transition={'smoothleft' if not vo else 'fade'}:duration={X}:offset={starts[i]:.3f}[v{i}];"; last=f'[v{i}]'
     silent=f'{TMP}/{name}_sessiz.mp4'
-    subprocess.run(['ffmpeg','-y','-v','error']+inp+['-filter_complex',f.rstrip(';'),'-map',last,'-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r',str(FPS),silent],check=True)
+    subprocess.run(['ffmpeg','-y','-v','error']+inp+['-filter_complex',f.rstrip(';'),'-map',last,'-c:v','libx264','-preset','slow','-crf','12','-pix_fmt','yuv420p','-r',str(FPS),silent],check=True)
     # ses: sahne basina anlatim + ducking'li muzik
     mus=f'{TMP}/{name}_muzik.wav'; music(total,100+seed*4,seed,mus)
     if not vo:
