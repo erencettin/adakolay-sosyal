@@ -75,7 +75,8 @@
           "story": "2026-12-02/new_yayinda_story.jpg",
           "caption": "ada'kolay Adalar uygulaması artık Google Play ve App Store'da. 🧡\nYemek ve market siparişi, su ve tüp, ortak sepet, canlı sipariş takibi, vapur tarifeleri, bülten, yerel hizmetler ve ikinci el ilanlar. Kınalıada, Burgazada, Heybeliada ve Büyükada için tek uygulamada.\nLinke tıklayın, hemen indirin.\nGoogle Play: https://play.google.com/store/apps/details?id=com.adakolay.adakolay\nApp Store: https://apps.apple.com/tr/app/adakolay/id6807188880?l=tr\n\n#adakolay #adalar #büyükada #heybeliada #burgazada #kınalıada #uygulama",
           "alt": "Koyu zeminde 'Adalar için uygulama artık yayında' başlığı, altı özellik kartı ve Google Play ile App Store'da yayında bilgisi.",
-          "status": "pending"
+          "status": "hold",
+          "hold_reason": "Uygulamada şu an yalnızca Bülten, Topluluk, İlanlar, Yerel hizmetler var; içerik fazla özellik anlatıyor"
         },
         {
           "id": "reel_app_yayinda",
@@ -84,7 +85,8 @@
           "cover": "2026-12-02/reel_app_yayinda_cover.jpg",
           "caption": "ada'kolay Adalar uygulaması Google Play ve App Store'da yayında. 🧡\nYemek ve market, canlı sipariş takibi, vapur tarifeleri, su ve tüp, ortak sepet, bülten, nöbetçi eczane ve ikinci el ilanlar. Dört adada, tek uygulamada.\nLinke tıklayın, hemen indirin.\nGoogle Play: https://play.google.com/store/apps/details?id=com.adakolay.adakolay\nApp Store: https://apps.apple.com/tr/app/adakolay/id6807188880?l=tr\n\n#adakolay #adalar #büyükada #heybeliada #burgazada #kınalıada #uygulama",
           "alt": "Adalar uygulamasının Google Play ve App Store'da yayına çıktığını ve özelliklerini anlatan sesli video.",
-          "status": "pending"
+          "status": "hold",
+          "hold_reason": "Uygulamada şu an yalnızca Bülten, Topluluk, İlanlar, Yerel hizmetler var; içerik fazla özellik anlatıyor"
         },
         {
           "id": "app_03_tarifeler",
@@ -135,6 +137,24 @@
           "alt": "Yemek-market, su-tüp, ortak sepet ve canlı takip özelliklerini adım adım anlatan sesli kısa video.",
           "status": "hold",
           "hold_reason": "Uygulama Google Play'de yayına çıktı; 'çok yakında' tonu güncellenmeli"
+        },
+        {
+          "id": "app_07_moduller",
+          "type": "post",
+          "post": "2026-12-02/new_moduller_post.jpg",
+          "story": "2026-12-02/new_moduller_story.jpg",
+          "caption": "Adaya dair her şey ada'kolay'da. 🧡\nBülten: duyurular, kesintiler, anketler ve etkinlikler.\nTopluluk: soru sor, fotoğraf ve video paylaş.\nİlanlar: adada al, adada sat.\nYerel hizmetler: nöbetçi eczane, veteriner, berber, usta.\nLinke tıklayın, hemen indirin.\nGoogle Play: https://play.google.com/store/apps/details?id=com.adakolay.adakolay\nApp Store: https://apps.apple.com/tr/app/adakolay/id6807188880?l=tr\n\n#adakolay #adalar #büyükada #heybeliada #burgazada #kınalıada #uygulama",
+          "alt": "Koyu zeminde 'Adaya dair her şey burada' başlığı; Bülten, Topluluk, İlanlar ve Yerel hizmetler kartları; Google Play ve App Store'da indirme çağrısı.",
+          "status": "pending"
+        },
+        {
+          "id": "reel_app_moduller",
+          "type": "reel",
+          "video": "2026-12-02/reel_app_moduller_muzikli.mp4",
+          "cover": "2026-12-02/reel_app_moduller_cover.jpg",
+          "caption": "Adaya dair her şey tek uygulamada. 🧡\nBülten: duyurular, kesintiler, anketler ve etkinlikler.\nTopluluk: soru sor, fotoğraf ve video paylaş.\nİlanlar: adada al, adada sat.\nYerel hizmetler: nöbetçi eczane, veteriner, berber, usta.\nLinke tıklayın, hemen indirin.\nGoogle Play: https://play.google.com/store/apps/details?id=com.adakolay.adakolay\nApp Store: https://apps.apple.com/tr/app/adakolay/id6807188880?l=tr\n\n#adakolay #adalar #büyükada #heybeliada #burgazada #kınalıada #uygulama",
+          "alt": "Bülten, Topluluk, İlanlar ve Yerel hizmetleri adım adım gösteren, müzikli kısa video.",
+          "status": "pending"
         }
       ]
     },
