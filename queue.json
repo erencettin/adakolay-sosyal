@@ -69,13 +69,32 @@
           "musical_republished_at": "2026-12-02"
         },
         {
+          "id": "app_06_yayinda",
+          "type": "post",
+          "post": "2026-12-02/new_yayinda_post.jpg",
+          "story": "2026-12-02/new_yayinda_story.jpg",
+          "caption": "ada'kolay Adalar uygulaması artık Google Play'de. 🧡\nYemek ve market siparişi, su ve tüp, ortak sepet, canlı sipariş takibi, vapur tarifeleri, bülten, yerel hizmetler ve ikinci el ilanlar. Kınalıada, Burgazada, Heybeliada ve Büyükada için tek uygulamada.\nGoogle Play'de \"adakolay\" diye aratın ya da görseldeki QR kodu okutun.\nadakolay.com/urunler/adalar\n\n#adakolay #adalar #büyükada #heybeliada #burgazada #kınalıada #googleplay",
+          "alt": "Koyu zeminde 'Adalar için uygulama artık yayında' başlığı, altı özellik kartı ve Google Play QR kodu.",
+          "status": "pending"
+        },
+        {
+          "id": "reel_app_yayinda",
+          "type": "reel",
+          "video": "2026-12-02/reel_app_yayinda_sesli.mp4",
+          "cover": "2026-12-02/reel_app_yayinda_cover.jpg",
+          "caption": "ada'kolay Adalar uygulaması Google Play'de yayında. 🧡\nYemek ve market, canlı sipariş takibi, vapur tarifeleri, su ve tüp, ortak sepet, bülten, nöbetçi eczane ve ikinci el ilanlar. Dört adada, tek uygulamada.\nGoogle Play'de \"adakolay\" diye aratın.\nadakolay.com/urunler/adalar\n\n#adakolay #adalar #büyükada #heybeliada #burgazada #kınalıada #googleplay",
+          "alt": "Adalar uygulamasının Google Play'de yayına çıktığını ve özelliklerini anlatan sesli video.",
+          "status": "pending"
+        },
+        {
           "id": "app_03_tarifeler",
           "post": "2026-12-01/new_tarifeler_post.jpg",
           "story": "2026-12-01/new_tarifeler_story.jpg",
           "caption": "Vapur saati cebinde. ⛴️\nŞehir Hatları ve Mavi Marmara seferleri tek ekranda. Kalkışa kalan süre kilit ekranında.\nÇok yakında. 🧡\n\n#adakolay #vapur #adalarvapuru #şehirhatları #mavimarmara #adalar #büyükada",
           "alt": "Lacivert-turkuaz zeminde vapur çizimi; Şehir Hatları ve Mavi Marmara etiketleri.",
-          "status": "pending",
-          "type": "post"
+          "status": "hold",
+          "type": "post",
+          "hold_reason": "Uygulama Google Play'de yayına çıktı; 'çok yakında' tonu güncellenmeli"
         },
         {
           "id": "reel_app_bir_gun",
@@ -84,7 +103,8 @@
           "cover": "2026-12-01/reel_app_bir_gun_cover.jpg",
           "caption": "Adada bir gün. ☀️\nSabah vapur saati, öğlen nöbetçi eczane, akşam adadaki duyurular. Hepsi ada'kolay'da.\nÇok yakında. 🧡\n\n#adakolay #adalar #vapur #nöbetçieczane #büyükada #heybeliada",
           "alt": "Sabah, öğlen, akşam: tarifeler, yerel hizmetler ve bülten.",
-          "status": "pending"
+          "status": "hold",
+          "hold_reason": "Uygulama Google Play'de yayına çıktı; 'çok yakında' tonu güncellenmeli"
         },
         {
           "id": "app_04_ilan",
@@ -92,8 +112,9 @@
           "story": "2026-12-01/new_ilan_story.jpg",
           "caption": "Adada ikinci el, bir dokunuş uzakta. 🏷️\nAda içinde alım-satım ilanı ver, satıcıya telefonla ulaş.\nÇok yakında. 🧡\n\n#adakolay #ikinciel #adailanları #adalar #büyükada #heybeliada #burgazada",
           "alt": "Turuncu 'İkinci el' fiyat etiketi; bisiklet, eşya ve telefon etiketleri.",
-          "status": "pending",
-          "type": "post"
+          "status": "hold",
+          "type": "post",
+          "hold_reason": "Uygulama Google Play'de yayına çıktı; 'çok yakında' tonu güncellenmeli"
         },
         {
           "id": "app_05_yerel",
@@ -101,8 +122,9 @@
           "story": "2026-12-01/new_yerel_story.jpg",
           "caption": "Eczaneden ustaya, ada bir arada. 🧰\nNöbetçi eczane, veteriner, berber, usta. Çalışma saatleri aynı yerde.\nÇok yakında. 🧡\n\n#adakolay #nöbetçieczane #adalar #yerelhizmetler #büyükada #heybeliada",
           "alt": "Nöbetçi eczane, veteriner, berber ve usta satırları.",
-          "status": "pending",
-          "type": "post"
+          "status": "hold",
+          "type": "post",
+          "hold_reason": "Uygulama Google Play'de yayına çıktı; 'çok yakında' tonu güncellenmeli"
         },
         {
           "id": "reel_app_gunluk",
@@ -111,7 +133,8 @@
           "cover": "2026-12-02/reel_app_gunluk_cover.jpg",
           "caption": "Adada ihtiyaçların bitmez. Hepsi tek yerden gelse? 🏝️\n🛒 Yemek ve market: adanın restoranları, fırınları ve marketleri kapında.\n💧 Su ve tüp: birkaç dokunuşla sipariş et, saatini sen seç.\n👥 Ortak sepet: arkadaşlarınla tek siparişte birleş, kimin ne ödeyeceği hazır.\n📍 Canlı takip: siparişin kilit ekranında.\nÇok yakında. Haberdar olmak için bizi takip et. 🧡\n\n#adakolay #adalar #adalılar #büyükada #heybeliada #burgazada #kınalıada",
           "alt": "Yemek-market, su-tüp, ortak sepet ve canlı takip özelliklerini adım adım anlatan sesli kısa video.",
-          "status": "pending"
+          "status": "hold",
+          "hold_reason": "Uygulama Google Play'de yayına çıktı; 'çok yakında' tonu güncellenmeli"
         }
       ]
     },

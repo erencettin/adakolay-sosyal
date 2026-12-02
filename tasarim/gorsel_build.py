@@ -116,6 +116,40 @@ D['barkod']=lambda: f"""
 <div class=stp>{stp('1','Okut','Barkodlu satış','#fff','#171412')}{stp('2','Sat','Tek ekranda','#171412','#fff')}{stp('3','İzle','Stok takibi','#fff','#171412')}</div>
 </div><div style="position:relative;z-index:2;text-align:center;font-weight:600;font-size:34px;margin-top:22px">Ücretsiz demo için DM · adakolay.com</div></div>"""
 
+# --- YAYINDA (Google Play) duyurusu: özellik ızgarası (gönderi) + QR odaklı (story) ---
+import qrcode, io, base64
+PLAY='https://play.google.com/store/apps/details?id=com.adakolay.adakolay'
+def qr_uri():
+    q=qrcode.QRCode(border=1,box_size=12,error_correction=qrcode.constants.ERROR_CORRECT_M); q.add_data(PLAY); q.make(fit=True)
+    im=q.make_image(fill_color='#171412',back_color='white').convert('RGB'); b=io.BytesIO(); im.save(b,'PNG'); return 'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
+IC2={'cart':'<path d="M8 14h12l8 36h32l8-26H24" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="62" r="6" fill="#fff"/><circle cx="56" cy="62" r="6" fill="#fff"/>',
+'drop':'<path d="M40 8C28 26 18 38 18 50a22 22 0 0 0 44 0C62 38 52 26 40 8z" fill="#fff"/>',
+'chat':'<path d="M12 16h56a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H38L22 72V60h-10a8 8 0 0 1-8-8V24a8 8 0 0 1 8-8z" fill="#fff"/><g fill="#FF5A2D"><circle cx="28" cy="38" r="5"/><circle cx="42" cy="38" r="5"/><circle cx="56" cy="38" r="5"/></g>',
+'pin':'<path d="M40 74C24 52 18 42 18 32a22 22 0 0 1 44 0c0 10-6 20-22 42z" fill="#fff"/><circle cx="40" cy="32" r="9" fill="#FF5A2D"/>',
+'ferry':'<rect x="26" y="30" width="30" height="14" rx="4" fill="#fff"/><rect x="34" y="20" width="16" height="12" rx="3" fill="#fff"/><path d="M12 46h56l-8 14H22z" fill="#fff"/><path d="M6 68q8-6 17 0t17 0 17 0 17 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>',
+'mega':'<path d="M14 34h12l30-16v44L26 46H14z" fill="#fff"/><rect x="22" y="46" width="10" height="18" rx="4" fill="#fff"/>'}
+def tile(ic,t,s2):
+    return f'<div class=ftl><svg width="78" height="78" viewBox="0 0 80 80"><rect width="80" height="80" rx="22" fill="#FF5A2D"/><g transform="translate(10 10) scale(.75)">{IC2[ic]}</g></svg><div><div class=ft>{t}</div><div class=fs>{s2}</div></div></div>'
+FEAT=[('cart','Yemek &amp; Market','Kapıda nakit ya da kart'),('drop','Su &amp; Tüp','Saatini sen seç'),('chat','Ortak sepet','Tek siparişte birleş'),('pin','Canlı takip','Kilit ekranında'),('ferry','Vapur tarifeleri','Şehir Hatları, Mavi Marmara'),('mega','Bülten','Duyurular ve kesintiler')]
+D['yayinda']=lambda: f"""
+<style>.ftl{{display:flex;align-items:center;gap:20px;background:#221E1B;border-radius:28px;padding:22px 24px}}.ft{{font-weight:700;font-size:33px;letter-spacing:-.02em;color:#fff;line-height:1.15}}.fs{{font-size:23px;color:#b9b1aa;margin-top:2px}}
+.grid{{display:grid;grid-template-columns:1fr 1fr;gap:16px}}.story .grid{{display:none}}.sg{{display:none}}.story .sg{{display:flex;flex-wrap:wrap;gap:16px}}.sg span{{background:#2a2420;color:#fff;font-weight:600;font-size:34px;padding:16px 30px;border-radius:99px}}
+.row{{display:flex;align-items:center;gap:30px;background:#fff;color:#171412;border-radius:36px;padding:24px 34px}}.row img{{width:200px;height:200px;border-radius:14px}}
+.story .row{{flex-direction:column;padding:44px;gap:26px;text-align:center}}.story .row img{{width:460px;height:460px}}
+.rt1{{font-weight:700;font-size:44px;letter-spacing:-.03em;line-height:1.1}}.story .rt1{{font-size:58px}}.rt2{{font-size:28px;color:#5a504a;margin-top:10px}}.story .rt2{{font-size:36px}}
+.story h1{{font-size:112px}}</style>
+<div class=c style="background:#171412;color:#fff">
+<div class=blob style="width:900px;height:900px;right:-520px;top:-500px;background:#FF5A2D"></div>
+<div class=blob style="width:700px;height:700px;left:-330px;bottom:-330px;background:#2a2420"></div>
+<div class=hd>{logo('#fff')}<div class=pill style="background:#fff;color:#171412">YAYINDA</div></div>
+<div style="height:46px"></div>
+<h1>Adalar için<br>uygulama<br><span style="color:#FF5A2D">artık yayında.</span></h1>
+<div class=sub style="color:#d9d2cb;margin-top:18px">Google Play'de ada'kolay. Kınalıada, Burgazada, Heybeliada ve Büyükada.</div>
+<div class=vis style="display:flex;flex-direction:column;justify-content:flex-end;gap:22px;margin-top:26px">
+<div class=grid>{''.join(tile(*f) for f in FEAT)}</div><div class=sg><span>Yemek &amp; Market</span><span>Su &amp; Tüp</span><span>Ortak sepet</span><span>Canlı takip</span><span>Vapur tarifeleri</span><span>Bülten</span><span>Yerel hizmetler</span><span>İkinci el</span></div>
+<div class=row><img src="{qr_uri()}"><div><div class=rt1>Google Play'de ara: adakolay</div><div class=rt2>QR kodu okut, uygulamayı indir.</div></div></div>
+</div></div>"""
+
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 async def main():
     async with async_playwright() as p:
