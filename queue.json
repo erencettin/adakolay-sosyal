@@ -250,6 +250,15 @@
           "musical_republished_at": "2026-12-02"
         },
         {
+          "id": "pos_05_okc",
+          "type": "post",
+          "post": "2026-12-03/pos_okc_post.jpg",
+          "story": "2026-12-03/pos_okc_story.jpg",
+          "caption": "Tutarı cihaza ayrıca yazmayın. 🧾\nada'kolay Restoran ve Market, GMP-3 bağlantılı yazar kasa POS'larla birlikte çalışır. Kasada Nakit ya da Kart'a bastığınızda satır ve tutar cihaza gider, fiş cihazdan çıkar.\nTSM ile ödeme masada ya da kapıda, Android yazar kasa POS'ta alınır.\nCihaz desteği marka ve modele göre değişir; kurulumdan önce modelinizi bize yazın.\nÜcretsiz demo için DM.\nadakolay.com\n\n#ÖKC #TSM #yazarkasa #restoranprogramı #marketprogramı #adakolay #pos",
+          "alt": "Kasa, yazar kasa ve fiş adımlarını gösteren akış; TSM ile masada ve kapıda ödeme etiketleri.",
+          "status": "pending"
+        },
+        {
           "id": "pos_03_trial",
           "post": "2026-12-01/new_trial_post.jpg",
           "story": "2026-12-01/new_trial_story.jpg",
@@ -274,15 +283,6 @@
           "story": "2026-12-02/new_barkod_story.jpg",
           "caption": "Barkodu okut, satış tamam. 🛒\n1️⃣ Okut: barkodlu satış.\n2️⃣ Sat: tek ekranda.\n3️⃣ İzle: stok takibi.\nMarketiniz için ada'kolay.\nÜcretsiz demo için DM. Kart bilgisi istenmez.\nadakolay.com\n\n#marketprogramı #barkod #stoktakibi #kasaprogramı #adakolay #pos",
           "alt": "Turuncu zeminde barkod çizimi ve Okut, Sat, İzle adımları.",
-          "status": "pending"
-        },
-        {
-          "id": "pos_05_okc",
-          "type": "post",
-          "post": "2026-12-03/pos_okc_post.jpg",
-          "story": "2026-12-03/pos_okc_story.jpg",
-          "caption": "Tutarı cihaza ayrıca yazmayın. 🧾\nada'kolay Restoran ve Market, GMP-3 bağlantılı yazar kasa POS'larla birlikte çalışır. Kasada Nakit ya da Kart'a bastığınızda satır ve tutar cihaza gider, fiş cihazdan çıkar.\nTSM ile ödeme masada ya da kapıda, Android yazar kasa POS'ta alınır.\nCihaz desteği marka ve modele göre değişir; kurulumdan önce modelinizi bize yazın.\nÜcretsiz demo için DM.\nadakolay.com\n\n#ÖKC #TSM #yazarkasa #restoranprogramı #marketprogramı #adakolay #pos",
-          "alt": "Kasa, yazar kasa ve fiş adımlarını gösteren akış; TSM ile masada ve kapıda ödeme etiketleri.",
           "status": "pending"
         }
       ]
