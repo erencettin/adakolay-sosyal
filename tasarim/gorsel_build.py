@@ -183,9 +183,9 @@ D['moduller']=lambda: f"""
 .story .mg{{grid-template-columns:1fr;gap:26px}}.story .mg>div:nth-child(even){{transform:none}}
 .story .mt{{flex-direction:row;align-items:center;flex-wrap:wrap;column-gap:30px;padding:30px 36px}}.story .mt svg{{flex:none}}.story .mn{{margin:0;font-size:56px}}.story .md{{width:100%;font-size:32px}}
 .story .mt:nth-child(1){{transform:rotate(-1.6deg) translateX(-10px)}}.story .mt:nth-child(2){{transform:rotate(1.4deg) translateX(14px)}}.story .mt:nth-child(3){{transform:rotate(-1.2deg) translateX(-6px)}}.story .mt:nth-child(4){{transform:rotate(1.6deg) translateX(10px)}}
-.bdg{{display:flex;gap:18px;align-items:center}}.bdg span{{background:#fff;color:#171412;font-weight:700;font-size:28px;padding:18px 28px;border-radius:20px;white-space:nowrap}}.bdg img{{height:90px}}
+.bdg{{display:flex;gap:18px;align-items:center}}.bdg span{{background:#fff;color:#171412;font-weight:700;font-size:28px;padding:18px 28px;border-radius:20px;white-space:nowrap}}.bdg img{{height:76px}}
 .dl{{display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;z-index:2}}.dlt{{font-weight:700;font-size:40px;letter-spacing:-.03em;color:#fff}}.dls{{font-size:26px;color:#d9d2cb;margin-top:4px}}
-.story .dl{{flex-direction:column;align-items:flex-start;gap:20px}}.story .dlt{{font-size:54px}}.story .dls{{font-size:32px}}.story .bdg span{{font-size:40px;padding:24px 44px}}.story .bdg img{{height:120px}}
+.story .dl{{flex-direction:column;align-items:flex-start;gap:20px}}.story .dlt{{font-size:54px}}.story .dls{{font-size:32px}}.story .bdg span{{font-size:40px;padding:24px 44px}}.story .bdg img{{height:104px}}
 .story h1{{font-size:104px}}.post h1{{font-size:90px}}</style>
 <div class=c style="background:#171412;color:#fff">
 <div class=blob style="width:700px;height:700px;right:-330px;top:-390px;background:#FF5A2D"></div>
@@ -207,7 +207,7 @@ NK_CSS="""<style>
 .flow{display:flex;flex-direction:column;gap:30px;position:relative;z-index:2}
 .flow .stepc:not(:last-child)::after{content:"";position:absolute;left:82px;top:100%;width:8px;height:30px;background:#FF5A2D;border-radius:4px;z-index:1}
 .swipe{position:relative;z-index:2;font-weight:600;font-size:34px;display:flex;align-items:center;gap:14px}
-.bdg{display:flex;gap:18px;align-items:center}.bdg span{background:#fff;color:#171412;font-weight:700;font-size:34px;padding:22px 38px;border-radius:22px;white-space:nowrap}.bdg img{height:110px}
+.bdg{display:flex;gap:18px;align-items:center}.bdg span{background:#fff;color:#171412;font-weight:700;font-size:34px;padding:22px 38px;border-radius:22px;white-space:nowrap}.bdg img{height:100px}
 </style>"""
 NKT={'bulten':('#171412','#fff','#2A2420','#c9c2bc'),'topluluk':('#F8F5F2','#171412','#fff','#5a504a'),'tarife':('#0E3B47','#fff','#14505e','#CFE3E6'),'ilan':('#F3E5D8','#171412','#fff','#5a504a')}
 def nkdots(i,n=6): return '<div class=nkd>'+''.join(f'<i class="{"on" if k==i else ""}"></i>' for k in range(n))+'</div>'
@@ -254,7 +254,7 @@ D['nkstory']=lambda: f"""{NK_CSS}<div class=c style="background:#FF5A2D;color:#f
 <div class=sub style="color:#fff;margin-top:18px;font-size:38px">4 modül, her biri birkaç dokunuş.</div>
 <div class=vis style="display:flex;flex-direction:column;justify-content:center;gap:26px;margin-top:34px">
 {nkrow('mega','Bülten','Adanı seç, duyuruları gör','#171412','#fff')}{nkrow('chat','Topluluk','Soru sor, fotoğraf paylaş','#F8F5F2','#171412')}{nkrow('ferry','Tarifeler','İskeleyi seç, seferleri gör','#0E3B47','#fff')}{nkrow('tag','İlanlar','İlan ver, satıcıyı ara','#F3E5D8','#171412')}
-<div style="text-align:center;font-weight:700;font-size:44px;margin-top:14px;position:relative;z-index:2">Linke tıkla, indir.</div></div></div>"""
+<div style="text-align:center;font-weight:700;font-size:44px;margin-top:14px;position:relative;z-index:2">Linke tıkla, indir.</div><div style="display:flex;justify-content:center;position:relative;z-index:2">{badge_row().replace('class=bdg','class=bdg style="gap:24px"')}</div></div></div>"""
 
 # --- POS: ÖKC/TSM (tutarı cihaza ayrıca yazmayın) ---
 def pnode(n,t,s2,bg,fg,nb='#FF5A2D',nc='#fff'):
