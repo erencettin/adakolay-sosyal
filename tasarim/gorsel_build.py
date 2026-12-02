@@ -91,10 +91,37 @@ D['trial']=lambda: f'''
 <div class=vis style="display:flex;flex-direction:column;justify-content:flex-end;gap:26px;margin-top:40px">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px 20px">{ck('Restoran')}{ck('Market')}{ck('QR Menü')}{ck('Garson')}{ck('ÖKC / TSM')}</div>
 <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:18px"><span class=chip style="background:#2a2420;font-size:30px">Windows 10 ve 11</span><span class=chip style="background:#2a2420;font-size:30px">Türkçe destek</span><span class=chip style="background:#fff;color:#171412;font-size:30px">adakolay.com</span></div></div></div>'''
+
+def stp(n,t,s,bg,fg): return f'<div class=stpi style="background:{bg};color:{fg}"><div class=num>{n}</div><div><div class=st>{t}</div><div class=ss>{s}</div></div></div>'
+def bars():
+    import random; r=random.Random(7); x=0; out=''
+    while x<560:
+        w=r.choice([6,6,10,14,20]); g=r.choice([6,8,12])
+        out+=f'<rect x="{x}" y="0" width="{w}" height="190"/>'; x+=w+g
+    return out
+D['barkod']=lambda: f"""
+<style>.stp{{display:flex;gap:18px;align-items:stretch}}.story .stp{{flex-direction:column;gap:26px}}
+.stpi{{flex:1;display:flex;align-items:center;gap:20px;border-radius:34px;padding:26px 26px}}.story .stpi{{padding:36px 40px;gap:30px}}
+.num{{font-weight:700;font-size:64px;line-height:1;color:#FF5A2D;min-width:50px}}.story .num{{font-size:90px;min-width:70px}}
+.st{{font-weight:700;font-size:38px;letter-spacing:-.02em}}.story .st{{font-size:56px}}.ss{{font-size:25px;opacity:.75;margin-top:4px}}.story .ss{{font-size:34px}}</style>
+<div class=c style="background:#FF5A2D;color:#fff">
+<div class=blob style="width:900px;height:900px;left:-380px;bottom:-420px;background:#E84A1F"></div>
+<div class=hd>{logo('#fff').replace("<b>","<b style='color:#171412'>")}<div class=pill style="background:#171412">MARKET · BARKOD</div></div>
+<div style="height:50px"></div>
+<h1>Barkodu okut,<br><span style="color:#171412">satış tamam.</span></h1>
+<div class=vis style="display:flex;flex-direction:column;justify-content:space-evenly;gap:30px">
+<div style="background:#fff;border-radius:40px;padding:44px 52px;position:relative;box-shadow:0 12px 0 rgba(23,20,18,.18);align-self:center;width:100%">
+<svg viewBox="0 0 560 190" style="width:100%;display:block" fill="#171412">{bars()}<rect x="-20" y="86" width="600" height="8" rx="4" fill="#FF5A2D"/></svg>
+<div style="font-weight:600;font-size:30px;color:#171412;letter-spacing:.3em;margin-top:18px;text-align:center">8 690000 123456</div></div>
+<div class=stp>{stp('1','Okut','Barkodlu satış','#fff','#171412')}{stp('2','Sat','Tek ekranda','#171412','#fff')}{stp('3','İzle','Stok takibi','#fff','#171412')}</div>
+</div><div style="position:relative;z-index:2;text-align:center;font-weight:600;font-size:34px;margin-top:22px">Ücretsiz demo için DM · adakolay.com</div></div>"""
+
+ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1080,'height':1350})
         for n,f in D.items():
+            if ONLY and n not in ONLY: continue
             for fmt,h in (('post',1350),('story',1920)):
                 await pg.set_viewport_size({'width':1080,'height':h})
                 await pg.set_content(f'<html><head><style>{CSS}</style></head><body class="{fmt}">{f()}</body></html>')
@@ -104,5 +131,6 @@ async def main():
 asyncio.run(main())
 from PIL import Image
 for n in D:
+    if ONLY and n not in ONLY: continue
     for fmt in('post','story'):
         Image.open(f'{n}_{fmt}.png').convert('RGB').save(f'{OUT}/new_{n}_{fmt}.jpg',quality=93)
