@@ -134,9 +134,9 @@ FEAT=[('cart','Yemek &amp; Market','Kapıda nakit ya da kart'),('drop','Su &amp;
 D['yayinda']=lambda: f"""
 <style>.ftl{{display:flex;align-items:center;gap:20px;background:#221E1B;border-radius:28px;padding:22px 24px}}.ft{{font-weight:700;font-size:33px;letter-spacing:-.02em;color:#fff;line-height:1.15}}.fs{{font-size:23px;color:#b9b1aa;margin-top:2px}}
 .grid{{display:grid;grid-template-columns:1fr 1fr;gap:16px}}.story .grid{{display:none}}.sg{{display:none}}.story .sg{{display:flex;flex-wrap:wrap;gap:16px}}.sg span{{background:#2a2420;color:#fff;font-weight:600;font-size:34px;padding:16px 30px;border-radius:99px}}
-.row{{display:flex;align-items:center;gap:30px;background:#fff;color:#171412;border-radius:36px;padding:24px 34px}}.row img{{width:200px;height:200px;border-radius:14px}}
-.story .row{{flex-direction:column;padding:44px;gap:26px;text-align:center}}.story .row img{{width:460px;height:460px}}
-.rt1{{font-weight:700;font-size:44px;letter-spacing:-.03em;line-height:1.1}}.story .rt1{{font-size:58px}}.rt2{{font-size:28px;color:#5a504a;margin-top:10px}}.story .rt2{{font-size:36px}}
+.row{{display:flex;align-items:center;gap:30px;background:#fff;color:#171412;border-radius:36px;padding:24px 34px}}.bd{{display:flex;flex-direction:column;gap:12px}}.bd span{{background:#171412;color:#fff;font-weight:700;font-size:30px;padding:16px 28px;border-radius:18px;white-space:nowrap;text-align:center}}.arr{{display:none}}.story .arr{{display:block}}
+.story .row{{flex-direction:column;padding:56px 44px;gap:30px;text-align:center}}.story .bd{{flex-direction:row;gap:22px}}.story .bd span{{font-size:44px;padding:26px 44px;border-radius:26px}}
+.rt1{{font-weight:700;font-size:44px;letter-spacing:-.03em;line-height:1.1}}.story .rt1{{font-size:84px}}.rt2{{font-size:28px;color:#5a504a;margin-top:10px}}.story .rt2{{font-size:38px}}
 .story h1{{font-size:112px}}</style>
 <div class=c style="background:#171412;color:#fff">
 <div class=blob style="width:900px;height:900px;right:-520px;top:-500px;background:#FF5A2D"></div>
@@ -144,11 +144,10 @@ D['yayinda']=lambda: f"""
 <div class=hd>{logo('#fff')}<div class=pill style="background:#fff;color:#171412">YAYINDA</div></div>
 <div style="height:46px"></div>
 <h1>Adalar için<br>uygulama<br><span style="color:#FF5A2D">artık yayında.</span></h1>
-<div class=sub style="color:#d9d2cb;margin-top:18px">Google Play'de ada'kolay. Kınalıada, Burgazada, Heybeliada ve Büyükada.</div>
+<div class=sub style="color:#d9d2cb;margin-top:18px">Google Play ve App Store'da ada'kolay. Kınalıada, Burgazada, Heybeliada ve Büyükada.</div>
 <div class=vis style="display:flex;flex-direction:column;justify-content:flex-end;gap:22px;margin-top:26px">
 <div class=grid>{''.join(tile(*f) for f in FEAT)}</div><div class=sg><span>Yemek &amp; Market</span><span>Su &amp; Tüp</span><span>Ortak sepet</span><span>Canlı takip</span><span>Vapur tarifeleri</span><span>Bülten</span><span>Yerel hizmetler</span><span>İkinci el</span></div>
-<div class=row><img src="{qr_uri()}"><div><div class=rt1>Google Play'de ara: adakolay</div><div class=rt2>QR kodu okut, uygulamayı indir.</div></div></div>
-</div></div>"""
+<div class=row><div class=bd><span>Google Play</span><span>App Store</span></div><div><div class=rt1>Linke tıkla, indir.</div><div class=rt2>Google Play ve App Store'da "adakolay"</div></div><svg class=arr width="90" height="90" viewBox="0 0 80 80"><path d="M40 12v48M18 40l22 22 22-22" stroke="#FF5A2D" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>"""
 
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 async def main():

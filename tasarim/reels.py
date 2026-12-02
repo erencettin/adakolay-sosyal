@@ -105,15 +105,15 @@ REELS['reel_app_gunluk']=[
  ('sea','Üç adımda',f'Adanı seç, {O}sipariş ver, takip et.{Z}','Teslimat, bülten ve tarifeler adana göre gelir.','check'),
  ('orange','Çok yakında',f'Haberdar olmak için {K}takip et.{Z}','ada\'kolay · Adalar uygulaması','check')]
 REELS['reel_app_yayinda']=[
- ('dark','Yayında',f'Adalar için uygulama {O}artık yayında.{Z}','Google Play\'de ada\'kolay.','check'),
+ ('dark','Yayında',f'Adalar için uygulama {O}artık yayında.{Z}','Google Play ve App Store\'da ada\'kolay.','check'),
  ('cream','1 · Yemek ve market',f'Adanın dükkânları {O}kapınızda.{Z}','Restoran, fırın ve market siparişi:','cart',['Adanın işletmelerinden sipariş','Kapıda nakit ya da kartla ödeme']),
  ('dark','2 · Canlı takip',f'Siparişin her adımı {O}kilit ekranında.{Z}','Sipariş durumu anlık görünür:','pin',['Alındı, hazırlanıyor','Yolda, teslim','Tahmini varış ve kalan süre']),
  ('sea','3 · Vapur tarifeleri',f'Kalkışa kalan süre {O}elinizin altında.{Z}','Şehir Hatları ve Mavi Marmara seferleri tek yerde:','ferry',['Seferleri takip edin','Geri sayım kilit ekranında']),
  ('cream','4 · Su, tüp, ortak sepet',f'Günlük ihtiyaçlar {O}birkaç dokunuşta.{Z}','Pratik siparişler:','drop',['Damacana ve tüp, saati siz seçin','Ortak sepette herkes kendi ürününü ekler']),
  ('teal','5 · Adadan haberler',f'Duyuru, eczane, {OT}ikinci el.{Z}','Adaya dair her şey aynı uygulamada:','mega',['Belediye duyuruları ve kesintiler','Nöbetçi eczane ve yerel hizmetler','İkinci el ilanlar']),
- ('orange','Şimdi Google Play\'de',f'ada\'kolay {K}dört adada hizmette.{Z}','Kınalıada · Burgazada · Heybeliada · Büyükada','check')]
+ ('orange','Şimdi indir',f'Linke tıkla, {K}hemen indir.{Z}','Google Play ve App Store · Kınalıada, Burgazada, Heybeliada, Büyükada','check')]
 SES={
-'reel_app_yayinda':['ada kolay Adalar uygulaması artık Google Play\'de.','Adanın restoranları, fırınları ve marketleri kapıya geliyor.','Siparişin her adımı, kilit ekranından canlı takip edilir.','Şehir Hatları ve Mavi Marmara seferleri tek yerde. Kalkışa kalan süre kilit ekranında.','Su, tüp ve ortak sepet de birkaç dokunuşta.','Duyurular, nöbetçi eczane ve ikinci el ilanlar da uygulamada.','Dört adada hizmette. Şimdi Google Play\'de, ada kolay.'],
+'reel_app_yayinda':['ada kolay Adalar uygulaması artık Google Play ve App Store\'da.','Adanın restoranları, fırınları ve marketleri kapıya geliyor.','Siparişin her adımı, kilit ekranından canlı takip edilir.','Şehir Hatları ve Mavi Marmara seferleri tek yerde. Kalkışa kalan süre kilit ekranında.','Su, tüp ve ortak sepet de birkaç dokunuşta.','Duyurular, nöbetçi eczane ve ikinci el ilanlar da uygulamada.','Dört adada hizmette. Linke tıklayın, hemen indirin.'],
 'reel_app_adalilar':['Vapur saati, ilan, eczane. Hepsi ayrı yerde mi?','Bülten: duyurular, kesintiler, anketler, etkinlikler.','Toplulukta soru sor, fotoğraf ve video paylaş.','Tarifelerde iskeleyi seç, en yakın seferleri gör.','İlanlarda adada al, adada sat. Satıcıya telefonla ulaş.','Nöbetçi eczane, veteriner, berber, usta. Hepsi tek listede.','Çok yakında. Takip et, haberdar ol.'],
 'reel_app_bir_gun':['Adada bir gün nasıl geçer? Ada kolay yanında.','Sabah vapura yetişecek misin? En yakın seferleri gör.','Öğlen nöbetçi eczane hangisi? Hepsi aynı yerde.','Akşam duyuruları ve kesintileri kaçırma.','Komşularınla sohbet et.','Hepsi tek uygulamada. Çok yakında.'],
 'reel_pos_kasa':['Kasa programında nelere bakmalı? Beş şey.','Barkodu okut, satışı yap, stoğu takip et.','Q R menü: müşteri menüyü açar, sipariş verir, garson çağırır.','Ö K C ve T S M entegrasyonu hazır.','İnternet kesilse de satış durmaz.','Ödeme bölünür: nakit, kart, yemek kartı, döviz.','Ücretsiz dene. Kart bilgisi istenmez.'],
@@ -130,7 +130,7 @@ def tts(text):
     if not os.path.exists(p):
         env=dict(os.environ)
         px=os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
-        cmd=[sys.executable,'-m','edge_tts','--voice',VOICE,'--rate=+6%','--text',text,'--write-media',p]+(['--proxy',px] if px else [])
+        cmd=[sys.executable,'-m','edge_tts','--voice',VOICE,'--rate=-8%','--text',text,'--write-media',p]+(['--proxy',px] if px else [])
         subprocess.run(cmd,check=True,env=env)
     return p
 async def render(name,sc,Ds):
@@ -189,7 +189,7 @@ def video(name,n,Ds,starts,vo,total,seed):
     Image.open(f'{TMP}/{name}_cover.png').convert('RGB').save(f'{OUT}/{name}_cover.jpg',quality=92)
 for seed,(name,sc) in enumerate(REELS.items()):
     vo=[tts(t) for t in SES[name]]; assert len(vo)==len(sc),name
-    Ds=[max(3.2,dur(v)+0.9) for v in vo]; starts=[0.0]
+    Ds=[max(3.6,dur(v)+1.1) for v in vo]; starts=[0.0]
     for i in range(1,len(sc)): starts.append(starts[-1]+Ds[i-1]-X)
     total=starts[-1]+Ds[-1]
     asyncio.run(render(name,sc,Ds)); video(name,len(sc),Ds,starts,vo,total,seed); print(name,round(total,1),'sn')
