@@ -168,7 +168,7 @@ def badge_row():
     return '<div class=bdg><span>Google Play</span><span>App Store</span></div>'
 IC2['tag']='<path d="M30 12h30a8 8 0 0 1 8 8v30a8 8 0 0 1-2 5L42 68a8 8 0 0 1-11 0L12 49a8 8 0 0 1 0-11L28 14a8 8 0 0 1 2-2z" fill="#fff"/><circle cx="54" cy="26" r="6" fill="#FF5A2D"/>'
 IC2['cross']='<path d="M40 12v56M12 40h56" stroke="#fff" stroke-width="16" stroke-linecap="round"/>'
-MODS=[('mega','Bülten','Duyurular, kesintiler, anketler ve etkinlikler','#2A2420','#fff','#c9c2bc'),
+MODS=[('mega','Bülten','Duyurular, kesintiler, anketler','#2A2420','#fff','#c9c2bc'),
       ('chat','Topluluk','Soru sor, fotoğraf ve video paylaş','#F8F5F2','#171412','#5a504a'),
       ('tag','İlanlar','Adada al, adada sat','#F3E5D8','#171412','#5a504a'),
       ('cross','Yerel hizmetler','Nöbetçi eczane, veteriner, berber, usta','#E3F3F4','#0E3B47','#41666d')]

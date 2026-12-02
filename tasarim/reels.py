@@ -1,6 +1,6 @@
 # ada'kolay reels üretici: sahneleri HTML olarak çizer (Playwright), ffmpeg ile zoom + geçişli MP4 yapar.
 # Kullanım: python3 reels.py  (çıktı: ../2026-12-01/reel_*.mp4 ve reel_*_cover.jpg)
-import asyncio, os, subprocess, sys
+import asyncio, os, subprocess, sys, shutil
 from playwright.async_api import async_playwright
 OUT=os.environ.get('OUT','../2026-12-01'); os.makedirs(OUT,exist_ok=True)
 TMP='/tmp/reelwork'; os.makedirs(TMP,exist_ok=True)
@@ -68,7 +68,7 @@ O='<span style="color:#FF5A2D">'; Z='</span>'; OT='<span style="color:#0E6F7C">'
 REELS={
 'reel_app_adalilar':[
  ('cream','Adalılar için',f'Vapur saati, ilan, eczane... {O}hepsi ayrı yerde mi?{Z}','Adalar uygulaması bunları tek yerde toplar. Hızlı tur:','sun'),
- ('dark','1 · Bülten',f'Adanda olanı {O}ilk sen{Z} öğren.','Yalnızca seçtiğin adadan gelir:','mega',['Duyurular','Kesintiler','Anketler ve etkinlikler']),
+ ('dark','1 · Bülten',f'Adanda olanı {O}ilk sen{Z} öğren.','Yalnızca seçtiğin adadan gelir:','mega',['Duyurular','Kesintiler','Anketler']),
  ('cream','2 · Topluluk',f'Adanın sesi, {O}bir akışta.{Z}','Komşularınla aynı akışta:','chat',['Soru sor','Fotoğraf ve video paylaş','Komşularınla birlikte takip et']),
  ('sea','3 · Tarifeler',f'Vapura {O}3 adımda{Z} bak.','Şehir Hatları ve Mavi Marmara seferleri:','ferry',['Kalkış iskelesini seç','Varış iskelesini seç','En yakın seferleri gör']),
  ('sand','4 · İlanlar',f'Adada ikinci el, {O}bir dokunuş.{Z}','Ada içinde alım-satım:','tag',['İlanını ver','Satıcıya telefonla ulaş']),
@@ -78,7 +78,7 @@ REELS={
  ('sand','Adada bir gün',f'Bir günün {O}ada hali.{Z}','Sabahtan akşama ada\'kolay yanında.','sun'),
  ('sea','Sabah · Tarifeler',f'Vapura {O}yetişecek misin?{Z}','Tarifeler modülünde:','ferry',['Kalkış ve varış iskelesini seç','En yakın seferleri gör','Kalkışa kalan süre kilit ekranında']),
  ('teal','Öğlen · Yerel hizmetler',f'Nöbetçi eczane {OT}hangisi?{Z}','Yerel hizmetlerde aynı yerde:','cross',['Nöbetçi eczane','Veteriner, berber, usta','Çalışma saatleri']),
- ('dark','Akşam · Bülten',f'Adada olanı {O}kaçırma.{Z}','Yalnızca seçtiğin adadan:','mega',['Duyurular ve kesintiler','Anketler ve etkinlikler']),
+ ('dark','Akşam · Bülten',f'Adada olanı {O}kaçırma.{Z}','Yalnızca seçtiğin adadan:','mega',['Duyurular ve kesintiler','Anketler']),
  ('cream','Akşam · Topluluk',f'Komşularınla {O}konuş.{Z}','Topluluk akışında:','chat',['Soru sor','Fotoğraf ve video paylaş']),
  ('orange','Çok yakında',f'Hepsi {K}tek uygulamada.{Z}','ada\'kolay · Haberdar olmak için takip et','check')],
 'reel_pos_kasa':[
@@ -115,7 +115,7 @@ REELS['reel_app_yayinda']=[
  ('orange','Şimdi indir',f'Linke tıkla, {K}hemen indir.{Z}','Google Play ve App Store · Kınalıada, Burgazada, Heybeliada, Büyükada','check')]
 REELS['reel_app_moduller']=[
  ('cream','Adalar uygulaması',f'Adaya dair {O}her şey burada.{Z}','Bülten, Topluluk, İlanlar ve Yerel hizmetler.','sun'),
- ('dark','1 · Bülten',f'Adanda olanı {O}ilk sen{Z} öğren.','Yalnızca seçtiğin adadan:','mega',['Duyurular ve kesintiler','Anketler ve etkinlikler']),
+ ('dark','1 · Bülten',f'Adanda olanı {O}ilk sen{Z} öğren.','Yalnızca seçtiğin adadan:','mega',['Duyurular ve kesintiler','Anketler']),
  ('cream','2 · Topluluk',f'Adanın sesi, {O}bir akışta.{Z}','Komşularınla aynı akışta:','chat',['Soru sor','Fotoğraf ve video paylaş']),
  ('sand','3 · İlanlar',f'Adada al, {O}adada sat.{Z}','İkinci el alım-satım:','tag',['İlanını ver','Satıcıya telefonla ulaş']),
  ('teal','4 · Yerel hizmetler',f'Eczaneden ustaya, {OT}ada bir arada.{Z}','Çalışma saatleriyle tek listede:','cross',['Nöbetçi eczane','Veteriner, berber, usta']),
@@ -123,7 +123,7 @@ REELS['reel_app_moduller']=[
 NOVOICE={'reel_app_moduller'}
 SES={
 'reel_app_yayinda':['ada kolay Adalar uygulaması artık Google Play ve App Store\'da.','Adanın restoranları, fırınları ve marketleri kapıya geliyor.','Siparişin her adımı, kilit ekranından canlı takip edilir.','Şehir Hatları ve Mavi Marmara seferleri tek yerde. Kalkışa kalan süre kilit ekranında.','Su, tüp ve ortak sepet de birkaç dokunuşta.','Duyurular, nöbetçi eczane ve ikinci el ilanlar da uygulamada.','Dört adada hizmette. Linke tıklayın, hemen indirin.'],
-'reel_app_adalilar':['Vapur saati, ilan, eczane. Hepsi ayrı yerde mi?','Bülten: duyurular, kesintiler, anketler, etkinlikler.','Toplulukta soru sor, fotoğraf ve video paylaş.','Tarifelerde iskeleyi seç, en yakın seferleri gör.','İlanlarda adada al, adada sat. Satıcıya telefonla ulaş.','Nöbetçi eczane, veteriner, berber, usta. Hepsi tek listede.','Çok yakında. Takip et, haberdar ol.'],
+'reel_app_adalilar':['Vapur saati, ilan, eczane. Hepsi ayrı yerde mi?','Bülten: duyurular, kesintiler, anketler.','Toplulukta soru sor, fotoğraf ve video paylaş.','Tarifelerde iskeleyi seç, en yakın seferleri gör.','İlanlarda adada al, adada sat. Satıcıya telefonla ulaş.','Nöbetçi eczane, veteriner, berber, usta. Hepsi tek listede.','Çok yakında. Takip et, haberdar ol.'],
 'reel_app_bir_gun':['Adada bir gün nasıl geçer? Ada kolay yanında.','Sabah vapura yetişecek misin? En yakın seferleri gör.','Öğlen nöbetçi eczane hangisi? Hepsi aynı yerde.','Akşam duyuruları ve kesintileri kaçırma.','Komşularınla sohbet et.','Hepsi tek uygulamada. Çok yakında.'],
 'reel_pos_kasa':['Kasa programında nelere bakmalı? Beş şey.','Barkodu okut, satışı yap, stoğu takip et.','Q R menü: müşteri menüyü açar, sipariş verir, garson çağırır.','Ö K C ve T S M entegrasyonu hazır.','İnternet kesilse de satış durmaz.','Ödeme bölünür: nakit, kart, yemek kartı, döviz.','Ücretsiz dene. Kart bilgisi istenmez.'],
 'reel_pos_akis':['Sipariş masada başlar, kasada biter.','Masa: garson siparişi telefondan alır.','Mutfak: adisyon yazıcıya ve ekrana düşer.','Kasa: ödeme nakit, kart, yemek kartı veya dövizle bölünür.','İnternet kesilse de satış sürer.','Ücretsiz dene. Kart bilgisi istenmez.'],
@@ -148,11 +148,11 @@ async def render(name,sc,Ds):
         for i,s in enumerate(sc):
             th,kick,title,body,icon,*ex=s
             await pg.set_content(scene(th,i,len(sc),kick,title,body,icon,ex[0] if ex else None)); await pg.wait_for_timeout(300)
-            d=f'{TMP}/{name}_{i}'; os.makedirs(d,exist_ok=True)
+            d=f'{TMP}/{name}_{i}'; shutil.rmtree(d,ignore_errors=True); os.makedirs(d,exist_ok=True)
             sp=1.7 if name in NOVOICE else 1.0
-            n=int(ANIM/sp*FPS)
+            n=0 if name in NOVOICE else int(ANIM/sp*FPS)
             for f in range(n+1):
-                await pg.evaluate("t=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=t})",f/FPS*1000*sp)
+                await pg.evaluate("t=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=t})",(f/FPS*1000*sp) if name not in NOVOICE else 10000)
                 await pg.screenshot(path=f'{d}/{f:03d}.jpg',type='jpeg',quality=93)
             if i==0: await pg.screenshot(path=f'{TMP}/{name}_cover.png')
         await b.close()
@@ -182,7 +182,7 @@ def music(dur_s,bpm,seed,out):
 def video(name,n,Ds,starts,vo,total,seed):
     clips=[]
     for i in range(n):
-        c=f'{TMP}/{name}_{i}.mp4'; hold=max(Ds[i]-ANIM/(1.7 if name in NOVOICE else 1.0),0)
+        c=f'{TMP}/{name}_{i}.mp4'; hold=max(Ds[i]-(1/FPS if name in NOVOICE else ANIM),0)
         subprocess.run(['ffmpeg','-y','-v','error','-framerate',str(FPS),'-i',f'{TMP}/{name}_{i}/%03d.jpg','-vf',f'tpad=stop_mode=clone:stop_duration={hold:.3f},format=yuv420p','-t',f'{Ds[i]:.3f}','-c:v','libx264','-preset','veryfast','-crf','18','-r',str(FPS),c],check=True); clips.append(c)
     inp=sum([['-i',c] for c in clips],[]); f='';last='[0:v]'
     for i in range(1,n):
