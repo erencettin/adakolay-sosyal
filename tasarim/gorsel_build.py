@@ -299,27 +299,28 @@ D['yedek']=lambda: f"""
 </div></div>"""
 
 # KURAL: Uygulamada şu an yalnızca Bülten, Tarifeler, İlanlar, Topluluk, Yerel Hizmetler AÇIK. Sipariş modülleri (yemek-market, su-tüp, ortak sepet, canlı takip) HENÜZ AÇIK DEĞİL: anlatma.
-def isl(cx,cy,r,name,col,fc='#fff'):
-    return f'<g><path d="M{cx-r} {cy}q{r*.1} {-r*.9} {r*.95} {-r*.8}t{r*1.05} {r*.75}q{-r*.1} {r*.8} {-r*1.05} {r*.75}t{-r*.95} {-r*.7}z" fill="{col}"/><text x="{cx}" y="{cy+8}" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="{30 if r<120 else 38}" fill="{fc}">{name}</text></g>'
 D['adalar']=lambda: f"""
-<style>.mods{{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:2}}.mods span{{background:rgba(255,255,255,.14);color:#fff;font-weight:600;font-size:27px;padding:13px 22px;border-radius:99px}}
-.story .mods span{{font-size:38px;padding:18px 34px}}
-.dl2{{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;border-radius:36px;padding:24px 34px;position:relative;z-index:2;color:#0E3B47}}
-.dl2 .x{{font-weight:700;font-size:40px;letter-spacing:-.03em}}.dl2 .y{{font-size:24px;color:#5a504a;margin-top:4px}}.bdg{{display:flex;gap:16px;align-items:center}}.bdg img{{height:72px}}.bdg span{{background:#171412;color:#fff;font-weight:700;font-size:26px;padding:16px 24px;border-radius:16px}}
-.story .dl2{{flex-direction:column;align-items:flex-start;padding:44px}}.story .dl2 .x{{font-size:58px}}.story .dl2 .y{{font-size:32px}}.story .bdg img{{height:104px}}
-.map{{width:100%;position:relative;z-index:2}}</style>
-<div class=c style="background:#0E3B47;color:#fff">
-<div class=blob style="width:900px;height:900px;right:-420px;top:-420px;background:#0F6B78"></div>
-<div class=hd>{logo('#fff')}<div class=pill>ADALAR UYGULAMASI</div></div>
-<div style="height:36px"></div>
-<h1 style="font-size:88px">Adanı seç,<br><span style="color:#FF7A52">adanı takip et.</span></h1>
-<div class=sub style="color:#CFE3E6;margin-top:16px;font-size:32px">Bülten duyuruları, kesintileri ve anketleri yalnızca seçtiğin adadan getirir.</div>
-<div class=vis style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;margin-top:10px">
-<svg class=map viewBox="0 0 936 440">
-{isl(250,105,105,'Kınalıada','#FF5A2D')}{isl(670,80,95,'Burgazada','#FFCDA0','#171412')}{isl(190,300,125,'Heybeliada','#F8F5F2','#171412')}{isl(640,300,150,'Büyükada','#FF7A52')}
-</svg>
-<div class=mods><span>Bülten</span><span>Topluluk</span><span>Tarifeler</span><span>İlanlar</span><span>Yerel hizmetler</span></div>
-<div class=dl2><div><div class=x>Linke tıkla, indir.</div><div class=y>Google Play ve App Store'da "adakolay"</div></div>{badge_row()}</div>
+<style>.rule{{width:84px;height:6px;background:#FF5A2D;margin:36px 0 24px;position:relative;z-index:2}}.story .rule{{margin-top:70px}}
+.ig{{display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative;z-index:2}}
+.ic{{background:#fff;border:2px solid #E6DDD5;border-radius:26px;padding:30px 34px;display:flex;align-items:center;gap:22px}}
+.ic i{{flex:none;width:14px;height:44px;background:#FF5A2D;border-radius:4px}}.ic b{{font-weight:600;font-size:42px;letter-spacing:-.02em}}
+.story .ic{{padding:44px 36px}}.story .ic b{{font-size:48px}}
+.mr{{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative;z-index:2;border-top:2px solid #E6DDD5;padding-top:30px}}
+.mr div{{display:flex;flex-direction:column;align-items:center;gap:12px;font-weight:600;font-size:24px;text-align:center;line-height:1.2}}
+.mr svg{{background:#171412;border-radius:18px;padding:12px}}.story .mr div{{font-size:27px}}.story .mr svg{{width:96px;height:96px}}
+.dl2{{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#171412;border-radius:30px;padding:26px 36px;position:relative;z-index:2;color:#fff}}
+.dl2 .x{{font-weight:700;font-size:38px;letter-spacing:-.03em}}.dl2 .y{{font-size:23px;color:#c9c2bc;margin-top:4px}}.bdg{{display:flex;gap:14px;align-items:center}}.bdg img{{height:68px}}.bdg span{{background:#fff;color:#171412;font-weight:700;font-size:24px;padding:14px 22px;border-radius:14px}}
+.story .dl2{{flex-direction:column;align-items:flex-start;padding:44px}}.story .dl2 .x{{font-size:56px}}.story .dl2 .y{{font-size:30px}}.story .bdg img{{height:100px}}</style>
+<div class=c style="background:#F8F5F2;color:#171412">
+<div class=blob style="width:760px;height:760px;right:-380px;top:-380px;background:#FBD5C5"></div>
+<div class=hd><div class=logo style="font-size:62px">ada<b>'kolay</b></div><div class=pill style="background:#171412">ADALAR UYGULAMASI</div></div>
+<div class=rule></div>
+<h1 style="font-size:96px;position:relative;z-index:2">Adanı seç,<br><span style="color:#FF5A2D">ilk sen öğren.</span></h1>
+<div class=sub style="margin-top:20px;font-size:31px;position:relative;z-index:2">Bülten; duyuruları, kesintileri ve anketleri yalnızca seçtiğin adadan getirir.</div>
+<div class=vis style="display:flex;flex-direction:column;justify-content:space-between;gap:26px;margin-top:34px">
+<div class=ig><div class=ic><i></i><b>Kınalıada</b></div><div class=ic><i></i><b>Burgazada</b></div><div class=ic><i></i><b>Heybeliada</b></div><div class=ic><i></i><b>Büyükada</b></div></div>
+<div class=mr><div><svg width="76" height="76" viewBox="0 0 80 80">{IC2['mega']}</svg>Bülten</div><div><svg width="76" height="76" viewBox="0 0 80 80">{IC2['chat']}</svg>Topluluk</div><div><svg width="76" height="76" viewBox="0 0 80 80">{IC2['ferry']}</svg>Tarifeler</div><div><svg width="76" height="76" viewBox="0 0 80 80">{IC2['tag']}</svg>İlanlar</div><div><svg width="76" height="76" viewBox="0 0 80 80">{IC2['cross']}</svg>Yerel hizmetler</div></div>
+<div class=dl2><div><div class=x>Linke tıkla, indir.</div><div class=y>Google Play ve App Store</div></div>{badge_row()}</div>
 </div></div>"""
 
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
