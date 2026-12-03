@@ -178,6 +178,15 @@
           "caption": "Adaya dair her şey ada'kolay'da. 🧡\nBülten: duyurular, kesintiler ve anketler.\nTopluluk: soru sor, fotoğraf ve video paylaş.\nİlanlar: adada al, adada sat.\nYerel hizmetler: nöbetçi eczane, veteriner, berber, usta.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
           "alt": "Koyu zeminde 'Adaya dair her şey burada' başlığı; Bülten, Topluluk, İlanlar ve Yerel hizmetler kartları; Google Play ve App Store'da indirme çağrısı.",
           "status": "pending"
+        },
+        {
+          "id": "reel_app_gunluk_v2",
+          "type": "reel",
+          "video": "2026-12-03/reel_app_gunluk_muzikli.mp4",
+          "cover": "2026-12-03/reel_app_gunluk_cover.jpg",
+          "caption": "Adada ihtiyaçların bitmez. Hepsi tek yerden gelsin. 🏝️\n🛒 Yemek ve market: adanın restoranları, fırınları ve marketleri kapında.\n💧 Su ve tüp: birkaç dokunuşla sipariş et, saatini sen seç.\n👥 Ortak sepet: arkadaşlarınla tek siparişte birleş, kimin ne ödeyeceği hazır.\n📍 Canlı takip: siparişin kilit ekranında.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
+          "alt": "Yemek-market, su-tüp, ortak sepet ve canlı takip özelliklerini anlatan müzikli kısa video.",
+          "status": "pending"
         }
       ]
     },
@@ -289,6 +298,15 @@
           "story": "2026-12-02/new_barkod_story.jpg",
           "caption": "Barkodu okut, satış tamam. 🛒\n1️⃣ Okut: barkodlu satış.\n2️⃣ Sat: tek ekranda.\n3️⃣ İzle: stok takibi.\nMarketiniz için ada'kolay.\nÜcretsiz demo için DM. Kart bilgisi istenmez.\nadakolay.com\n\n#marketprogramı #barkod #stoktakibi #kasaprogramı #adakolay #pos",
           "alt": "Turuncu zeminde barkod çizimi ve Okut, Sat, İzle adımları.",
+          "status": "pending"
+        },
+        {
+          "id": "reel_pos_sorun_cozum",
+          "type": "reel",
+          "video": "2026-12-03/reel_pos_sorun_cozum_muzikli.mp4",
+          "cover": "2026-12-03/reel_pos_sorun_cozum_cover.jpg",
+          "caption": "Kasada bu sorunlar tanıdık mı? 4 sorun, 4 çözüm. 🧾\n1️⃣ İnternet gitti: satış devam eder, günlük otomatik yedek alınır.\n2️⃣ Sipariş kaybolur: garson telefondan girer, fiş mutfak yazıcısına çıkar, mutfak ekranında görünür.\n3️⃣ Hesap ayrılmaz: nakit, kart, yemek kartı, döviz; tek adisyonda bölünür.\n4️⃣ Stok karışık: barkodu okut, satışı yap, stoğu takip et.\nÜcretsiz demo için DM. Kart bilgisi istenmez.\nadakolay.com\n\n#restoranprogramı #marketprogramı #kasaprogramı #stoktakibi #adisyon #adakolay #pos",
+          "alt": "İnternet kesilmesi, sipariş iletimi, hesap bölme ve stok için dört çözümü anlatan müzikli kısa video.",
           "status": "pending"
         }
       ]
