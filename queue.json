@@ -170,9 +170,10 @@
           "cover": "2026-12-02/reel_app_moduller_cover.jpg",
           "caption": "Adaya dair her şey tek uygulamada. 🧡\nBülten: duyurular, kesintiler ve anketler.\nTopluluk: soru sor, fotoğraf ve video paylaş.\nİlanlar: adada al, adada sat.\nYerel hizmetler: nöbetçi eczane, veteriner, berber, usta.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
           "alt": "Bülten, Topluluk, İlanlar ve Yerel hizmetleri adım adım gösteren, müzikli kısa video.",
-          "status": "pending",
+          "status": "superseded",
           "fb_manual_post_id": "1498479103346137_122099353509569524",
-          "note": "3 Aralık: Facebook'ta kullanıcı isteğiyle HD olarak elle paylaşıldı; Instagram'a henüz gitmedi (status pending)"
+          "note": "3 Aralık: Facebook'ta kullanıcı isteğiyle HD olarak elle paylaşıldı; Instagram'a henüz gitmedi (status pending)",
+          "hold_reason": "Kullanıcı: bu içerik zaten paylaşıldı (3 Aralık); yayınlanmayacak"
         },
         {
           "id": "app_07_moduller",
@@ -289,7 +290,8 @@
           "cover": "2026-12-01/reel_pos_akis_cover.jpg",
           "caption": "Sipariş masada başlar, kasada biter. 🧾\n1️⃣ Masa: garson siparişi telefondan alır.\n2️⃣ Mutfak: adisyon mutfak yazıcısına ve ekranına düşer.\n3️⃣ Kasa: ödeme bölünür; nakit, kart, yemek kartı, döviz.\nÜcretsiz demo için DM.\n\n#restoranprogramı #garson #adisyon #kafe #adakolay #pos",
           "alt": "Masa, mutfak, kasa adımlarını anlatan kısa video.",
-          "status": "pending"
+          "status": "superseded",
+          "hold_reason": "Kullanıcı: bu içerik zaten paylaşıldı (3 Aralık); yayınlanmayacak"
         },
         {
           "id": "pos_03_trial",
