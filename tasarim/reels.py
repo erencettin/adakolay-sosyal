@@ -30,6 +30,8 @@ h1{animation:up .65s cubic-bezier(.2,.8,.2,1) .35s both}p{animation:up .6s cubic
 p{font-size:44px;line-height:1.38;margin-top:34px;max-width:900px}
 '''
 IC={
+'desk':'<rect x="10" y="14" width="60" height="40" rx="6" fill="#fff"/><rect x="28" y="60" width="24" height="6" rx="3" fill="#fff"/>',
+'disk':'<path d="M14 12h42l10 10v46H14z" fill="#fff"/><rect x="24" y="12" width="26" height="20" fill="#FF5A2D"/><rect x="24" y="44" width="32" height="22" rx="3" fill="#cfc8c2"/>',
 'mega':'<path d="M14 34h12l30-16v44L26 46H14z" fill="#fff"/><rect x="22" y="46" width="10" height="18" rx="4" fill="#fff"/>',
 'chat':'<path d="M12 16h56a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H38L22 72V60h-10a8 8 0 0 1-8-8V24a8 8 0 0 1 8-8z" fill="#fff"/><g fill="#FF5A2D"><circle cx="28" cy="38" r="5"/><circle cx="42" cy="38" r="5"/><circle cx="56" cy="38" r="5"/></g>',
 'ferry':'<rect x="26" y="30" width="30" height="14" rx="4" fill="#fff"/><rect x="34" y="20" width="16" height="12" rx="3" fill="#fff"/><path d="M12 46h56l-8 14H22z" fill="#fff"/><path d="M6 68q8-6 17 0t17 0 17 0 17 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>',
@@ -132,6 +134,23 @@ REELS['reel_pos_sorun_cozum']=[
  ('dark','Sorun 4 · Stok karışık',f'Okut, sat, {O}stoğu izle.{Z}','Marketiniz için barkodlu satış:','bar',['Barkodu okut','Satışı yap','Stoğu takip et']),
  ('orange','Ücretsiz dene',f'Kart bilgisi {K}istenmez.{Z}','Ücretsiz demo için DM · adakolay.com','check')]
 NOVOICE={'reel_app_moduller','reel_pos_sorun_cozum','reel_app_gunluk'}
+# KURAL: adakolayapp'te yalnızca Bülten, Tarifeler, İlanlar, Topluluk, Yerel Hizmetler AÇIK; sipariş modülleri (yemek-market, su-tüp, ortak sepet, canlı takip) HENÜZ AÇIK DEĞİL.
+REELS['reel_app_bes_soru']=[
+ ('cream','Adalılar için',f'Adada merak ettiklerin, {O}tek uygulamada.{Z}','5 soru, 5 cevap. Hızlı tur:','sun'),
+ ('dark','Soru 1 · Kesinti var mı?',f'Adanda olanı {O}ilk sen{Z} öğren.','Bülten, yalnızca seçtiğin adadan gelir:','mega',['Duyurular ve kesintiler','Anketler']),
+ ('sea','Soru 2 · Vapur kaçta?',f'Kalkışa kalan süre {O}cebinde.{Z}','Şehir Hatları ve Mavi Marmara seferleri:','ferry',['Kalkış ve varış iskelesini seç','En yakın seferleri gör']),
+ ('teal','Soru 3 · Nöbetçi eczane?',f'Eczaneden ustaya, {OT}ada bir arada.{Z}','Yerel hizmetlerde çalışma saatleriyle:','cross',['Nöbetçi eczane ve veteriner','Berber ve usta']),
+ ('sand','Soru 4 · Satmak mı istiyorsun?',f'Adada al, {O}adada sat.{Z}','İlanlarda ikinci el alım-satım:','tag',['İlanını ver','Satıcıya telefonla ulaş']),
+ ('cream','Soru 5 · Komşuna mı soracaksın?',f'Adanın sesi, {O}bir akışta.{Z}','Toplulukta:','chat',['Soru sor','Fotoğraf ve video paylaş']),
+ ('orange','Şimdi indir',f'Linke tıkla, {K}indir.{Z}','Google Play ve App Store\'da "adakolay"','check')]
+REELS['reel_pos_gecis_kolay']=[
+ ('dark','İşletme sahipleri için',f'Kasa programına geçmek {O}zor mu?{Z}','Başlamak kolay. 4 neden:','recv'),
+ ('cream','1 · Önce dene',f'Kart bilgisi {O}istenmez.{Z}','Ücretsiz deneme:','check',['Ücretsiz dene','Kart bilgisi istenmez']),
+ ('dark','2 · Kurulum',f'Windows 10 ve 11\'de {O}çalışır.{Z}','Kasa bilgisayarında:','desk',['Windows 10','Windows 11']),
+ ('cream','3 · Destek',f'Türkçe destek {O}yanında.{Z}','Takıldığın yerde:','chat',['Türkçe destek','Demo için DM']),
+ ('dark','4 · Güvence',f'Yedeği {O}sistem alır.{Z}','Günlük otomatik yedek:','disk',['Günlük otomatik yedek','İnternet kesilse de satış sürer']),
+ ('orange','Ücretsiz demo',f'Hemen {K}başla.{Z}','Ücretsiz demo için DM · adakolay.com','check')]
+NOVOICE|={'reel_app_bes_soru','reel_pos_gecis_kolay'}
 SES={
 'reel_app_yayinda':['ada kolay Adalar uygulaması artık Google Play ve App Store\'da.','Adanın restoranları, fırınları ve marketleri kapıya geliyor.','Siparişin her adımı, kilit ekranından canlı takip edilir.','Şehir Hatları ve Mavi Marmara seferleri tek yerde. Kalkışa kalan süre kilit ekranında.','Su, tüp ve ortak sepet de birkaç dokunuşta.','Duyurular, nöbetçi eczane ve ikinci el ilanlar da uygulamada.','Dört adada hizmette. Linke tıklayın, hemen indirin.'],
 'reel_app_adalilar':['Vapur saati, ilan, eczane. Hepsi ayrı yerde mi?','Bülten: duyurular, kesintiler, anketler.','Toplulukta soru sor, fotoğraf ve video paylaş.','Tarifelerde iskeleyi seç, en yakın seferleri gör.','İlanlarda adada al, adada sat. Satıcıya telefonla ulaş.','Nöbetçi eczane, veteriner, berber, usta. Hepsi tek listede.','Linke tıklayın, hemen indirin.'],

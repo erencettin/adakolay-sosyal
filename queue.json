@@ -206,6 +206,15 @@
           "hold_reason": "Sipariş modülü (yemek-market, su-tüp, ortak sepet, canlı takip) henüz açık değil; yayınlanmayacak"
         },
         {
+          "id": "reel_app_bes_soru",
+          "type": "reel",
+          "video": "2026-12-04/reel_app_bes_soru_muzikli.mp4",
+          "cover": "2026-12-04/reel_app_bes_soru_cover.jpg",
+          "caption": "Adada merak ettiklerin, tek uygulamada. 5 soru, 5 cevap. 🏝️\n📣 Kesinti var mı? Bülten: duyurular, kesintiler ve anketler, yalnızca seçtiğin adadan.\n⛴️ Vapur kaçta? Tarifeler: iskeleni seç, en yakın seferleri gör.\n💊 Nöbetçi eczane hangisi? Yerel hizmetler: eczane, veteriner, berber, usta.\n🏷️ Satmak mı istiyorsun? İlanlar: ilanını ver, satıcıya telefonla ulaş.\n💬 Komşuna mı soracaksın? Topluluk: soru sor, fotoğraf ve video paylaş.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
+          "alt": "Bülten, Tarifeler, Yerel hizmetler, İlanlar ve Topluluk modüllerini beş soruyla anlatan müzikli kısa video.",
+          "status": "pending"
+        },
+        {
           "id": "app_10_adalar",
           "type": "post",
           "post": "2026-12-04/new_adalar_post.jpg",
@@ -323,6 +332,15 @@
           "status": "superseded",
           "type": "post",
           "hold_reason": "Kullanıcı: benzeri zaten paylaşıldı; yenisi hazırlandı"
+        },
+        {
+          "id": "reel_pos_gecis_kolay",
+          "type": "reel",
+          "video": "2026-12-04/reel_pos_gecis_kolay_muzikli.mp4",
+          "cover": "2026-12-04/reel_pos_gecis_kolay_cover.jpg",
+          "caption": "Kasa programına geçmek zor mu? Başlamak kolay. ✅\n1️⃣ Önce dene: ücretsiz deneme, kart bilgisi istenmez.\n2️⃣ Windows 10 ve 11'de çalışır.\n3️⃣ Türkçe destek yanında.\n4️⃣ Günlük otomatik yedek; internet kesilse de satış sürer.\nÜcretsiz demo için DM.\nadakolay.com\n\n#restoranprogramı #marketprogramı #kasaprogramı #ücretsizdeneme #adakolay #pos",
+          "alt": "Ücretsiz deneme, Windows 10 ve 11, Türkçe destek ve günlük otomatik yedek olmak üzere dört nedeni anlatan müzikli kısa video.",
+          "status": "pending"
         },
         {
           "id": "pos_06_yedek",
