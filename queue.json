@@ -192,7 +192,8 @@
           "story": "2026-12-04/new_canli_story.jpg",
           "caption": "Siparişin her adımı kilit ekranında. 📍\nAlındı, hazırlanıyor. Yolda: tahmini varış ve kalan süre. Teslim.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
           "alt": "Açık turkuaz zeminde üç adımlı sipariş takibi: Alındı hazırlanıyor, Yolda, Teslim; altta Google Play ve App Store rozetleri.",
-          "status": "pending"
+          "status": "superseded",
+          "hold_reason": "Sipariş modülü (yemek-market, su-tüp, ortak sepet, canlı takip) henüz açık değil; yayınlanmayacak"
         },
         {
           "id": "reel_app_gunluk_v2",
@@ -201,6 +202,16 @@
           "cover": "2026-12-03/reel_app_gunluk_cover.jpg",
           "caption": "Adada ihtiyaçların bitmez. Hepsi tek yerden gelsin. 🏝️\n🛒 Yemek ve market: adanın restoranları, fırınları ve marketleri kapında.\n💧 Su ve tüp: birkaç dokunuşla sipariş et, saatini sen seç.\n👥 Ortak sepet: arkadaşlarınla tek siparişte birleş, kimin ne ödeyeceği hazır.\n📍 Canlı takip: siparişin kilit ekranında.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
           "alt": "Yemek-market, su-tüp, ortak sepet ve canlı takip özelliklerini anlatan müzikli kısa video.",
+          "status": "superseded",
+          "hold_reason": "Sipariş modülü (yemek-market, su-tüp, ortak sepet, canlı takip) henüz açık değil; yayınlanmayacak"
+        },
+        {
+          "id": "app_10_adalar",
+          "type": "post",
+          "post": "2026-12-04/new_adalar_post.jpg",
+          "story": "2026-12-04/new_adalar_story.jpg",
+          "caption": "Adanı seç, adanı takip et. 🏝️\nBülten, duyuruları, kesintileri ve anketleri yalnızca seçtiğin adadan getirir. Kınalıada, Burgazada, Heybeliada ve Büyükada için Bülten, Topluluk, Tarifeler, İlanlar ve Yerel hizmetler tek uygulamada.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
+          "alt": "Koyu deniz zemininde dört ada: Kınalıada, Burgazada, Heybeliada, Büyükada; altında Bülten, Topluluk, Tarifeler, İlanlar, Yerel hizmetler etiketleri ve Google Play ile App Store rozetleri.",
           "status": "pending"
         }
       ]
