@@ -275,6 +275,52 @@ D['okc']=lambda: f"""<style>.pf{{display:flex;gap:18px;align-items:stretch}}.sto
 <div class=gmp style="font-size:26px;color:#5a504a">GMP-3 bağlantılı yazar kasa POS'larla çalışır. Cihaz desteği marka ve modele göre değişir.</div>
 <div style="font-weight:700;font-size:34px;position:relative;z-index:2">Ücretsiz demo için DM · adakolay.com</div></div></div>"""
 
+# --- 4 Aralık: yeni konular (canlı takip: app, günlük yedek: POS) ---
+D['canli']=lambda: f"""
+<style>.tk{{position:relative;display:flex;flex-direction:column;gap:0;margin-top:30px}}.tkr{{display:flex;align-items:center;gap:34px;position:relative;padding:22px 0}}
+.tkr:not(:last-child)::after{{content:"";position:absolute;left:35px;top:102px;width:10px;height:84px;background:#0E6F7C;border-radius:5px}}
+.tkd{{flex:none;width:80px;height:80px;border-radius:50%;background:#0E6F7C;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}}
+.tkr.on .tkd{{background:#FF5A2D;box-shadow:0 0 0 14px rgba(255,90,45,.22)}}
+.tkt{{font-weight:700;font-size:50px;letter-spacing:-.025em}}.tks{{font-size:28px;color:#41666d;margin-top:2px}}
+.story .tkr{{padding:30px 0}}.story .tkt{{font-size:64px}}.story .tks{{font-size:34px}}.story .tkd{{width:100px;height:100px}}.story .tkr:not(:last-child)::after{{left:45px;top:130px;height:60px}}
+.dl2{{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;border-radius:36px;padding:24px 34px;position:relative;z-index:2;box-shadow:0 10px 0 rgba(23,20,18,.08)}}
+.dl2 .x{{font-weight:700;font-size:40px;letter-spacing:-.03em}}.dl2 .y{{font-size:24px;color:#5a504a;margin-top:4px}}.bdg{{display:flex;gap:16px;align-items:center}}.bdg img{{height:72px}}.bdg span{{background:#171412;color:#fff;font-weight:700;font-size:26px;padding:16px 24px;border-radius:16px}}
+.story .dl2{{flex-direction:column;align-items:flex-start;padding:40px}}.story .dl2 .x{{font-size:56px}}.story .dl2 .y{{font-size:32px}}.story .bdg img{{height:104px}}</style>
+<div class=c style="background:#E3F3F4;color:#0E3B47">
+<div class=blob style="width:900px;height:900px;right:-420px;top:-380px;background:#BFE3E6"></div>
+<div class=hd>{logo('#171412')}<div class=pill style="background:#0E6F7C">CANLI TAKİP</div></div>
+<div style="height:40px"></div>
+<h1 style="font-size:84px">Siparişin her adımı<br><span style="color:#0E6F7C">kilit ekranında.</span></h1>
+<div class=vis style="display:flex;flex-direction:column;justify-content:space-between">
+<div class=tk>
+<div class=tkr><div class=tkd><svg width="44" height="44" viewBox="0 0 80 80"><path d="M16 42l16 16 32-36" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class=tkt>Alındı, hazırlanıyor</div></div></div>
+<div class=tkr><div class=tkd><svg width="46" height="46" viewBox="0 0 80 80"><path d="M10 50h40l8-18h12v18" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="58" r="7" fill="#fff"/><circle cx="58" cy="58" r="7" fill="#fff"/></svg></div><div><div class=tkt>Yolda</div><div class=tks>Tahmini varış ve kalan süre</div></div></div>
+<div class="tkr on"><div class=tkd><svg width="46" height="46" viewBox="0 0 80 80"><path d="M40 74C24 52 18 42 18 32a22 22 0 0 1 44 0c0 10-6 20-22 42z" fill="#fff"/><circle cx="40" cy="32" r="9" fill="#FF5A2D"/></svg></div><div><div class=tkt>Teslim</div></div></div>
+</div>
+<div class=dl2><div><div class=x>Linke tıkla, indir.</div><div class=y>Google Play ve App Store'da "adakolay"</div></div>{badge_row().replace('class=bdg','class=bdg')}</div>
+</div></div>"""
+D['yedek']=lambda: f"""
+<style>.yk{{display:grid;grid-template-columns:1fr;gap:22px}}.yc{{display:flex;align-items:center;gap:28px;background:#221E1B;border-radius:34px;padding:22px 36px}}
+.yc .n{{flex:none;width:72px;height:72px;border-radius:22px;background:#FF5A2D;display:flex;align-items:center;justify-content:center}}.yc .t{{font-weight:700;font-size:44px;letter-spacing:-.025em;color:#fff;line-height:1.12}}.yc .s{{font-size:27px;color:#b9b1aa;margin-top:4px}}
+.ring{{width:300px;height:300px;border-radius:50%;border:20px solid #FF5A2D;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#221E1B;position:relative;z-index:2;align-self:center}}
+.ring .a svg{{width:110px;height:110px}}.ring .b{{font-weight:700;font-size:36px;color:#fff;letter-spacing:.1em;margin-top:6px}}
+.story .ring{{width:560px;height:560px;border-width:32px}}.story .ring .a svg{{width:190px;height:190px}}.story .ring .b{{font-size:56px}}.story .yc .t{{font-size:56px}}.story .yc .s{{font-size:32px}}.story .yc{{padding:40px 44px}}</style>
+<div class=c style="background:#171412;color:#fff">
+<div class=blob style="width:900px;height:900px;left:-460px;bottom:-460px;background:#2a2420"></div>
+<div class=blob style="width:640px;height:640px;right:-300px;top:-300px;background:#6B2D1B"></div>
+<div class=hd>{logo('#fff')}<div class=pill>GÜNLÜK YEDEK</div></div>
+<div style="height:40px"></div>
+<h1 style="font-size:88px">Yedeği siz değil,<br><span style="color:#FF5A2D">sistem alır.</span></h1>
+<div class=vis style="display:flex;flex-direction:column;justify-content:space-between;gap:30px;margin-top:34px">
+<div class=ring><div class=a><svg viewBox="0 0 80 80"><path d="M16 42l16 16 32-36" stroke="#FF5A2D" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class=b>HER GÜN</div></div>
+<div class=yk>
+<div class=yc><div class=n><svg width="40" height="40" viewBox="0 0 80 80"><path d="M16 42l16 16 32-36" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class=t>Günlük otomatik yedek</div></div></div>
+<div class=yc><div class=n><svg width="40" height="40" viewBox="0 0 80 80"><rect x="10" y="16" width="60" height="38" rx="6" fill="#fff"/><rect x="28" y="60" width="24" height="6" rx="3" fill="#fff"/></svg></div><div><div class=t>Veritabanı kasa bilgisayarında</div></div></div>
+<div class=yc><div class=n><svg width="40" height="40" viewBox="0 0 80 80"><g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"><path d="M10 32a42 42 0 0 1 60 0"/><path d="M22 44a26 26 0 0 1 36 0"/><path d="M34 56a10 10 0 0 1 12 0"/></g></svg></div><div><div class=t>İnternet kesilse de satış sürer</div></div></div>
+</div>
+<div style="text-align:center;font-weight:600;font-size:32px;position:relative;z-index:2">Ücretsiz demo için DM · adakolay.com</div>
+</div></div>"""
+
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 def fmts(n):
     # carousel slaytları yalnızca gönderi, nkstory yalnızca story üretir

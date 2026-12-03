@@ -182,6 +182,16 @@
           "story": "2026-12-02/new_moduller_story.jpg",
           "caption": "Adaya dair her şey ada'kolay'da. 🧡\nBülten: duyurular, kesintiler ve anketler.\nTopluluk: soru sor, fotoğraf ve video paylaş.\nİlanlar: adada al, adada sat.\nYerel hizmetler: nöbetçi eczane, veteriner, berber, usta.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
           "alt": "Koyu zeminde 'Adaya dair her şey burada' başlığı; Bülten, Topluluk, İlanlar ve Yerel hizmetler kartları; Google Play ve App Store'da indirme çağrısı.",
+          "status": "superseded",
+          "hold_reason": "Kullanıcı: benzeri zaten paylaşıldı; yenisi hazırlandı"
+        },
+        {
+          "id": "app_09_canli_takip",
+          "type": "post",
+          "post": "2026-12-04/new_canli_post.jpg",
+          "story": "2026-12-04/new_canli_story.jpg",
+          "caption": "Siparişin her adımı kilit ekranında. 📍\nAlındı, hazırlanıyor. Yolda: tahmini varış ve kalan süre. Teslim.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
+          "alt": "Açık turkuaz zeminde üç adımlı sipariş takibi: Alındı hazırlanıyor, Yolda, Teslim; altta Google Play ve App Store rozetleri.",
           "status": "pending"
         },
         {
@@ -299,8 +309,18 @@
           "story": "2026-12-01/new_trial_story.jpg",
           "caption": "Kart bilgisi istemeden ücretsiz dene. ✅\nRestoran, market, QR menü, garson ve ÖKC/TSM entegrasyonu. Windows 10 ve 11'de çalışır, Türkçe destek var.\nDemo için DM, ya da adakolay.com\n\n#restoranprogramı #marketprogramı #ücretsizdeneme #adakolay #pos",
           "alt": "Kart bilgisi istemeden dene; Restoran, Market, QR Menü, Garson ve ÖKC/TSM işaretli liste.",
-          "status": "pending",
-          "type": "post"
+          "status": "superseded",
+          "type": "post",
+          "hold_reason": "Kullanıcı: benzeri zaten paylaşıldı; yenisi hazırlandı"
+        },
+        {
+          "id": "pos_06_yedek",
+          "type": "post",
+          "post": "2026-12-04/new_yedek_post.jpg",
+          "story": "2026-12-04/new_yedek_story.jpg",
+          "caption": "Yedeği siz değil, sistem alır. ✅\nGünlük otomatik yedek. Veritabanı kasa bilgisayarında durur, internet kesilse de satış sürer.\nÜcretsiz demo için DM. Kart bilgisi istenmez.\nadakolay.com\n\n#restoranprogramı #marketprogramı #kasaprogramı #yedekleme #adakolay #pos",
+          "alt": "Koyu zeminde turuncu halka içinde onay işareti ve Her gün yazısı; günlük otomatik yedek, veritabanı kasa bilgisayarında, internet kesilse de satış sürer.",
+          "status": "pending"
         },
         {
           "id": "pos_04_barkod",
