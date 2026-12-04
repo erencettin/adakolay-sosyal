@@ -323,10 +323,40 @@ D['adalar']=lambda: f"""
 <div class=dl2><div><div class=x>Linke tıkla, indir.</div><div class=y>Google Play ve App Store</div></div>{badge_row()}</div>
 </div></div>"""
 
+# --- 4 Aralık (3. çalışma): POS bölünmüş ödeme (post: krem 2x2 kartlar; story: koyu dikey akış) ---
+PAYIC={
+'nakit':'<circle cx="40" cy="40" r="26" fill="#fff"/><text x="40" y="51" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="32" fill="#FF5A2D">₺</text>',
+'kart':'<rect x="10" y="20" width="60" height="42" rx="8" fill="#fff"/><rect x="10" y="30" width="60" height="9" fill="#FF5A2D"/><rect x="18" y="48" width="20" height="6" rx="3" fill="#cfc8c2"/>',
+'yemek':'<rect x="10" y="20" width="60" height="42" rx="8" fill="#fff"/><path d="M26 28v24M22 28v8a4 4 0 0 0 8 0v-8M50 28c-5 3-6 12-4 16h4z" stroke="#FF5A2D" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+'doviz':'<circle cx="40" cy="40" r="26" fill="#fff"/><text x="40" y="52" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="34" fill="#171412">$</text>'}
+PAYS=[('nakit','Nakit'),('kart','Kart'),('yemek','Yemek kartı'),('doviz','Döviz')]
+def paytile(ic,t,bg,fg): return f'<div style="background:{bg};color:{fg};border-radius:40px;padding:40px 36px;display:flex;flex-direction:column;gap:26px;box-shadow:0 10px 0 rgba(23,20,18,.10)"><svg width="120" height="120" viewBox="0 0 80 80"><rect width="80" height="80" rx="24" fill="#FF5A2D"/>{PAYIC[ic]}</svg><div style="font-weight:700;font-size:50px;letter-spacing:-.03em">{t}</div></div>'
+def payrow(ic,t): return f'<div style="display:flex;align-items:center;gap:34px;background:#2a2420;border-radius:44px;padding:34px 44px"><svg width="120" height="120" viewBox="0 0 80 80"><rect width="80" height="80" rx="24" fill="#FF5A2D"/>{PAYIC[ic]}</svg><div style="font-weight:700;font-size:62px;letter-spacing:-.03em;flex:1">{t}</div><div style="font-size:60px;color:#FF5A2D">✓</div></div>'
+D['odeme_p']=lambda: f"""
+<div class=c style="background:#F8F5F2;color:#171412">
+<div class=blob style="width:820px;height:820px;right:-330px;top:-330px;background:#FBD5C5"></div>
+<div class=hd>{logo('#171412')}<div class=pill>BÖLÜNMÜŞ ÖDEME</div></div>
+<div style="height:50px"></div>
+<h1>Tek adisyon,<br>dört ödeme<br>yöntemi.</h1>
+<div class=sub style="color:#5a504a">Hesabı istediğiniz gibi bölün.</div>
+<div class=vis style="display:flex;flex-direction:column;justify-content:flex-end;gap:26px;margin-top:34px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:26px">{paytile('nakit','Nakit','#fff','#171412')}{paytile('kart','Kart','#fff','#171412')}{paytile('yemek','Yemek kartı','#fff','#171412')}{paytile('doviz','Döviz','#171412','#fff')}</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap"><span class=chip style="background:#171412;color:#fff;font-size:30px">Ücretsiz demo için DM</span><span class=chip style="background:#fff;color:#171412;font-size:30px">adakolay.com</span></div></div></div>"""
+D['odeme_s']=lambda: f"""
+<div class=c style="background:#171412;color:#fff">
+<div class=blob style="width:1000px;height:1000px;left:-460px;bottom:-420px;background:#6B2D1B"></div>
+<div class=hd>{logo('#fff')}<div class=pill>RESTORAN</div></div>
+<div style="height:70px"></div>
+<h1>Hesap<br><span style="color:#FF5A2D">istediğin gibi</span><br>bölünür.</h1>
+<div class=sub style="color:#c9c2bc;font-size:42px">Tek adisyonda ödeme yöntemleri:</div>
+<div class=vis style="display:flex;flex-direction:column;justify-content:center;gap:26px">{''.join(payrow(a,b) for a,b in PAYS)}
+<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:14px"><span class=chip style="background:#FF5A2D;color:#fff">Ücretsiz demo için DM</span><span class=chip style="background:#fff;color:#171412">adakolay.com</span></div></div></div>"""
+
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 def fmts(n):
     # carousel slaytları yalnızca gönderi, nkstory yalnızca story üretir
-    if n=='nkstory': return (('story',1920),)
+    if n=='nkstory' or n.endswith('_s'): return (('story',1920),)
+    if n.endswith('_p'): return (('post',1350),)
     if n.startswith('nk'): return (('post',1350),)
     return (('post',1350),('story',1920))
 async def main():

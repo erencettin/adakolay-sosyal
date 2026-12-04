@@ -224,6 +224,15 @@
           "caption": "Adanı seç, ilk sen öğren. 📣\nBülten, duyuruları, kesintileri ve anketleri yalnızca seçtiğin adadan getirir. Kınalıada, Burgazada, Heybeliada ve Büyükada için Bülten, Topluluk, Tarifeler, İlanlar ve Yerel hizmetler tek uygulamada.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
           "alt": "Krem zeminde dört ada adı kartı: Kınalıada, Burgazada, Heybeliada, Büyükada; altında Bülten, Topluluk, Tarifeler, İlanlar, Yerel hizmetler simgeleri ve Google Play ile App Store rozetleri.",
           "status": "pending"
+        },
+        {
+          "id": "reel_app_hangi_ada",
+          "type": "reel",
+          "video": "2026-12-04/reel_app_hangi_ada_muzikli.mp4",
+          "cover": "2026-12-04/reel_app_hangi_ada_cover.jpg",
+          "caption": "Hangi adadansın? 🏝️\nKınalıada, Burgazada, Heybeliada ya da Büyükada: önce adanı seç, uygulama sana göre şekillensin.\n📣 Bülten: duyurular, kesintiler ve anketler, seçtiğin adadan.\n⛴️ Tarifeler: iskeleni seç, Şehir Hatları ve Mavi Marmara seferlerini gör.\n💊 Yerel hizmetler: nöbetçi eczane, veteriner, berber, usta; çalışma saatleriyle.\n🏷️ İlanlar: adada al, adada sat; satıcıya telefonla ulaş.\n💬 Topluluk: soru sor, fotoğraf ve video paylaş.\n\n👇 Adını yoruma yaz.\n📌 Kaydet, adalı bir komşunu etiketle.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
+          "alt": "Bülten, Tarifeler, Yerel hizmetler, İlanlar ve Topluluk modüllerini dört ada üzerinden anlatan müzikli kısa video.",
+          "status": "pending"
         }
       ]
     },
@@ -371,6 +380,15 @@
           "cover": "2026-12-03/reel_pos_sorun_cozum_cover.jpg",
           "caption": "Kasada bu sorunlar tanıdık mı? 4 sorun, 4 çözüm. 🧾\n1️⃣ İnternet gitti: satış devam eder, günlük otomatik yedek alınır.\n2️⃣ Sipariş kaybolur: garson telefondan girer, fiş mutfak yazıcısına çıkar, mutfak ekranında görünür.\n3️⃣ Hesap ayrılmaz: nakit, kart, yemek kartı, döviz; tek adisyonda bölünür.\n4️⃣ Stok karışık: barkodu okut, satışı yap, stoğu takip et.\nÜcretsiz demo için DM. Kart bilgisi istenmez.\nadakolay.com\n\n#restoranprogramı #marketprogramı #kasaprogramı #stoktakibi #adisyon #adakolay #pos",
           "alt": "İnternet kesilmesi, sipariş iletimi, hesap bölme ve stok için dört çözümü anlatan müzikli kısa video.",
+          "status": "pending"
+        },
+        {
+          "id": "pos_07_odeme",
+          "type": "post",
+          "post": "2026-12-04/pos_odeme_post.jpg",
+          "story": "2026-12-04/pos_odeme_story.jpg",
+          "caption": "Hesabı bölmek kasada sorun olmasın. 💳\nada'kolay Restoran ve Market'te tek adisyonda ödeme yöntemlerini birlikte kullanabilirsiniz: nakit, kart, yemek kartı ve döviz.\nÜcretsiz demo için DM. Kart bilgisi istenmez.\nadakolay.com\n\n#restoranprogramı #marketprogramı #kasaprogramı #bölünmüşödeme #adakolay #pos",
+          "alt": "Nakit, Kart, Yemek kartı ve Döviz kartlarını gösteren tasarım; tek adisyonda dört ödeme yöntemi.",
           "status": "pending"
         }
       ]

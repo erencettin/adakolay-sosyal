@@ -151,6 +151,15 @@ REELS['reel_pos_gecis_kolay']=[
  ('dark','4 · Güvence',f'Yedeği {O}sistem alır.{Z}','Günlük otomatik yedek:','disk',['Günlük otomatik yedek','İnternet kesilse de satış sürer']),
  ('orange','Ücretsiz demo',f'Hemen {K}başla.{Z}','Ücretsiz demo için DM · adakolay.com','check')]
 NOVOICE|={'reel_app_bes_soru','reel_pos_gecis_kolay'}
+REELS['reel_app_hangi_ada']=[
+ ('sea','Hangi adadansın?',f'Kınalıada, Burgazada, Heybeliada, {O}Büyükada.{Z}','Dört adanın uygulaması. Önce adanı seç:','pin'),
+ ('dark','1 · Bülten',f'Duyurular {O}adanıza göre{Z} gelir.','Seçtiğin adadan:','mega',['Duyurular ve kesintiler','Anketler']),
+ ('sea','2 · Tarifeler',f'İskeleni seç, {O}seferleri gör.{Z}','Şehir Hatları ve Mavi Marmara:','ferry',['Kalkış iskelesini seç','Varış iskelesini seç','En yakın seferleri gör']),
+ ('teal','3 · Yerel hizmetler',f'Eczane, veteriner, {OT}berber, usta.{Z}','Çalışma saatleriyle tek listede:','cross',['Nöbetçi eczane','Veteriner, berber, usta']),
+ ('sand','4 · İlanlar',f'Adada al, {O}adada sat.{Z}','İkinci el alım-satım:','tag',['İlanını ver','Satıcıya telefonla ulaş']),
+ ('cream','5 · Topluluk',f'Komşuna sormak {O}kolay.{Z}','Topluluk akışında:','chat',['Soru sor','Fotoğraf ve video paylaş']),
+ ('orange','Şimdi indir',f'Linke tıkla, {K}indir.{Z}','Google Play ve App Store\'da "adakolay"','check')]
+NOVOICE|={'reel_app_hangi_ada'}
 SES={
 'reel_app_yayinda':['ada kolay Adalar uygulaması artık Google Play ve App Store\'da.','Adanın restoranları, fırınları ve marketleri kapıya geliyor.','Siparişin her adımı, kilit ekranından canlı takip edilir.','Şehir Hatları ve Mavi Marmara seferleri tek yerde. Kalkışa kalan süre kilit ekranında.','Su, tüp ve ortak sepet de birkaç dokunuşta.','Duyurular, nöbetçi eczane ve ikinci el ilanlar da uygulamada.','Dört adada hizmette. Linke tıklayın, hemen indirin.'],
 'reel_app_adalilar':['Vapur saati, ilan, eczane. Hepsi ayrı yerde mi?','Bülten: duyurular, kesintiler, anketler.','Toplulukta soru sor, fotoğraf ve video paylaş.','Tarifelerde iskeleyi seç, en yakın seferleri gör.','İlanlarda adada al, adada sat. Satıcıya telefonla ulaş.','Nöbetçi eczane, veteriner, berber, usta. Hepsi tek listede.','Linke tıklayın, hemen indirin.'],
