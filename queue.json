@@ -212,9 +212,15 @@
           "cover": "2026-12-04/reel_app_bes_soru_cover.jpg",
           "caption": "Büyükada, Heybeliada, Burgazada ya da Kınalıada: adalı mısın? 🏝️\nAdada merak ettiğin 5 şey, tek uygulamada:\n📣 Kesinti var mı? Bülten: duyurular, kesintiler ve anketler, yalnızca seçtiğin adadan.\n⛴️ Vapur kaçta? Tarifeler: iskeleni seç, en yakın seferleri gör.\n💊 Nöbetçi eczane hangisi? Yerel hizmetler: eczane, veteriner, berber, usta.\n🏷️ Satmak mı istiyorsun? İlanlar: ilanını ver, satıcıya telefonla ulaş.\n💬 Komşuna mı soracaksın? Topluluk: soru sor, fotoğraf ve video paylaş.\n\n👇 Hangi adadansın? Yoruma yaz.\n📌 Kaydet, adalı bir komşunu etiketle.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
           "alt": "Bülten, Tarifeler, Yerel hizmetler, İlanlar ve Topluluk modüllerini beş soruyla anlatan müzikli kısa video.",
-          "status": "pending",
+          "status": "published",
           "trial": "SS_PERFORMANCE",
-          "note": "Kullanıcı isteğiyle Trial Reel (takipçi dışı) olarak paylaşılacak; iyi performansta Instagram takipçilere otomatik açar"
+          "note": "Trial Reel hesap takipçi şartını sağlamadığı için normal reel olarak paylaşıldı (kullanıcı onayıyla)",
+          "published_at": "2026-12-04T10:35:03Z",
+          "media_id": "18103445726081580",
+          "story_id": "18172989211469218",
+          "fb_post_id": "1498479103346137_122100673395569524",
+          "fb_story_id": "1191374590514587",
+          "trial_shared": false
         },
         {
           "id": "app_10_adalar",
@@ -351,9 +357,15 @@
           "cover": "2026-12-04/reel_pos_gecis_kolay_cover.jpg",
           "caption": "Kasa programına geçmek zor mu? Başlamak kolay. ✅\n1️⃣ Önce dene: ücretsiz deneme, kart bilgisi istenmez.\n2️⃣ Windows 10 ve 11'de çalışır.\n3️⃣ Türkçe destek yanında.\n4️⃣ Günlük otomatik yedek; internet kesilse de satış sürer.\nÜcretsiz demo için DM.\nadakolay.com\n\n#restoranprogramı #marketprogramı #kasaprogramı #ücretsizdeneme #adakolay #pos",
           "alt": "Ücretsiz deneme, Windows 10 ve 11, Türkçe destek ve günlük otomatik yedek olmak üzere dört nedeni anlatan müzikli kısa video.",
-          "status": "pending",
+          "status": "published",
           "trial": "SS_PERFORMANCE",
-          "note": "Kullanıcı isteğiyle Trial Reel (takipçi dışı) olarak paylaşılacak; iyi performansta Instagram takipçilere otomatik açar"
+          "note": "Trial Reel hesap takipçi şartını sağlamadığı için normal reel olarak paylaşıldı (kullanıcı onayıyla)",
+          "published_at": "2026-12-04T10:35:03Z",
+          "media_id": "18021734156966945",
+          "story_id": "17961252624279285",
+          "fb_post_id": "1498479103346137_122100673683569524",
+          "fb_story_id": "1015308814378423",
+          "trial_shared": false
         },
         {
           "id": "pos_06_yedek",
