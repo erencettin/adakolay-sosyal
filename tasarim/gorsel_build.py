@@ -361,13 +361,19 @@ M5=[('mega','Bülten','Duyuru, kesinti, anket','#171412','#2A2420','#fff','#c9c2
 M5S=[(a,b,c,('#FF5A2D' if i!=1 else '#171412'),d,e,f) for i,(a,b,c,_,d,e,f) in enumerate(M5)]
 IC2['food']='<g stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12v18a6 6 0 0 0 12 0V12M30 12v56"/><path d="M54 68V12c-8 4-12 16-10 28h10"/></g>'
 SOON=[('cart','Online market'),('food','Yemek')]
+PILL='<span style="position:absolute;right:34px;top:50%;transform:translateY(-50%);background:{b};color:{f};font-weight:700;font-size:24px;letter-spacing:.06em;padding:10px 22px;border-radius:99px">YAKINDA</span>'
+# (ikon, ad, açıklama, ikon rengi, kart bg, yazı, soluk, pill bg, pill fg)
+M7=[('cart','Online market','Adanın marketlerinden sipariş','#171412','#FF5A2D','#fff','#FFE3DA','#171412','#fff'),
+    ('food','Yemek','Restoran ve fırından sipariş','#FF5A2D','#FBD5C5','#171412','#5a504a','#FF5A2D','#fff')]
+def m7row(ic,t,d,col,bg,fg,soft,pb,pf,pill=''):
+    return f'<div style="position:relative;display:flex;align-items:center;gap:26px;background:{bg};color:{fg};border-radius:30px;padding:0 30px 0 22px;flex:1;box-shadow:0 8px 0 rgba(23,20,18,.10)"><svg width="72" height="72" viewBox="0 0 80 80" style="flex:none"><rect width="80" height="80" rx="22" fill="{col}"/><g transform="translate(8 8) scale(.8)">{IC2[ic]}</g></svg><div><div style="font-weight:700;font-size:40px;letter-spacing:-.03em;line-height:1.1">{t}</div><div style="font-size:24px;color:{soft};margin-top:2px">{d}</div></div>{pill}</div>'
 def soonpill(dark): return f'<span style="background:#FF5A2D;color:#fff;font-weight:700;font-size:24px;letter-spacing:.06em;padding:10px 22px;border-radius:99px">YAKINDA</span>'
 def soonrow(ic,t): return f'<div style="display:flex;align-items:center;gap:24px;background:transparent;border:3px dashed #d9bfb2;border-radius:30px;padding:0 30px 0 24px;height:84px;flex:none"><svg width="56" height="56" viewBox="0 0 80 80" style="flex:none"><rect width="80" height="80" rx="24" fill="#8a7f78"/><g transform="translate(8 8) scale(.8)">{IC2[ic]}</g></svg><div style="flex:1;font-weight:700;font-size:38px;letter-spacing:-.03em;color:#171412">{t}</div>{soonpill(0)}</div>'
 def soonrow_s(ic,t): return f'<div style="display:flex;align-items:center;gap:28px;border:3px dashed #5a4a42;border-radius:40px;padding:0 40px;height:100px;flex:none"><svg width="64" height="64" viewBox="0 0 80 80" style="flex:none"><rect width="80" height="80" rx="24" fill="#FF5A2D"/><g transform="translate(8 8) scale(.8)">{IC2[ic]}</g></svg><div style="flex:1;font-weight:700;font-size:48px;letter-spacing:-.03em">{t}</div>{soonpill(1)}</div>'
 def m5row(ic,t,d,col):
     return f'<div style="display:flex;align-items:center;gap:30px;background:#fff;border-radius:34px;padding:0 36px 0 24px;flex:1;box-shadow:0 8px 0 rgba(23,20,18,.07)"><svg width="88" height="88" viewBox="0 0 80 80" style="flex:none"><rect width="80" height="80" rx="24" fill="{col}"/><g transform="translate(8 8) scale(.8)">{IC2[ic]}</g></svg><div style="flex:1"><div style="font-weight:700;font-size:44px;letter-spacing:-.03em;line-height:1.1">{t}</div><div style="font-size:28px;color:#5a504a;margin-top:4px">{d}</div></div><div style="font-size:46px;color:#FF5A2D">→</div></div>'
-def m5card(ic,t,d,col,bg,fg,soft):
-    return f'<div style="display:flex;align-items:center;gap:36px;background:{bg};color:{fg};border-radius:46px;padding:0 40px;flex:none;height:124px;box-shadow:0 10px 0 rgba(0,0,0,.28)"><svg width="84" height="84" viewBox="0 0 80 80" style="flex:none"><rect width="80" height="80" rx="24" fill="{col}"/><g transform="translate(8 8) scale(.8)">{IC2[ic]}</g></svg><div><div style="font-weight:700;font-size:54px;letter-spacing:-.03em;line-height:1.1">{t}</div><div style="font-size:30px;color:{soft};margin-top:6px">{d}</div></div></div>'
+def m5card(ic,t,d,col,bg,fg,soft,pill=''):
+    return f'<div style="display:flex;align-items:center;gap:36px;background:{bg};color:{fg};border-radius:46px;padding:0 40px;position:relative;flex:none;height:112px;box-shadow:0 10px 0 rgba(0,0,0,.28)"><svg width="84" height="84" viewBox="0 0 80 80" style="flex:none"><rect width="80" height="80" rx="24" fill="{col}"/><g transform="translate(8 8) scale(.8)">{IC2[ic]}</g></svg><div><div style="font-weight:700;font-size:48px;letter-spacing:-.03em;line-height:1.1">{t}</div><div style="font-size:27px;color:{soft};margin-top:4px">{d}</div></div>{pill}</div>'
 D['bes_p']=lambda: f"""
 <style>.bdg{{display:flex;gap:14px;align-items:center}}.bdg img{{height:70px;width:auto}}.story .bdg{{gap:22px}}.story .bdg img{{height:100px}}</style>
 <div class=c style="background:#F8F5F2;color:#171412">
@@ -376,7 +382,7 @@ D['bes_p']=lambda: f"""
 <div style="height:40px"></div>
 <h1 style="font-size:74px">Adaya dair her şey<br><span style="color:#FF5A2D">tek uygulamada.</span></h1>
 <div class=vis style="display:flex;flex-direction:column;gap:16px;margin-top:34px">
-{''.join(m5row(a,b,c,d) for a,b,c,d,*_ in M5)}{''.join(soonrow(*x) for x in SOON)}
+{''.join(m5row(a,b,c,d) for a,b,c,d,*_ in M5)}{''.join(m7row(*m,PILL.format(b=m[7],f=m[8])) for m in M7)}
 <div style="display:flex;align-items:center;justify-content:space-between;background:#171412;color:#fff;border-radius:34px;padding:0 36px;height:128px;flex:none;margin-top:6px"><div><div style="font-weight:700;font-size:38px;letter-spacing:-.03em">Linke tıkla, indir.</div><div style="font-size:24px;color:#c9c2bc">Dört ada, tek uygulama</div></div>{badge_row()}</div>
 </div></div>"""
 D['bes_s']=lambda: f"""
@@ -388,7 +394,7 @@ D['bes_s']=lambda: f"""
 <div style="height:10px"></div>
 <h1 style="font-size:92px">Adaya dair her şey <span style="color:#FF5A2D">tek uygulamada.</span></h1>
 <div class=vis style="display:flex;flex-direction:column;gap:16px;margin-top:34px;justify-content:flex-start">
-{''.join(m5card(*m) for m in M5S)}{''.join(soonrow_s(*x) for x in SOON)}
+{''.join(m5card(*m) for m in M5S)}{''.join(m5card(m[0],m[1],m[2],m[3],m[4],m[5],m[6],PILL.format(b=m[7],f=m[8])) for m in M7)}
 <div style="flex:none;display:flex;flex-direction:column;gap:18px;margin-top:14px"><div style="font-weight:700;font-size:50px;letter-spacing:-.03em">Linke tıkla, indir.</div>{badge_row()}</div>
 </div></div>"""
 
