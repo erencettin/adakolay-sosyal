@@ -1,5 +1,5 @@
 # Telifsiz, kodla üretilen daha sıcak arka plan müziği (stereo, yankılı).
-# Stiller: 'sicak' (yumuşak piyano + pad, sakin, kurumsal), 'hafif' (hafif tempolu, pırıltılı pluck + yumuşak ritim)
+# Stiller: 'flut' (flüt benzeri melodi + hareketli ritim, reels için önerilen), 'sicak' (yumuşak piyano + pad, sakin, kurumsal), 'hafif' (hafif tempolu, pırıltılı pluck + yumuşak ritim)
 # Kullanım: python3 muzik2.py stil sure_sn cikti.wav
 import sys, wave, numpy as np
 from scipy.signal import butter, lfilter, fftconvolve
@@ -37,7 +37,43 @@ def reverb(buf,sec=2.2,mix=.30):
         ir=r.randn(n)*np.exp(-t*2.6); ir=lp(ir,4500); ir/=np.sqrt((ir**2).sum())
         out[c]=fftconvolve(buf[c],ir)[:buf.shape[1]]
     return buf*(1-mix)+out*mix*1.6
+def flute(f,l,vel=1.0,seed=0):
+    n=int(l*SR); t=np.arange(n)/SR
+    vib=np.minimum(1,np.maximum(0,t-.18)/.35)*.0055*np.sin(2*np.pi*5.3*t)
+    ph=2*np.pi*np.cumsum(f*(1+vib))/SR
+    w=np.sin(ph)+.22*np.sin(2*ph)+.07*np.sin(3*ph)
+    env=np.minimum(1,t/.045)*np.minimum(1,np.maximum(0,(l-t))/.09)*(0.85+.15*np.minimum(1,t/.3))
+    r=np.random.RandomState(seed); br=r.randn(n)
+    b,a=butter(2,[max(200,f*1.5)/(SR/2),min(9000,f*4)/(SR/2)],'band'); br=lfilter(b,a,br)
+    return vel*env*(w+.06*br*np.minimum(1,t/.02)*np.exp(-t*3))
+def shaker(vel=1.0):
+    r=np.random.RandomState(5); t=np.arange(int(.07*SR))/SR; return vel*hp(r.randn(len(t)),5500)*np.exp(-t*60)
+MEL_A=[[(76,1),(79,.5),(81,.5),(79,1),(76,1)],[(74,1),(79,1),(83,1),(79,1)],[(76,.5),(79,.5),(81,1),(84,1),(81,1)],[(77,1),(81,.5),(84,.5),(81,1),(77,1)]]
+MEL_B=[[(79,.5),(81,.5),(84,1),(83,.5),(81,.5),(79,1)],[(79,1),(83,.5),(86,.5),(83,1),(79,1)],[(81,1),(84,1),(81,1),(76,1)],[(77,.5),(81,.5),(84,1),(81,1),(77,1)]]
+def make_flut(dur):
+    buf=np.zeros((2,int(SR*dur))); bpm=112; beat=60/bpm; bar=beat*4
+    prog=[[48,55,60,64,67],[43,50,55,59,62],[45,52,57,60,64],[41,48,53,57,60]]
+    rs=np.random.RandomState(2)
+    for b in range(int(dur/bar)+1):
+        ch=prog[b%4]; t0=b*bar; root=ch[0]
+        put(buf,bass(F(root),beat*1.4,.6),t0); put(buf,bass(F(root),beat*1.2,.5),t0+beat*2.5); put(buf,bass(F(root+(7 if b%2 else 0)),beat*1.0,.4),t0+beat*3.25)
+        for m in ch[1:4]: put(buf,pad(F(m+12),bar+.6,.13),t0,pan=rs.uniform(-.4,.4))
+        for k in range(8):
+            m=ch[1:][[0,2,1,3,2,1,3,2][k]%4]+12
+            put(buf,ep(F(m),beat*.8,.16*(1 if k%2==0 else .7)),t0+k*beat/2,pan=-.35+.7*(k%2))
+        for k in range(2): put(buf,kick(.5),t0+k*2*beat)
+        for k in range(16): put(buf,shaker(.035 if k%4 else .05),t0+k*beat/4,pan=.2)
+        for k in range(8): put(buf,hat(.04 if k%2 else .022),t0+k*beat/2)
+        mel=(MEL_A if (b//4)%2==0 else MEL_B)[b%4]; pos=0
+        for m,d in mel:
+            put(buf,flute(F(m),d*beat*.97,.42,seed=b*7+int(pos*4)),t0+pos*beat,pan=.08); pos+=d
+    buf=reverb(buf,1.9,.26)
+    t=np.arange(buf.shape[1])/SR
+    buf*=np.minimum(1,t/.6)*np.minimum(1,np.maximum(0,dur-t)/1.6)
+    return buf/np.max(np.abs(buf))*.72
+
 def make(style,dur):
+    if style=='flut': return make_flut(dur)
     buf=np.zeros((2,int(SR*dur)))
     if style=='sicak':
         bpm=76; prog=[[48,55,59,64,67],[45,52,57,60,64],[41,48,52,57,60],[43,50,55,59,62]]  # Cmaj7, Am7, Fmaj7, G6
@@ -71,7 +107,7 @@ def write(path,buf):
     with wave.open(path,'w') as w:
         w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR)
         w.writeframes((buf.T*32767).astype(np.int16).tobytes())
-def music(dur_s,bpm,seed,out,style='sicak'):
+def music(dur_s,bpm,seed,out,style='flut'):
     write(out,make(style,dur_s))
 if __name__=='__main__':
     write(sys.argv[3],make(sys.argv[1],float(sys.argv[2])))

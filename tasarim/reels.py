@@ -187,6 +187,9 @@ async def render(name,sc,Ds):
             if i==0: await pg.screenshot(path=f'{TMP}/{name}_cover.png')
         await b.close()
 def music(dur_s,bpm,seed,out):
+    try:
+        import muzik2; return muzik2.music(dur_s,bpm,seed,out,style=os.environ.get('MUZIK','flut'))
+    except Exception as e: print('muzik2 yok, eski müzik:',e)
     import numpy as np
     sr=44100; beat=60/bpm; t=np.arange(int(sr*dur_s))/sr; o=np.zeros_like(t)
     def note(f,st,l,a,k='pl'):
