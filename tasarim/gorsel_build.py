@@ -352,6 +352,41 @@ D['odeme_s']=lambda: f"""
 <div class=vis style="display:flex;flex-direction:column;justify-content:center;gap:26px">{''.join(payrow(a,b) for a,b in PAYS)}
 <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:14px"><span class=chip style="background:#FF5A2D;color:#fff">Ücretsiz demo için DM</span><span class=chip style="background:#fff;color:#171412">adakolay.com</span></div></div></div>"""
 
+# --- 5 modül afişi (kurumsal): post = beyaz satırlı liste (krem), story = renkli kart yığını (koyu) ---
+M5=[('mega','Bülten','Duyuru, kesinti, anket','#171412','#2A2420','#fff','#c9c2bc'),
+    ('chat','Topluluk','Soru sor, foto ve video paylaş','#FF5A2D','#F8F5F2','#171412','#5a504a'),
+    ('ferry','Tarifeler','İskeleni seç, seferleri gör','#0E3B47','#0E3B47','#fff','#CFE3E6'),
+    ('tag','İlanlar','Adada al, adada sat','#C98A4B','#F3E5D8','#171412','#5a504a'),
+    ('cross','Yerel hizmetler','Eczane, veteriner, berber, usta','#0E6F7C','#E3F3F4','#0E3B47','#41666d')]
+M5S=[(a,b,c,('#FF5A2D' if i!=1 else '#171412'),d,e,f) for i,(a,b,c,_,d,e,f) in enumerate(M5)]
+def m5row(ic,t,d,col):
+    return f'<div style="display:flex;align-items:center;gap:30px;background:#fff;border-radius:34px;padding:0 36px 0 24px;flex:1;box-shadow:0 8px 0 rgba(23,20,18,.07)"><svg width="88" height="88" viewBox="0 0 80 80" style="flex:none"><rect width="80" height="80" rx="24" fill="{col}"/><g transform="translate(8 8) scale(.8)">{IC2[ic]}</g></svg><div style="flex:1"><div style="font-weight:700;font-size:44px;letter-spacing:-.03em;line-height:1.1">{t}</div><div style="font-size:28px;color:#5a504a;margin-top:4px">{d}</div></div><div style="font-size:46px;color:#FF5A2D">→</div></div>'
+def m5card(ic,t,d,col,bg,fg,soft):
+    return f'<div style="display:flex;align-items:center;gap:36px;background:{bg};color:{fg};border-radius:46px;padding:0 46px;flex:none;height:160px;box-shadow:0 10px 0 rgba(0,0,0,.28)"><svg width="100" height="100" viewBox="0 0 80 80" style="flex:none"><rect width="80" height="80" rx="24" fill="{col}"/><g transform="translate(8 8) scale(.8)">{IC2[ic]}</g></svg><div><div style="font-weight:700;font-size:60px;letter-spacing:-.03em;line-height:1.1">{t}</div><div style="font-size:33px;color:{soft};margin-top:6px">{d}</div></div></div>'
+D['bes_p']=lambda: f"""
+<style>.bdg{{display:flex;gap:14px;align-items:center}}.bdg img{{height:70px;width:auto}}.story .bdg{{gap:22px}}.story .bdg img{{height:100px}}</style>
+<div class=c style="background:#F8F5F2;color:#171412">
+<div class=blob style="width:800px;height:800px;right:-340px;top:-360px;background:#FBD5C5"></div>
+<div class=hd>{logo('#171412')}<div class=pill>ADALAR UYGULAMASI</div></div>
+<div style="height:40px"></div>
+<h1 style="font-size:84px">Adaya dair her şey<br><span style="color:#FF5A2D">tek uygulamada.</span></h1>
+<div class=vis style="display:flex;flex-direction:column;gap:16px;margin-top:34px">
+{''.join(m5row(a,b,c,d) for a,b,c,d,*_ in M5)}
+<div style="display:flex;align-items:center;justify-content:space-between;background:#171412;color:#fff;border-radius:34px;padding:0 36px;height:128px;flex:none;margin-top:6px"><div><div style="font-weight:700;font-size:38px;letter-spacing:-.03em">Linke tıkla, indir.</div><div style="font-size:24px;color:#c9c2bc">Dört ada, tek uygulama</div></div>{badge_row()}</div>
+</div></div>"""
+D['bes_s']=lambda: f"""
+<style>.bdg{{display:flex;gap:14px;align-items:center}}.bdg img{{height:70px;width:auto}}.story .bdg{{gap:22px}}.story .bdg img{{height:100px}}</style>
+<div class=c style="background:#171412;color:#fff">
+<div class=blob style="width:760px;height:760px;right:-470px;top:-470px;background:#FF5A2D"></div>
+<div class=blob style="width:900px;height:900px;left:-450px;bottom:-450px;background:#2a2420"></div>
+<div class=hd>{logo('#fff')}<div class=pill style="background:#fff;color:#171412">ADALAR UYGULAMASI</div></div>
+<div style="height:50px"></div>
+<h1 style="font-size:100px">Adaya dair her şey <span style="color:#FF5A2D">tek uygulamada.</span></h1>
+<div class=vis style="display:flex;flex-direction:column;gap:20px;margin-top:44px;justify-content:flex-start">
+{''.join(m5card(*m) for m in M5S)}
+<div style="flex:none;display:flex;flex-direction:column;gap:18px;margin-top:26px"><div style="font-weight:700;font-size:54px;letter-spacing:-.03em">Linke tıkla, indir.</div>{badge_row()}</div>
+</div></div>"""
+
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 def fmts(n):
     # carousel slaytları yalnızca gönderi, nkstory yalnızca story üretir
