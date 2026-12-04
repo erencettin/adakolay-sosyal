@@ -19,7 +19,7 @@ def pad(f,l,vel=1.0):
     return vel*env*lp(w,1400)/3
 def bass(f,l,vel=1.0):
     n=int(l*SR); t=np.arange(n)/SR
-    env=np.minimum(1,t/.03)*np.exp(-t*.9)
+    env=np.minimum(1,t/.03)*np.exp(-t*.9)*np.minimum(1,(n-np.arange(n))/(.015*SR))
     return vel*env*(np.sin(2*np.pi*f*t)+.25*np.sin(4*np.pi*f*t))
 def put(buf,x,start,pan=0.0):
     i=int(start*SR)
@@ -72,7 +72,58 @@ def make_flut(dur):
     buf*=np.minimum(1,t/.6)*np.minimum(1,np.maximum(0,dur-t)/1.6)
     return buf/np.max(np.abs(buf))*.72
 
+def saw(f,n,k=7):
+    t=np.arange(n)/SR; return sum(np.sin(2*np.pi*f*h*t)/h for h in range(1,k+1))
+def stab(f,l,vel=1.0):
+    n=int(l*SR); t=np.arange(n)/SR
+    return vel*lp(saw(f,n),3800)*np.exp(-t*14)*np.minimum(1,t/.003)
+def lead(f,l,vel=1.0):
+    n=int(l*SR); t=np.arange(n)/SR
+    return vel*lp(saw(f,n,9)+.5*saw(f*1.006,n,5),5200)*(np.exp(-t*9)*.8+.2*np.exp(-t*2))*np.minimum(1,t/.003)
+def kick2(vel=1.0):
+    t=np.arange(int(.28*SR))/SR
+    return vel*(np.sin(2*np.pi*(48+130*np.exp(-t*38))*t)*np.exp(-t*11)+.25*hp(np.random.RandomState(1).randn(len(t)),2500)*np.exp(-t*160))
+def clap(vel=1.0):
+    r=np.random.RandomState(9); n=int(.22*SR); t=np.arange(n)/SR; x=r.randn(n)
+    b,a=butter(2,[1200/(SR/2),5500/(SR/2)],'band'); x=lfilter(b,a,x)
+    env=np.exp(-t*22)+.7*np.exp(-np.maximum(0,t-.012)*30)*(t>.012)+.5*np.exp(-np.maximum(0,t-.024)*30)*(t>.024)
+    return vel*x*env
+def ohat(vel=1.0):
+    r=np.random.RandomState(4); t=np.arange(int(.12*SR))/SR; return vel*hp(r.randn(len(t)),6500)*np.exp(-t*28)
+def make_enerjik(dur):
+    bpm=122; beat=60/bpm; bar=beat*4
+    drums=np.zeros((2,int(SR*dur))); mus=np.zeros_like(drums)
+    prog=[[48,55,60,64,67],[43,50,55,59,62],[45,52,57,60,64],[41,48,53,57,60]]
+    rs=np.random.RandomState(6)
+    lp_pat=[0,None,2,None,3,2,None,0, 1,None,3,None,4,3,None,2]
+    lp_pat2=[4,3,None,2,3,None,4,None, 2,None,3,4,None,3,2,None]
+    for b in range(int(dur/bar)+1):
+        ch=prog[b%4]; t0=b*bar; root=ch[0]
+        for k in range(4): put(drums,kick2(.95),t0+k*beat)
+        for k in (1,3): put(drums,clap(.5),t0+k*beat,pan=.05)
+        for k in range(4): put(drums,ohat(.16),t0+k*beat+beat/2,pan=.25)
+        for k in range(16): put(drums,hat(.05 if k%2 else .03),t0+k*beat/4,pan=-.2)
+        for k in range(8):
+            put(mus,bass(F(root-12+(12 if k%4==3 else 0)) if False else F(root),beat*.45,.8),t0+k*beat/2+beat/2*0 if k%2 else t0+k*beat/2+beat/2*0)
+        for k in range(4):
+            for m in ch[1:4]: put(mus,stab(F(m+12),beat*.35,.17),t0+k*beat+beat/2,pan=rs.uniform(-.3,.3))
+        for m in ch[1:4]: put(mus,pad(F(m+12),bar+.4,.12),t0)
+        pat=lp_pat if (b//2)%2==0 else lp_pat2
+        ct=[ch[1]+12,ch[2]+12,ch[3]+12,ch[4]+12,ch[1]+24]
+        for k,idx in enumerate(pat):
+            if idx is None: continue
+            put(mus,lead(F(ct[idx]+ (12 if b%8>=4 else 0)),beat*.3,.2),t0+k*beat/4,pan=.12*((-1)**k))
+    t=np.arange(mus.shape[1])/SR
+    ph=(t%beat)/beat; duck=1-.62*np.exp(-ph*6)
+    mus*=duck
+    mus=reverb(mus,1.3,.2)
+    buf=mus+drums
+    buf*=np.minimum(1,t/.5)*np.minimum(1,np.maximum(0,dur-t)/1.5)
+    buf=np.tanh(buf*1.6)
+    return buf/np.max(np.abs(buf))*.75
+
 def make(style,dur):
+    if style=='enerjik': return make_enerjik(dur)
     if style=='flut': return make_flut(dur)
     buf=np.zeros((2,int(SR*dur)))
     if style=='sicak':
@@ -107,7 +158,7 @@ def write(path,buf):
     with wave.open(path,'w') as w:
         w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR)
         w.writeframes((buf.T*32767).astype(np.int16).tobytes())
-def music(dur_s,bpm,seed,out,style='flut'):
+def music(dur_s,bpm,seed,out,style='enerjik'):
     write(out,make(style,dur_s))
 if __name__=='__main__':
     write(sys.argv[3],make(sys.argv[1],float(sys.argv[2])))
