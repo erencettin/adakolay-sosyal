@@ -360,11 +360,11 @@ M5=[('mega','Bülten','Duyuru, kesinti, anket','#171412','#2A2420','#fff','#c9c2
     ('cross','Yerel hizmetler','Eczane, veteriner, berber, usta','#0E6F7C','#E3F3F4','#0E3B47','#41666d')]
 M5S=[(a,b,c,('#FF5A2D' if i!=1 else '#171412'),d,e,f) for i,(a,b,c,_,d,e,f) in enumerate(M5)]
 IC2['food']='<g stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12v18a6 6 0 0 0 12 0V12M30 12v56"/><path d="M54 68V12c-8 4-12 16-10 28h10"/></g>'
-SOON=[('cart','Online market'),('food','Yemek')]
+SOON=[('cart','Market'),('food','Yemek')]
 PILL='<span style="position:absolute;right:34px;top:50%;transform:translateY(-50%);background:{b};color:{f};font-weight:700;font-size:24px;letter-spacing:.06em;padding:10px 22px;border-radius:99px">YAKINDA</span>'
 # (ikon, ad, açıklama, ikon rengi, kart bg, yazı, soluk, pill bg, pill fg)
-M7=[('cart','Online market','Adanın marketlerinden sipariş','#171412','#FF5A2D','#fff','#FFE3DA','#171412','#fff'),
-    ('food','Yemek','Restoran ve fırından sipariş','#FF5A2D','#FBD5C5','#171412','#5a504a','#FF5A2D','#fff')]
+M7=[('cart','Market','Adandaki marketten online sipariş','#171412','#FF5A2D','#fff','#FFE3DA','#171412','#fff'),
+    ('food','Yemek','Adadaki restorandan online sipariş','#FF5A2D','#FBD5C5','#171412','#5a504a','#FF5A2D','#fff')]
 def m7row(ic,t,d,col,bg,fg,soft,pb,pf,pill=''):
     return f'<div style="position:relative;display:flex;align-items:center;gap:26px;background:{bg};color:{fg};border-radius:30px;padding:0 30px 0 22px;flex:1;box-shadow:0 8px 0 rgba(23,20,18,.10)"><svg width="72" height="72" viewBox="0 0 80 80" style="flex:none"><rect width="80" height="80" rx="22" fill="{col}"/><g transform="translate(8 8) scale(.8)">{IC2[ic]}</g></svg><div><div style="font-weight:700;font-size:40px;letter-spacing:-.03em;line-height:1.1">{t}</div><div style="font-size:24px;color:{soft};margin-top:2px">{d}</div></div>{pill}</div>'
 def soonpill(dark): return f'<span style="background:#FF5A2D;color:#fff;font-weight:700;font-size:24px;letter-spacing:.06em;padding:10px 22px;border-radius:99px">YAKINDA</span>'
