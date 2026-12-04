@@ -223,6 +223,16 @@
           "trial_shared": false
         },
         {
+          "id": "app_11_yerel",
+          "type": "post",
+          "post": "2026-12-05/new_yerel2_post.jpg",
+          "story": "2026-12-05/new_yerel2_story.jpg",
+          "caption": "Eczaneden ustaya, ada bir arada. 🏝️\nYerel hizmetler: nöbetçi eczane, veteriner, berber ve usta; çalışma saatleriyle aynı yerde. Bülten, Topluluk, Tarifeler ve İlanlar da tek uygulamada.\n\n👇 Hangi adadan öğrenmek istersin? Yoruma yaz.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
+          "alt": "Krem zeminde Nöbetçi eczane, Veteriner, Berber ve Usta kartları; altında Google Play ve App Store rozetleriyle Linke tıkla, indir çağrısı.",
+          "status": "pending",
+          "note": "Kullanıcı isteğiyle app_10_adalar yerine öne alındı"
+        },
+        {
           "id": "app_10_adalar",
           "type": "post",
           "post": "2026-12-04/new_adalar_post.jpg",

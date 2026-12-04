@@ -398,6 +398,23 @@ D['bes_s']=lambda: f"""
 <div style="flex:none;display:flex;flex-direction:column;gap:18px;margin-top:14px"><div style="font-weight:700;font-size:50px;letter-spacing:-.03em">Linke tıkla, indir.</div>{badge_row()}</div>
 </div></div>"""
 
+
+def row2(ic,t,col): return f'<div class=r2><svg width="72" height="72" viewBox="0 0 80 80"><rect width="80" height="80" rx="24" fill="{col}"/>{ICON[ic]}</svg><div class=r2t>{t}</div><div style="font-size:44px;color:#FF5A2D">→</div></div>'
+D['yerel2']=lambda: f"""
+<style>.r2{{display:flex;align-items:center;gap:26px;background:#fff;border-radius:30px;padding:18px 30px;box-shadow:0 7px 0 rgba(23,20,18,.07)}}.r2t{{font-weight:600;font-size:42px;letter-spacing:-.02em;flex:1}}
+.story .r2{{padding:30px 36px}}.story .r2 svg{{width:96px;height:96px}}.story .r2t{{font-size:50px}}
+.dl3{{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#171412;border-radius:30px;padding:24px 34px;position:relative;z-index:2;color:#fff;flex:none}}
+.dl3 .x{{font-weight:700;font-size:38px;letter-spacing:-.03em}}.dl3 .y{{font-size:23px;color:#c9c2bc;margin-top:4px}}.bdg{{display:flex;gap:14px;align-items:center}}.bdg img{{height:66px}}.bdg span{{background:#fff;color:#171412;font-weight:700;font-size:24px;padding:14px 22px;border-radius:14px}}
+.story .dl3{{flex-direction:column;align-items:flex-start;padding:44px}}.story .dl3 .x{{font-size:56px}}.story .dl3 .y{{font-size:30px}}.story .bdg img{{height:100px}}</style>
+<div class=c style="background:#F8F5F2;color:#171412">
+<div class=blob style="width:760px;height:760px;right:-380px;top:-380px;background:#FBD5C5"></div>
+<div class=hd><div class=logo style="font-size:62px">ada<b>'kolay</b></div><div class=pill>YEREL HİZMETLER</div></div>
+<div style="height:44px"></div>
+<h1 style="font-size:88px;position:relative;z-index:2">Eczaneden ustaya,<br><span style="color:#FF5A2D">ada bir arada.</span></h1>
+<div class=sub style="margin-top:18px;font-size:30px">Çalışma saatleri aynı yerde.</div>
+<div class=vis style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;margin-top:30px">
+<div style="display:flex;flex-direction:column;gap:16px">{row2('x','Nöbetçi eczane','#FF5A2D')}{row2('paw','Veteriner','#0F6B78')}{row2('cut','Berber','#171412')}{row2('wr','Usta','#FF5A2D')}</div>
+<div class=dl3><div><div class=x>Linke tıkla, indir.</div><div class=y>Google Play ve App Store</div></div>{badge_row()}</div></div></div>"""
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 def fmts(n):
     # carousel slaytları yalnızca gönderi, nkstory yalnızca story üretir
