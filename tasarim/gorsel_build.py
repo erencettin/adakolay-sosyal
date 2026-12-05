@@ -415,6 +415,25 @@ D['yerel2']=lambda: f"""
 <div class=vis style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;margin-top:30px">
 <div style="display:flex;flex-direction:column;gap:16px">{row2('x','Nöbetçi eczane','#FF5A2D')}{row2('paw','Veteriner','#0F6B78')}{row2('cut','Berber','#171412')}{row2('wr','Usta','#FF5A2D')}</div>
 <div class=dl3><div><div class=x>Linke tıkla, indir.</div><div class=y>Google Play ve App Store</div></div>{badge_row()}</div></div></div>"""
+# --- 5 Aralık: Topluluk (post: koyu, sohbet balonları; story: dikey akış) ---
+def bub(t,side,bg,fg): 
+    al='flex-start' if side=='l' else 'flex-end'
+    return f'<div style="align-self:{al};background:{bg};color:{fg};font-weight:600;font-size:40px;letter-spacing:-.02em;padding:28px 40px;border-radius:44px {"44px 44px 10px" if side=="l" else "10px 44px 44px"};max-width:800px;box-shadow:0 8px 0 rgba(0,0,0,.25)">{t}</div>'
+D['topluluk']=lambda: f"""
+<style>.story .bb{{gap:34px!important}}.story .bb div{{font-size:44px!important;padding:30px 40px!important}}
+.dl4{{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#F8F5F2;border-radius:30px;padding:24px 34px;color:#171412;flex:none;position:relative;z-index:2}}
+.dl4 .x{{font-weight:700;font-size:38px;letter-spacing:-.03em}}.dl4 .y{{font-size:23px;color:#5a504a;margin-top:4px}}.bdg{{display:flex;gap:14px;align-items:center}}.bdg img{{height:66px}}.bdg span{{background:#171412;color:#fff;font-weight:700;font-size:24px;padding:14px 22px;border-radius:14px}}
+.story .dl4{{flex-direction:column;align-items:flex-start;padding:34px 40px;gap:16px}}.story .dl4 .x{{font-size:50px}}.story .dl4 .y{{font-size:28px;margin-top:0}}.story .bdg img{{height:100px}}</style>
+<div class=c style="background:#171412;color:#fff">
+<div class=blob style="width:900px;height:900px;left:-420px;top:-420px;background:#2a2420"></div>
+<div class=blob style="width:700px;height:700px;right:-320px;bottom:-300px;background:#FF5A2D;opacity:.9"></div>
+<div class=hd>{logo('#fff')}<div class=pill>TOPLULUK</div></div>
+<div style="height:44px"></div>
+<h1 style="font-size:96px">Komşuna sormak<br><span style="color:#FF5A2D">bir dokunuş.</span></h1>
+<div class=sub style="color:#d9d2cb;margin-top:18px;font-size:30px">Adanın sesi, bir akışta.</div>
+<div class="vis bb" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;margin-top:30px">
+<div class=bb style="display:flex;flex-direction:column;gap:20px">{bub('Soru sor','l','#2a2420','#fff')}{bub('Fotoğraf paylaş','r','#FF5A2D','#fff')}{bub('Video paylaş','l','#2a2420','#fff')}{bub('Komşularınla aynı akışta','r','#F8F5F2','#171412')}</div>
+<div class=dl4><div><div class=x>Linke tıkla, indir.</div><div class=y>Google Play ve App Store</div></div>{badge_row()}</div></div></div>"""
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 def fmts(n):
     # carousel slaytları yalnızca gönderi, nkstory yalnızca story üretir

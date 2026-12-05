@@ -160,6 +160,14 @@ REELS['reel_app_hangi_ada']=[
  ('cream','5 · Topluluk',f'Komşuna sormak {O}kolay.{Z}','Topluluk akışında:','chat',['Soru sor','Fotoğraf ve video paylaş']),
  ('orange','Şimdi indir',f'Linke tıkla, {K}indir.{Z}','Google Play ve App Store\'da "adakolay"','check')]
 NOVOICE|={'reel_app_hangi_ada'}
+REELS['reel_pos_qr_menu']=[
+ ('dark','Restoran ve kafe sahipleri için',f'Müşteri menü için {O}garson mu bekliyor?{Z}','QR menüyle masada başlayan sipariş. Hızlı tur:','qr'),
+ ('cream','1 · QR menü',f'Menü masada, {O}sipariş cebinde.{Z}','Masadaki QR kodla:','qr',['Müşteri menüyü açar','Garson çağırır','Sipariş verir']),
+ ('dark','2 · Garson',f'Garson siparişi {O}telefondan{Z} girer.','Kağıt kalem olmadan:','phone',['Garson telefondan girer','Fiş mutfak yazıcısına çıkar','Mutfak ekranında görünür']),
+ ('cream','3 · Kasa',f'Hesap {O}istediğin gibi{Z} bölünür.','Tek adisyonda ödeme yöntemleri:','coin',['Nakit ve kart','Yemek kartı ve döviz']),
+ ('dark','4 · Güvence',f'İnternet kesilse de {O}satış sürer.{Z}','Günlük otomatik yedek de var:','wifi',['Satış devam eder','Günlük otomatik yedek']),
+ ('orange','Ücretsiz dene',f'Kart bilgisi {K}istenmez.{Z}','Ücretsiz demo için DM · adakolay.com','check')]
+NOVOICE|={'reel_pos_qr_menu'}
 SES={
 'reel_app_yayinda':['ada kolay Adalar uygulaması artık Google Play ve App Store\'da.','Adanın restoranları, fırınları ve marketleri kapıya geliyor.','Siparişin her adımı, kilit ekranından canlı takip edilir.','Şehir Hatları ve Mavi Marmara seferleri tek yerde. Kalkışa kalan süre kilit ekranında.','Su, tüp ve ortak sepet de birkaç dokunuşta.','Duyurular, nöbetçi eczane ve ikinci el ilanlar da uygulamada.','Dört adada hizmette. Linke tıklayın, hemen indirin.'],
 'reel_app_adalilar':['Vapur saati, ilan, eczane. Hepsi ayrı yerde mi?','Bülten: duyurular, kesintiler, anketler.','Toplulukta soru sor, fotoğraf ve video paylaş.','Tarifelerde iskeleyi seç, en yakın seferleri gör.','İlanlarda adada al, adada sat. Satıcıya telefonla ulaş.','Nöbetçi eczane, veteriner, berber, usta. Hepsi tek listede.','Linke tıklayın, hemen indirin.'],
