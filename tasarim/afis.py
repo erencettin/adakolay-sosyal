@@ -22,7 +22,7 @@ def card(kind,ic,title,tag,items):
     return f'''<div class="card" style="background:{bg};color:{fg};{bd}"><div class="ch">{icon(ic,tile)}<div class="tt"><h3>{title}</h3></div></div><ul>{li}</ul></div>'''
 cards=[
  card('dk','mega','Bülten','',['Duyuru ve kesintileri gör','Anketlere katıl']),
- card('cr','chat','Topluluk','',['Komşularına soru sor','Fotoğraf ve video paylaş']),
+ card('pe','chat','Topluluk','',['Komşularına soru sor','Fotoğraf ve video paylaş']),
  card('or','ferry','Tarifeler','',['Vapur seferlerini gör','Kalkıştan önce hatırlatıcı kur']),
  card('dk','tag','İlanlar','',['İlan ver, ikinci el al','Satıcıya telefonla ulaş']),
  card('pe','cross','Yerel hizmetler','',['Nöbetçi eczane, veteriner','Berber, usta, çalışma saatleri']),
@@ -45,12 +45,13 @@ def html(bleed=True):
 .bg{{position:absolute;left:0;top:0;width:{PW}mm;height:{PH}mm}}
 .c{{position:absolute;left:{b}mm;top:{b}mm;width:{W}mm;height:{H}mm}}
 .abs{{position:absolute}}
-.appic{{position:absolute;left:220mm;top:44mm;width:52mm;height:52mm;border-radius:12mm;background:#fff;box-shadow:0 2.2mm 0 rgba(23,20,18,.22);display:flex;align-items:center;justify-content:center}}
-.appic span{{font-weight:700;font-size:8.4mm;letter-spacing:-.045em;color:{DK}}}.appic b{{color:{ORG}}}
+.appic{{position:absolute;left:218mm;top:46mm;width:48mm;height:48mm;border-radius:11mm;background:#fff;box-shadow:0 2.2mm 0 rgba(23,20,18,.22);display:flex;align-items:center;justify-content:center}}
+.appic span{{font-weight:700;font-size:7.8mm;letter-spacing:-.045em;color:{DK}}}.appic b{{color:{ORG}}}
 .bub{{position:absolute;width:17mm;height:17mm;border-radius:50%;background:{DK};box-shadow:0 1.2mm 0 rgba(23,20,18,.25);display:flex;align-items:center;justify-content:center}}.bub svg{{width:10.4mm;height:10.4mm}}
+.soonb{{background:#fff;border:.5mm dashed {DK};box-shadow:none}}.soonb svg{{filter:brightness(0)}}
 .logo{{left:14mm;top:11mm;font-weight:700;font-size:12mm;letter-spacing:-.04em;color:#fff}}.logo b{{color:{DK}}}
 .tag{{left:14mm;top:30mm;background:{DK};color:#fff;font-weight:700;font-size:4.8mm;padding:1.6mm 5mm;border-radius:5mm;letter-spacing:.04em}}
-h1{{left:14mm;top:40.5mm;font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:33.5mm;line-height:1.06;color:#fff;letter-spacing:.005em}}h1 span{{color:{DK}}}
+h1{{left:14mm;top:40.5mm;font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:31.5mm;line-height:1.08;color:#fff;letter-spacing:.005em}}h1 span{{color:{DK}}}
 .lead{{left:14mm;top:102mm;width:200mm;font-family:'DM Sans';font-weight:500;font-size:6.2mm;line-height:1.3;color:#fff;font-weight:600}}
 h2{{left:14mm;top:136mm;font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:15mm;color:{DK};letter-spacing:.01em}}h2 span{{color:{ORG}}}
 .h2s{{left:14mm;top:141.5mm;font-family:'DM Sans';font-size:5.6mm;color:#5a504a;font-weight:500}}
@@ -83,16 +84,16 @@ li i{{width:6.2mm;height:6.2mm;border-radius:50%;font-style:normal;font-size:4mm
 <rect x="{-b}" y="{-b}" width="{PW}" height="{131+b}" fill="#FFC9AE"/>
 <rect x="{-b}" y="{-b}" width="{PW}" height="{127.5+b}" fill="#FF8A5C"/>
 <rect x="{-b}" y="{-b}" width="{PW}" height="{124+b}" fill="url(#g1)"/>
-<circle cx="246" cy="70" r="48" fill="#fff" opacity=".10"/><circle cx="246" cy="70" r="40" fill="none" stroke="#fff" stroke-width=".5" opacity=".55"/><circle cx="246" cy="70" r="48" fill="none" stroke="#fff" stroke-width=".4" opacity=".3"/>
+<circle cx="242" cy="70" r="48" fill="#fff" opacity=".10"/><circle cx="242" cy="70" r="39" fill="none" stroke="#fff" stroke-width=".5" opacity=".55"/><circle cx="242" cy="70" r="48" fill="none" stroke="#fff" stroke-width=".4" opacity=".3"/>
 <rect x="{-b}" y="338" width="{PW}" height="{PH}" fill="#FFC9AE"/>
 <rect x="{-b}" y="342" width="{PW}" height="{PH}" fill="#FF8A5C"/>
 <rect x="{-b}" y="346" width="{PW}" height="{PH}" fill="url(#g2)"/>
 </svg>
 <div class="c">
-<div class="appic"><span>ada<b>'kolay</b></span></div><div class="bub" style="left:245.8mm;top:22.4mm"><svg viewBox="0 0 80 80">{IC["mega"]}</svg></div><div class="bub" style="left:274.6mm;top:46.5mm"><svg viewBox="0 0 80 80">{IC["chat"]}</svg></div><div class="bub" style="left:269.9mm;top:85.0mm"><svg viewBox="0 0 80 80">{IC["ferry"]}</svg></div><div class="bub" style="left:233.3mm;top:101.3mm"><svg viewBox="0 0 80 80">{IC["tag"]}</svg></div><div class="bub" style="left:201.0mm;top:77.8mm"><svg viewBox="0 0 80 80">{IC["cross"]}</svg></div>
+<div class="appic"><span>ada<b>'kolay</b></span></div><div class="bub" style="left:233.50mm;top:22.50mm"><svg viewBox="0 0 80 80">{IC["mega"]}</svg></div><div class="bub" style="left:263.99mm;top:37.18mm"><svg viewBox="0 0 80 80">{IC["chat"]}</svg></div><div class="bub" style="left:271.52mm;top:70.18mm"><svg viewBox="0 0 80 80">{IC["ferry"]}</svg></div><div class="bub" style="left:250.42mm;top:96.64mm"><svg viewBox="0 0 80 80">{IC["tag"]}</svg></div><div class="bub" style="left:216.58mm;top:96.64mm"><svg viewBox="0 0 80 80">{IC["cross"]}</svg></div><div class="bub soonb" style="left:195.48mm;top:70.18mm"><svg viewBox="0 0 80 80">{IC["cart"]}</svg></div><div class="bub soonb" style="left:203.01mm;top:37.18mm"><svg viewBox="0 0 80 80">{utens}</svg></div>
 <div class="abs logo">ada<b>'kolay</b></div>
 <div class="abs tag">ADA'KOLAY UYGULAMASI</div>
-<h1 class="abs">Adada hayat<br><span>kolay.</span></h1>
+<h1 class="abs">Adada hayat<br><span>artık kolay.</span></h1>
 <h2 class="abs">Neler <span>yapabilirsin?</span></h2>
 <div class="grid">{''.join(cards)}{soon}</div>
 <div class="abs cta"><h4>Kamerayı okut,<br><span>hemen indir.</span></h4></div>
