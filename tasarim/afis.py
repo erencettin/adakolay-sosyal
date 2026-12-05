@@ -29,8 +29,18 @@ cards=[
 ]
 utens='<g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M24 12v20a6 6 0 0 0 12 0V12M30 12v56"/><path d="M54 68V12c-9 6-10 22-10 30h10"/></g>'
 soon=f'''<div class="card soon"><div class="stag">YAKINDA</div><div class="srow">{icon('cart',ORG)}<div class="tt"><h3>Online market</h3></div></div><div class="srow">{icon('x',ORG,utens)}<div class="tt"><h3>Online yemek siparişi</h3></div></div></div>'''
-def html(bleed=True):
-    b=B if bleed else 0; PW,PH=W+2*b,H+2*b
+def html(bleed=True, fmt='A3'):
+    k=1 if fmt=='A3' else 210/297
+    b=B if bleed else 0                      # gerçek mm
+    PW,PH=round(W*k+2*b,3),round(H*k+2*b,3)  # sayfa (gerçek mm)
+    bu=b/k; VW,VH=W+2*bu,H+2*bu              # yerleşim birimi (A3 mm)
+    ys=(338,342,346) if fmt=='A3' else (334,337.5,340.5)
+    extra='' if fmt=='A3' else '.h2{top:132.5mm!important}.grid{top:157.5mm!important}'
+    qb3=f'''<div class="qb" style="left:189mm"><img src="{gp}"><div class="qc">{qr(PLAY)}</div><small>Android için</small></div>
+<div class="qb" style="left:240mm"><img src="{ap}" style="height:9.4mm;margin-bottom:3.6mm"><div class="qc">{qr(APPS)}</div><small>iPhone için</small></div>
+''' if fmt=='A3' else ''
+    qb4=f'''<div class="q4" style="left:{b+112.4}mm;top:{b+244.2}mm"><img src="{gp}" style="height:7mm"><div class="c4">{qr(PLAY)}</div></div>
+<div class="q4" style="left:{b+159.2}mm;top:{b+244.2}mm"><img src="{ap}" style="height:6.6mm;margin-bottom:2.4mm"><div class="c4">{qr(APPS)}</div></div>''' if fmt=='A4' else ''
     # yatay hat: tepe katmanları (hero altı) ve alt bant üst kenarı
     def hills(y,amp,ph):
         # 303 genişlikte yumuşak tepeler
@@ -41,9 +51,9 @@ def html(bleed=True):
     return f'''<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>
 @page{{size:{PW}mm {PH}mm;margin:0}}
 *{{box-sizing:border-box;margin:0;padding:0}}html,body{{width:{PW}mm;height:{PH}mm;overflow:hidden;background:#FFF8F2}}
-.pg{{position:absolute;left:0;top:0;width:{PW}mm;height:{PH}mm;font-family:'Poppins',sans-serif}}
+.pg{{position:absolute;left:0;top:0;width:{PW}mm;height:{PH}mm;overflow:hidden;font-family:'Poppins',sans-serif}}
 .bg{{position:absolute;left:0;top:0;width:{PW}mm;height:{PH}mm}}
-.c{{position:absolute;left:{b}mm;top:{b}mm;width:{W}mm;height:{H}mm}}
+.c{{position:absolute;left:{b}mm;top:{b}mm;width:{W}mm;height:{H}mm;transform:scale({k});transform-origin:0 0}}
 .abs{{position:absolute}}
 .appic{{position:absolute;left:218mm;top:46mm;width:48mm;height:48mm;border-radius:11mm;background:#fff;box-shadow:0 2.2mm 0 rgba(23,20,18,.22);display:flex;align-items:center;justify-content:center}}
 .appic span{{font-weight:700;font-size:7.8mm;letter-spacing:-.045em;color:{DK}}}.appic b{{color:{ORG}}}
@@ -75,19 +85,20 @@ li i{{width:6.2mm;height:6.2mm;border-radius:50%;font-style:normal;font-size:4mm
 .qb{{position:absolute;top:351mm;width:40mm}}
 .qb img{{height:10mm;display:block;margin:0 auto 3mm}}
 .qc{{width:40mm;height:40mm;background:#fff;border-radius:4mm;padding:2.4mm;border:.4mm solid #fff}}.qc svg{{display:block;width:100%;height:100%}}
+.q4{{position:absolute;width:38.8mm}}.q4 img{{display:block;margin:0 auto 2mm}}.c4{{width:38.8mm;height:38.8mm;background:#fff;border-radius:3.4mm;padding:2.4mm}}{extra}.c4 svg{{display:block;width:100%;height:100%}}
 .qb small{{display:block;text-align:center;color:#fff;font-family:'DM Sans';font-size:4.6mm;font-weight:700;margin-top:2.2mm}}
 </style></head><body><div class="pg">
-<svg class="bg" viewBox="{-b} {-b} {PW} {PH}" xmlns="http://www.w3.org/2000/svg"><defs>
+<svg class="bg" viewBox="{-bu} {-bu} {VW} {VH}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>
 <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B3B"/><stop offset="1" stop-color="#FF4A1C"/></linearGradient>
 <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B3B"/><stop offset="1" stop-color="#FF4A1C"/></linearGradient></defs>
-<rect x="{-b}" y="{-b}" width="{PW}" height="{PH}" fill="#FFF8F2"/>
-<rect x="{-b}" y="{-b}" width="{PW}" height="{131+b}" fill="#FFC9AE"/>
-<rect x="{-b}" y="{-b}" width="{PW}" height="{127.5+b}" fill="#FF8A5C"/>
-<rect x="{-b}" y="{-b}" width="{PW}" height="{124+b}" fill="url(#g1)"/>
+<rect x="{-bu}" y="{-bu}" width="{VW}" height="{VH}" fill="#FFF8F2"/>
+<rect x="{-bu}" y="{-bu}" width="{VW}" height="{131+bu}" fill="#FFC9AE"/>
+<rect x="{-bu}" y="{-bu}" width="{VW}" height="{127.5+bu}" fill="#FF8A5C"/>
+<rect x="{-bu}" y="{-bu}" width="{VW}" height="{124+bu}" fill="url(#g1)"/>
 <circle cx="242" cy="70" r="48" fill="#fff" opacity=".10"/><circle cx="242" cy="70" r="39" fill="none" stroke="#fff" stroke-width=".5" opacity=".55"/><circle cx="242" cy="70" r="48" fill="none" stroke="#fff" stroke-width=".4" opacity=".3"/>
-<rect x="{-b}" y="338" width="{PW}" height="{PH}" fill="#FFC9AE"/>
-<rect x="{-b}" y="342" width="{PW}" height="{PH}" fill="#FF8A5C"/>
-<rect x="{-b}" y="346" width="{PW}" height="{PH}" fill="url(#g2)"/>
+<rect x="{-bu}" y="{ys[0]}" width="{VW}" height="{VH}" fill="#FFC9AE"/>
+<rect x="{-bu}" y="{ys[1]}" width="{VW}" height="{VH}" fill="#FF8A5C"/>
+<rect x="{-bu}" y="{ys[2]}" width="{VW}" height="{VH}" fill="url(#g2)"/>
 </svg>
 <div class="c">
 <div class="appic"><span>ada<b>'kolay</b></span></div><div class="bub" style="left:233.50mm;top:22.50mm"><svg viewBox="0 0 80 80">{IC["mega"]}</svg></div><div class="bub" style="left:263.99mm;top:37.18mm"><svg viewBox="0 0 80 80">{IC["chat"]}</svg></div><div class="bub" style="left:271.52mm;top:70.18mm"><svg viewBox="0 0 80 80">{IC["ferry"]}</svg></div><div class="bub" style="left:250.42mm;top:96.64mm"><svg viewBox="0 0 80 80">{IC["tag"]}</svg></div><div class="bub" style="left:216.58mm;top:96.64mm"><svg viewBox="0 0 80 80">{IC["cross"]}</svg></div><div class="bub" style="left:195.48mm;top:70.18mm"><svg viewBox="0 0 80 80">{IC["cart"]}</svg></div><div class="bub" style="left:203.01mm;top:37.18mm"><svg viewBox="0 0 80 80">{utens}</svg></div>
@@ -97,17 +108,18 @@ li i{{width:6.2mm;height:6.2mm;border-radius:50%;font-style:normal;font-size:4mm
 <h2 class="abs">Neler <span>yapabilirsin?</span></h2>
 <div class="grid">{''.join(cards)}{soon}</div>
 <div class="abs cta"><h4>Kamerayı okut,<br><span>hemen indir.</span></h4></div>
-<div class="qb" style="left:189mm"><img src="{gp}"><div class="qc">{qr(PLAY)}</div><small>Android için</small></div>
-<div class="qb" style="left:240mm"><img src="{ap}" style="height:9.4mm;margin-bottom:3.6mm"><div class="qc">{qr(APPS)}</div><small>iPhone için</small></div>
-</div></div></body></html>'''
+{qb3}
+</div>{qb4}</div></body></html>'''
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(); pg=await b.new_page()
-        await pg.set_content(html(True)); await pg.wait_for_timeout(700)
-        await pg.pdf(path=f'{OUT}/adakolay-afis-A3-baski.pdf',width=f'{W+2*B}mm',height=f'{H+2*B}mm',print_background=True)
-        px=lambda mm:round(mm/25.4*96)
-        pv=await b.new_page(viewport={'width':px(W),'height':px(H)},device_scale_factor=2)
-        await pv.set_content(html(False)); await pv.wait_for_timeout(700)
-        await pv.screenshot(path=f'{OUT}/adakolay-afis-A3-onizleme.png')
+        b=await p.chromium.launch()
+        for fmt,(w,h) in {'A3':(297,420),'A4':(210,297)}.items():
+            pg=await b.new_page()
+            await pg.set_content(html(True,fmt)); await pg.wait_for_timeout(700)
+            await pg.pdf(path=f'{OUT}/adakolay-afis-{fmt}-baski.pdf',width=f'{w+2*B}mm',height=f'{h+2*B}mm',print_background=True)
+            px=lambda mm:round(mm/25.4*96)
+            pv=await b.new_page(viewport={'width':px(w),'height':px(h)},device_scale_factor=2 if fmt=='A3' else 3)
+            await pv.set_content(html(False,fmt)); await pv.wait_for_timeout(700)
+            await pv.screenshot(path=f'{OUT}/adakolay-afis-{fmt}-onizleme.png')
         await b.close()
 asyncio.run(main())
