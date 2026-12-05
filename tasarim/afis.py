@@ -10,6 +10,7 @@ ap='data:image/svg+xml;base64,'+base64.b64encode(open(f'{D}/rozetler/app-store.s
 # ikonlar reels.py içindeki IC sözlüğünden (dosyayı çalıştırmadan okunur)
 src=open(f'{D}/reels.py',encoding='utf-8').read()
 IC=ast.literal_eval(re.search(r"\nIC=(\{.*?\n\})\n",src,re.S).group(1))
+for _k in ('chat','tag'): IC[_k]=IC[_k].replace('#FF5A2D','#171412')
 def icon(k,bg,inner=None):
     return f'<div class="ic" style="background:{bg}"><svg viewBox="0 0 80 80">{inner or IC[k]}</svg></div>'
 B=3; W,H=297,420
