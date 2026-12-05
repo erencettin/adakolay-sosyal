@@ -37,11 +37,14 @@ h1 span{{color:{DK}}}.d h1 span,h1 .o{{color:{ORG}}}
 h2{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:10.5mm;color:{DK};letter-spacing:.01em;line-height:1}}h2 span{{color:{ORG}}}
 .grid{{position:absolute;left:14mm;width:182mm;display:grid;grid-template-columns:1fr 1fr;gap:4mm}}
 .card{{border-radius:5mm;padding:4.2mm 5mm;display:flex;gap:4mm;align-items:center;height:var(--h)}}
-.card.pe{{background:{PE}}}.card.dk{{background:{DK};color:#fff}}.card.or{{background:{ORG};color:{DK}}}.card.cr{{background:#fff;border:.4mm solid {PE}}}
-.card h3{{font-weight:700;font-size:4.9mm;letter-spacing:-.02em;line-height:1.12}}
-.card p{{font-family:'DM Sans';font-weight:600;font-size:3.7mm;line-height:1.28;margin-top:.8mm;opacity:.88}}
+.card.pe{{background:#fff;border:.4mm solid {PE}}}.card.dk{{background:{DK};color:#fff}}.card.or{{background:{ORG};color:{DK}}}.card.cr{{background:#fff;border:.4mm solid {PE}}}
+.card h3{{font-weight:700;font-size:5.3mm;letter-spacing:-.02em;line-height:1.12}}
+.card p{{font-family:'DM Sans';font-weight:600;font-size:4mm;line-height:1.28;margin-top:.8mm;opacity:.9}}
 .num{{font-family:'Anton';font-size:15mm;line-height:1;color:{ORG};width:11mm;text-align:center;flex:none}}.dk .num{{color:{ORG}}}.or .num{{color:#fff}}
 .ic{{border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}}.ic svg{{width:62%;height:62%}}
+.steps{{display:flex;flex-direction:column;gap:3.8mm}}.rail{{position:absolute;left:6.4mm;top:8mm;bottom:8mm;border-left:.9mm solid {PE}}}
+.step{{display:flex;gap:6mm;align-items:center;position:relative}}.step h3{{font-weight:700;font-size:5.6mm;letter-spacing:-.02em;line-height:1.1;color:{DK}}}.step p{{font-family:'DM Sans';font-weight:600;font-size:4.3mm;color:#5a504a;margin-top:.6mm}}
+.sn{{width:13.4mm;height:13.4mm;border-radius:50%;background:{ORG};color:#fff;font-family:'Anton';font-size:8.4mm;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 1.6mm {CR}}}
 .band{{position:absolute;left:0;right:0;bottom:0}}
 .band h4{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:11mm;line-height:1.08;color:#fff;letter-spacing:.01em}}.band h4 span{{color:{DK}}}
 .band small{{display:block;font-family:'DM Sans';font-weight:700;font-size:4mm;color:{DK};margin-top:2.2mm}}
@@ -52,17 +55,17 @@ h2{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:10.5m
 CK='<svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 def front(bleed):
     b=B if bleed else 0
-    steps=[('pe','1','Başvur','Kamerayı okut, işletme bilgilerini gir.'),
-           ('dk','2','Menünü kur','Menü, fiyat ve kampanyanı panelden ekle.'),
-           ('dk','3','Siparişi kabul et','Sipariş panelde belirir, tek dokunuşla kabul et.'),
-           ('pe','4','Teslim et','Kendi kuryenle ya da ada\'kolay kuryesiyle gönder.')]
-    gives=[('or',ic(IC['ferry'],DK),'Dört adada müşteri','Kınalıada, Burgazada, Heybeliada ve Büyükada.'),
-           ('cr',ic(BAR),'İşletme paneli','Menü, kampanya, rapor ve yazıcı ayarı tek yerde.'),
-           ('cr',ic(BIKE),'Kurye seçeneği','Kendi kuryen ya da ada\'kolay Kurye.'),
-           ('or',ic(PHN,DK),'Canlı sipariş takibi','Müşteri durumu kilit ekranından izler.')]
-    st=''.join(f'<div class="card {c}" style="--h:27.5mm"><div class="num">{n}</div><div><h3>{t}</h3><p>{d}</p></div></div>' for c,n,t,d in steps)
-    gv=''.join(f'<div class="card {c}" style="--h:24mm">{i}<div><h3>{t}</h3><p>{d}</p></div></div>' for c,i,t,d in gives)
-    return f'''<div class="pg" style="--b:{b}mm;background:{CR}"><svg class="abs" style="left:0;top:0" width="{W+2*B}mm" height="{H+2*B}mm" viewBox="0 0 {W+2*B} {H+2*B}" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6A38"/><stop offset="1" stop-color="#FF4A1A"/></linearGradient></defs><rect width="{W+2*B}" height="{B+92}" fill="url(#g)"/><rect y="{H+2*B-50-B}" width="{W+2*B}" height="{50+B}" fill="{ORG}"/></svg>
+    steps=[('1','Başvur','Kamerayı okut, işletme bilgilerini gir.'),
+           ('2','Menünü kur','Menü, fiyat ve kampanyanı panelden ekle.'),
+           ('3','Siparişi kabul et','Sipariş panelde belirir, tek dokunuşla onayla.'),
+           ('4','Teslim et','Kurye uygulamasından kendi kuryeni ekle, siparişi ona ver.')]
+    st=''.join(f'<div class="step"><div class="sn">{n}</div><div><h3>{t}</h3><p>{d}</p></div></div>' for n,t,d in steps)
+    gives=[(ic(IC['ferry'],DK,15),'Dört adada müşteri','Kınalıada, Burgazada, Heybeliada, Büyükada.','or'),
+           (ic(BAR,ORG,15),'İşletme paneli','Menü, kampanya, rapor ve yazıcı ayarı.','cr'),
+           (ic(BIKE,ORG,15),'Kurye uygulaması','Kendi kuryeni ekle, teslimatı yönet.','cr'),
+           (ic(PHN,DK,15),'Canlı sipariş takibi','Müşteri durumu kilit ekranından izler.','or')]
+    gv=''.join(f'<div class="card {c}" style="--h:24mm">{i}<div><h3>{t}</h3><p>{d}</p></div></div>' for i,t,d,c in gives)
+    return f'''<div class="pg" style="--b:{b}mm;background:{CR}"><svg class="abs" style="left:0;top:0" width="{W+2*B}mm" height="{H+2*B}mm" viewBox="0 0 {W+2*B} {H+2*B}" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6A38"/><stop offset="1" stop-color="#FF4A1A"/></linearGradient></defs><rect width="{W+2*B}" height="{B+88}" fill="url(#g)"/><rect y="{H+2*B-42-B}" width="{W+2*B}" height="{42+B}" fill="{ORG}"/></svg>
 <div class="c">
 <div class="abs logo" style="left:14mm;top:11mm">ada<b>'kolay</b></div>
 <div class="abs tag" style="left:14mm;top:25mm">YEMEK VE MARKET İŞLETMELERİNE</div>
@@ -70,16 +73,16 @@ def front(bleed):
 <div class="abs lead" style="left:14mm;top:77mm;width:135mm">Online sipariş için başvur, menünü kur.</div>
 <div class="abs" style="left:148mm;top:21mm;width:44mm;height:44mm;border-radius:10mm;background:#fff;box-shadow:0 2mm 0 rgba(23,20,18,.22);display:flex;align-items:center;justify-content:center"><span style="font-weight:700;font-size:7mm;letter-spacing:-.045em;color:{DK}">ada<b style="color:{ORG}">'kolay</b></span></div>
 <div class="abs" style="left:139mm;top:56mm">{ic(IC['cart'],DK,17)}</div><div class="abs" style="left:182mm;top:12mm">{ic(UT,DK,17)}</div>
-<h2 class="abs" style="left:14mm;top:100mm">Nasıl <span>çalışır?</span></h2>
-<div class="grid" style="top:113mm">{st}</div>
+<h2 class="abs" style="left:14mm;top:96mm">Nasıl <span>çalışır?</span></h2>
+<div class="abs steps" style="left:14mm;top:110mm;width:182mm"><div class="rail"></div>{st}</div>
 <h2 class="abs" style="left:14mm;top:182mm">Biz sana <span>ne veriyoruz?</span></h2>
 <div class="grid" style="top:195mm">{gv}</div>
-<div class="band" style="height:50mm;--q:31mm"><div class="abs" style="left:14mm;top:8mm"><h4>Kamerayı okut,<br><span>hemen başvur.</span></h4><small>partner.adakolay.com/basvuru</small><small style="margin-top:.6mm">info@adakolay.com</small></div>
-<div class="abs qc" style="left:{W-14-31}mm;top:9.5mm">{qr(BASVURU)}</div></div>
+<div class="band" style="height:42mm;--q:28mm"><div class="abs" style="left:14mm;top:7mm"><h4>Kamerayı okut,<br><span>hemen başvur.</span></h4><small>partner.adakolay.com/basvuru</small></div>
+<div class="abs qc" style="left:{W-14-28}mm;top:7mm">{qr(BASVURU)}</div></div>
 </div></div>'''
 def back(bleed):
     b=B if bleed else 0
-    prods=[('pe',ic(UT),'Restoran','Masa, adisyon, mutfak ekranı ve paket servis.'),
+    prods=[('pe',ic(UT),'Restoran','Masa, adisyon, mutfak ekranı, paket servis.'),
            ('pe',ic(IC['cart']),'Market','Barkodlu satış, stok, veresiye, etiketli terazi.'),
            ('pe',ic(CUP),'Kafe ve Pastane','Hızlı tezgâh ve paket satış.'),
            ('pe',ic(QRI),'QR Menü','Fotoğraflı menü, garson ve hesap çağırma.'),
