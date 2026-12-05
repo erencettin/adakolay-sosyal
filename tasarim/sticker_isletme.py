@@ -35,17 +35,15 @@ def html_t(bleed=True):
 @page{{size:{W}mm {W}mm;margin:0}}*{{margin:0;padding:0}}html,body{{width:{W}mm;height:{W}mm;background:transparent;overflow:hidden}}
 svg{{display:block;font-family:'Poppins',sans-serif}}</style></head><body>
 <svg width="{W}mm" height="{W}mm" viewBox="{-b} {-b} {W} {W}" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6A38"/><stop offset="1" stop-color="#FF4A1A"/></linearGradient>
+<defs>
 <path id="ta" d="M 10.2 50 A 39.8 39.8 0 0 1 89.8 50"/><path id="ba" d="M 6.8 50 A 43.2 43.2 0 0 0 93.2 50"/></defs>
-<circle cx="50" cy="50" r="50" fill="url(#g)" stroke="#FF5A2D" stroke-width="{sw}"/>
+<circle cx="50" cy="50" r="50" fill="#FF5A2D" stroke="#FF5A2D" stroke-width="{sw}"/>
 <circle cx="50" cy="50" r="47.6" fill="none" stroke="#fff" stroke-width=".5" opacity=".85"/>
-<circle cx="50" cy="51.3" r="34.6" fill="{DK}" opacity=".2"/>
 <circle cx="50" cy="50" r="34.6" fill="#fff"/>
 <circle cx="50" cy="38.2" r="4.4" fill="{ORG}"/><path d="M47.8 38.3l1.7 1.7 3-3.5" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
 <g transform="translate(25.5 49.4) scale({49/LG['w']:.6f})"><path fill-rule="evenodd" fill="{DK}" d="{LG['ada']}"/><path fill-rule="evenodd" fill="{ORG}" d="{LG['kolay']}"/></g>
 <text font-weight="800" font-size="4.3" fill="{DK}" letter-spacing="1.05" text-anchor="middle"><textPath href="#ta" startOffset="50%">BU İŞLETME</textPath></text>
 <text font-weight="800" font-size="4.3" fill="{DK}" letter-spacing="1.05" text-anchor="middle"><textPath href="#ba" startOffset="50%">UYGULAMASINI KULLANIYOR</textPath></text>
-<circle cx="8.7" cy="50" r="1.1" fill="{DK}"/><circle cx="91.3" cy="50" r="1.1" fill="{DK}"/>
 </svg></body></html>'''
 def cut():
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>@page{{size:{S}mm {S}mm;margin:0}}html,body{{margin:0;width:{S}mm;height:{S-.1}mm;overflow:hidden}}svg{{display:block}}</style></head><body>
