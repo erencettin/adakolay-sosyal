@@ -11,6 +11,22 @@ BASE='''*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1920
 PAL=[('#171412','#fff','#FF5A2D'),('#FF5A2D','#171412','#fff'),('#F8F5F2','#171412','#FF5A2D'),
      ('#171412','#fff','#FF5A2D'),('#FBD5C5','#171412','#FF5A2D'),('#F8F5F2','#171412','#FF5A2D'),('#FF5A2D','#171412','#fff')]
 def poster(th,i,n,kick,title,body,icon,items=None):
+    if i==0 and 'Kınalıada' in title:
+        rows=''.join(f'<div class="isl{" big" if nm=="Büyükada" else ""}"><span>{nm}</span><b>{"→" if nm=="Büyükada" else ""}</b></div>' for nm in ['Kınalıada','Burgazada','Heybeliada','Büyükada'])
+        css0=BASE+"""
+.s{background:#171412;color:#fff;font-family:'DM Sans',sans-serif}
+.logo{font-family:'Poppins';font-weight:700;font-size:48px;letter-spacing:-.04em}.logo b{color:#FF5A2D}
+.top{display:flex;justify-content:space-between;align-items:center}.cnt{font-family:'Anton';font-size:44px;letter-spacing:.06em}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+.q{font-family:'Anton';text-transform:uppercase;font-size:150px;line-height:.98;margin-bottom:56px}
+.isl{display:flex;justify-content:space-between;align-items:center;font-family:'Anton';text-transform:uppercase;font-size:104px;line-height:1;padding:26px 4px;border-top:2px solid rgba(255,255,255,.28);color:#fff}
+.isl b{font-family:'Anton';font-weight:400;font-size:84px}
+.isl.big{background:#FF5A2D;color:#171412;border-top:none;border-radius:26px;padding:30px 40px;margin-top:14px}
+p{font-size:44px;line-height:1.35;margin-top:48px;font-weight:500;opacity:.85}
+"""
+        return f'''<html><head><style>{css0}</style></head><body><div class=s>
+<div class=top><div class=logo>ada<b>'kolay</b></div><div class=cnt>{i+1:02d} / {n:02d}</div></div>
+<div class=mid><div class=q>{kick}</div>{rows}<p>{body}</p></div></div></body></html>'''
     bg,fg,ac=PAL[i%len(PAL)]
     if i==n-1: bg,fg,ac=('#FF5A2D','#171412','#fff')
     t=re.sub(r'<span style="color:#[0-9A-Fa-f]{6}">',f'<span style="color:{ac}">',title)
