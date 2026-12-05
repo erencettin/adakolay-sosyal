@@ -36,14 +36,12 @@ def html_t(bleed=True):
 svg{{display:block;font-family:'Poppins',sans-serif}}</style></head><body>
 <svg width="{W}mm" height="{W}mm" viewBox="{-b} {-b} {W} {W}" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<path id="ta" d="M 10.2 50 A 39.8 39.8 0 0 1 89.8 50"/><path id="ba" d="M 6.8 50 A 43.2 43.2 0 0 0 93.2 50"/></defs>
+<path id="ta" d="M 12.5 50 A 37.5 37.5 0 0 1 87.5 50"/><path id="ba" d="M 8.5 50 A 41.5 41.5 0 0 0 91.5 50"/></defs>
 <circle cx="50" cy="50" r="50" fill="#FF5A2D" stroke="#FF5A2D" stroke-width="{sw}"/>
 <circle cx="50" cy="50" r="47.6" fill="none" stroke="#fff" stroke-width=".5" opacity=".85"/>
-<circle cx="50" cy="50" r="34.6" fill="#fff"/>
-<circle cx="50" cy="38.2" r="4.4" fill="{ORG}"/><path d="M47.8 38.3l1.7 1.7 3-3.5" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-<g transform="translate(25.5 49.4) scale({49/LG['w']:.6f})"><path fill-rule="evenodd" fill="{DK}" d="{LG['ada']}"/><path fill-rule="evenodd" fill="{ORG}" d="{LG['kolay']}"/></g>
-<text font-weight="800" font-size="4.3" fill="{DK}" letter-spacing="1.05" text-anchor="middle"><textPath href="#ta" startOffset="50%">BU İŞLETME</textPath></text>
-<text font-weight="800" font-size="4.3" fill="{DK}" letter-spacing="1.05" text-anchor="middle"><textPath href="#ba" startOffset="50%">UYGULAMASINI KULLANIYOR</textPath></text>
+<g transform="translate(17.5 43.6) scale({65/LG['w']:.6f})"><path fill-rule="evenodd" fill="#fff" d="{LG['ada']}"/><path fill-rule="evenodd" fill="{DK}" d="{LG['kolay']}"/></g>
+<text font-weight="800" font-size="4.8" fill="{DK}" letter-spacing="1.2" text-anchor="middle"><textPath href="#ta" startOffset="50%">BU İŞLETME</textPath></text>
+<text font-weight="800" font-size="4.8" fill="{DK}" letter-spacing="1.2" text-anchor="middle"><textPath href="#ba" startOffset="50%">UYGULAMASINI KULLANIYOR</textPath></text>
 </svg></body></html>'''
 def cut():
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>@page{{size:{S}mm {S}mm;margin:0}}html,body{{margin:0;width:{S}mm;height:{S-.1}mm;overflow:hidden}}svg{{display:block}}</style></head><body>
