@@ -180,6 +180,7 @@ if ONLY: REELS={k:v for k,v in REELS.items() if k in ONLY}
 X=0.5; FPS=30; ANIM=2.0; VOICE='en-US-AvaMultilingualNeural'
 import hashlib, wave
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import styles; styles.IC.update(IC)
 def dur(p): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))
 def tts(text):
     h=hashlib.md5(text.encode()).hexdigest()[:10]; p=f'{TMP}/ses_{h}.mp3'
@@ -194,7 +195,7 @@ async def render(name,sc,Ds):
         b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1080,'height':1920})
         for i,s in enumerate(sc):
             th,kick,title,body,icon,*ex=s
-            await pg.set_content(scene(th,i,len(sc),kick,title,body,icon,ex[0] if ex else None)); await pg.wait_for_timeout(300)
+            await pg.set_content(styles.STYLE.get(name,scene)(th,i,len(sc),kick,title,body,icon,ex[0] if ex else None)); await pg.wait_for_timeout(300)
             d=f'{TMP}/{name}_{i}'; shutil.rmtree(d,ignore_errors=True); os.makedirs(d,exist_ok=True)
             sp=1.7 if name in NOVOICE else 1.0
             n=0 if name in NOVOICE else int(ANIM/sp*FPS)
