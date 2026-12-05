@@ -1,0 +1,107 @@
+# ada'kolay uygulama tanıtım AFİŞİ: A3 dikey (297x420 mm), 3 mm taşma payı. Vektör PDF + PNG önizleme.
+import asyncio, base64, os, ast, re, segno
+from playwright.async_api import async_playwright
+D=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(D,'..','afis'); os.makedirs(OUT,exist_ok=True)
+PLAY='https://play.google.com/store/apps/details?id=com.adakolay.adakolay'
+APPS='https://apps.apple.com/tr/app/adakolay/id6807188880?l=tr'
+def qr(u): return segno.make(u,error='m',micro=False).svg_inline(dark='#171412',light='#ffffff',border=0,scale=1,omitsize=True)
+gp='data:image/png;base64,'+base64.b64encode(open(f'{D}/rozetler/google-play.png','rb').read()).decode()
+ap='data:image/svg+xml;base64,'+base64.b64encode(open(f'{D}/rozetler/app-store.svg','rb').read()).decode()
+# ikonlar reels.py içindeki IC sözlüğünden (dosyayı çalıştırmadan okunur)
+src=open(f'{D}/reels.py',encoding='utf-8').read()
+IC=ast.literal_eval(re.search(r"\nIC=(\{.*?\n\})\n",src,re.S).group(1))
+def icon(k,bg,inner=None):
+    return f'<div class="ic" style="background:{bg}"><svg viewBox="0 0 80 80">{inner or IC[k]}</svg></div>'
+B=3; W,H=297,420
+ORG,DK,CR,PE='#FF5A2D','#171412','#F8F5F2','#FBD5C5'
+def card(kind,ic,title,tag,items):
+    th={'dk':(DK,'#fff',ORG,'#e9e2db',ORG),'cr':('#fff',DK,ORG,'#5a504a',ORG),'or':(ORG,DK,DK,DK,'#fff'),'pe':(PE,DK,ORG,'#5a504a',ORG)}[kind]
+    bg,fg,tile,soft,chk=th
+    li=''.join(f'<li><i style="background:{chk};color:{bg if chk!="#fff" else ORG}">✓</i><span>{t}</span></li>' for t in items)
+    bd='border:.5mm solid rgba(23,20,18,.12);' if kind=='cr' else ''
+    return f'''<div class="card" style="background:{bg};color:{fg};{bd}"><div class="ch">{icon(ic,tile)}<div><h3>{title}</h3><p style="color:{soft}">{tag}</p></div></div><ul>{li}</ul></div>'''
+cards=[
+ card('dk','mega','Bülten','Adanda olanı ilk sen öğren.',['Seçtiğin adanın duyurularını gör','Kesinti haberlerini kaçırma','Anketlere katıl']),
+ card('cr','chat','Topluluk','Adanın sesi, bir akışta.',['Komşularına soru sor','Fotoğraf ve video paylaş','Adalılarla aynı akışta takip et']),
+ card('or','ferry','Tarifeler','Vapura yetiş.',['Kalkış ve varış iskelesini seç','Şehir Hatları ve Mavi Marmara seferlerini gör','Hatırlatıcı kur: kalkıştan 5-60 dk önce bildirim al']),
+ card('dk','tag','İlanlar','Adada al, adada sat.',['İlanını ver','Satıcıya telefonla ulaş','Adadaki ikinci el ürünleri keşfet']),
+ card('pe','cross','Yerel hizmetler','Eczaneden ustaya, ada bir arada.',['Nöbetçi eczaneyi bul','Veteriner, berber ve usta','Çalışma saatlerini gör']),
+]
+utens='<g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M24 12v20a6 6 0 0 0 12 0V12M30 12v56"/><path d="M54 68V12c-9 6-10 22-10 30h10"/></g>'
+soon=f'''<div class="card soon"><div class="stag">YAKINDA</div><div class="srow">{icon('cart',ORG)}<div><h3>Online market</h3><p>Yakında uygulamada.</p></div></div><div class="srow">{icon('x',ORG,utens)}<div><h3>Online yemek siparişi</h3><p>Yakında uygulamada.</p></div></div></div>'''
+def html(bleed=True):
+    b=B if bleed else 0; PW,PH=W+2*b,H+2*b
+    # yatay hat: tepe katmanları (hero altı) ve alt bant üst kenarı
+    def hills(y,amp,ph):
+        # 303 genişlikte yumuşak tepeler
+        import math
+        pts=[(x, y+amp*math.sin((x/297)*2*math.pi*1.6+ph)+amp*.45*math.sin((x/297)*2*math.pi*3.1+ph*2)) for x in range(-3,301,4)]
+        return ' '.join(f'{x},{yy:.2f}' for x,yy in pts)
+    h1=hills(122,5,0.4); h2=hills(131,5,1.6); h3=hills(139,4,2.7); bt=hills(344,4,0.9)
+    return f'''<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>
+@page{{size:{PW}mm {PH}mm;margin:0}}
+*{{box-sizing:border-box;margin:0;padding:0}}html,body{{width:{PW}mm;height:{PH}mm;overflow:hidden;background:{CR}}}
+.pg{{position:absolute;left:0;top:0;width:{PW}mm;height:{PH}mm;font-family:'Poppins',sans-serif}}
+.bg{{position:absolute;left:0;top:0;width:{PW}mm;height:{PH}mm}}
+.c{{position:absolute;left:{b}mm;top:{b}mm;width:{W}mm;height:{H}mm}}
+.abs{{position:absolute}}
+.logo{{left:14mm;top:11mm;font-weight:700;font-size:12mm;letter-spacing:-.04em;color:#fff}}.logo b{{color:{ORG}}}
+.tag{{left:14mm;top:30mm;background:{ORG};color:{DK};font-weight:700;font-size:4mm;padding:1.4mm 4.5mm;border-radius:5mm;letter-spacing:.04em}}
+h1{{left:14mm;top:38mm;font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:27mm;line-height:1.1;color:#fff;letter-spacing:.005em}}h1 span{{color:{ORG}}}
+.lead{{left:14mm;top:99mm;width:190mm;font-family:'DM Sans';font-weight:500;font-size:4.9mm;line-height:1.35;color:#e9e2db}}
+h2{{left:14mm;top:149mm;font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:11.5mm;color:{DK};letter-spacing:.01em}}h2 span{{color:{ORG}}}
+.h2s{{left:14mm;top:165mm;font-family:'DM Sans';font-size:4.4mm;color:#5a504a;font-weight:500}}
+.grid{{position:absolute;left:14mm;top:175.5mm;width:269mm;display:grid;grid-template-columns:1fr 1fr;gap:5mm}}
+.card{{height:48.5mm;border-radius:6mm;padding:5mm 6mm;position:relative;overflow:hidden}}
+.ch{{display:flex;gap:4mm;align-items:center}}
+.ic{{width:17mm;height:17mm;border-radius:5mm;display:flex;align-items:center;justify-content:center;flex:none}}.ic svg{{width:11mm;height:11mm}}
+h3{{font-weight:700;font-size:6.4mm;letter-spacing:-.02em;line-height:1.1}}
+.card p{{font-family:'DM Sans';font-size:3.9mm;font-weight:600;margin-top:.8mm}}
+ul{{list-style:none;margin-top:3.2mm;display:flex;flex-direction:column;gap:1.7mm}}
+li{{display:flex;gap:2.4mm;align-items:center;font-family:'DM Sans';font-weight:500;font-size:3.9mm;line-height:1.2}}
+li i{{width:4.4mm;height:4.4mm;border-radius:50%;font-style:normal;font-size:2.8mm;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}}
+.soon{{background:{CR};border:.7mm dashed {ORG};color:{DK};padding:4mm 6mm}}
+.stag{{position:absolute;right:5mm;top:4mm;background:{ORG};color:{DK};font-weight:700;font-size:3.4mm;padding:1mm 3.4mm;border-radius:4mm;letter-spacing:.08em}}
+.srow{{display:flex;gap:4mm;align-items:center;margin-top:3.4mm}}.srow:first-of-type{{margin-top:7mm}}
+.srow .ic{{width:15mm;height:15mm;border-radius:4.4mm}}.srow .ic svg{{width:10mm;height:10mm}}
+.soon p{{color:#5a504a}}
+.cta{{left:14mm;top:356mm;color:#fff}}
+.cta h4{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:15mm;line-height:1.1;letter-spacing:.005em}}.cta h4 span{{color:{ORG}}}
+.cta p{{font-family:'DM Sans';font-size:4.8mm;font-weight:500;color:#e9e2db;margin-top:3mm;width:130mm;line-height:1.4}}
+.qb{{position:absolute;top:352mm;width:40mm}}
+.qb img{{height:10mm;display:block;margin:0 auto 3mm}}
+.qc{{width:40mm;height:40mm;background:#fff;border-radius:4mm;padding:2.4mm;border:.4mm solid #fff}}.qc svg{{display:block;width:100%;height:100%}}
+.qb small{{display:block;text-align:center;color:#e9e2db;font-family:'DM Sans';font-size:3.4mm;font-weight:600;margin-top:2.4mm}}
+</style></head><body><div class="pg">
+<svg class="bg" viewBox="{-b} {-b} {PW} {PH}" xmlns="http://www.w3.org/2000/svg">
+<rect x="{-b}" y="{-b}" width="{PW}" height="{PH}" fill="{CR}"/>
+<polygon points="{-b},{-b} {h3} 301,{-b}" fill="{PE}"/>
+<polygon points="{-b},{-b} {h2} 301,{-b}" fill="{ORG}"/>
+<polygon points="{-b},{-b} {h1} 301,{-b}" fill="{DK}"/>
+<circle cx="246" cy="58" r="23" fill="{ORG}"/><circle cx="246" cy="58" r="30" fill="none" stroke="{ORG}" stroke-width=".5" opacity=".6"/><circle cx="246" cy="58" r="38" fill="none" stroke="{ORG}" stroke-width=".4" opacity=".35"/>
+<polygon points="{-b},{PH} {bt} 301,{PH}" fill="{DK}" transform="translate(0 0)"/>
+<polygon points="{-b},{PH-b*0} {hills(345.5,4,0.9)} 301,{PH}" fill="none"/>
+</svg>
+<div class="c">
+<div class="abs logo">ada<b>'kolay</b></div>
+<div class="abs tag">DÖRT ADANIN UYGULAMASI</div>
+<h1 class="abs">Adanın her şeyi<br><span>tek uygulamada.</span></h1>
+<div class="abs lead">Kınalıada, Burgazada, Heybeliada ve Büyükada için: duyuru, vapur, ilan, yerel hizmet ve komşuluk tek yerde.</div>
+<h2 class="abs">Uygulamada neler <span>yapabilirsin?</span></h2>
+<div class="abs h2s">Adanı seç, her modül birkaç dokunuşla elinin altında.</div>
+<div class="grid">{''.join(cards)}{soon}</div>
+<div class="abs cta"><h4>Kamerayı okut,<br><span>hemen indir.</span></h4><p>Google Play ve App Store'da "adakolay". Telefonunun kamerasıyla QR kodu okut, uygulamayı indir.</p></div>
+<div class="qb" style="left:189mm"><img src="{gp}"><div class="qc">{qr(PLAY)}</div><small>Android için</small></div>
+<div class="qb" style="left:240mm"><img src="{ap}" style="height:9.4mm;margin-bottom:3.6mm"><div class="qc">{qr(APPS)}</div><small>iPhone için</small></div>
+</div></div></body></html>'''
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(); pg=await b.new_page()
+        await pg.set_content(html(True)); await pg.wait_for_timeout(700)
+        await pg.pdf(path=f'{OUT}/adakolay-afis-A3-baski.pdf',width=f'{W+2*B}mm',height=f'{H+2*B}mm',print_background=True)
+        px=lambda mm:round(mm/25.4*96)
+        pv=await b.new_page(viewport={'width':px(W),'height':px(H)},device_scale_factor=2)
+        await pv.set_content(html(False)); await pv.wait_for_timeout(700)
+        await pv.screenshot(path=f'{OUT}/adakolay-afis-A3-onizleme.png')
+        await b.close()
+asyncio.run(main())
