@@ -64,7 +64,7 @@ def front(bleed):
            (ic(BAR,ORG,15),'İşletme paneli','Menü, kampanya, rapor ve yazıcı ayarı.','cr'),
            (ic(BIKE,ORG,15),'Kurye uygulaması','Kendi kuryeni ekle, teslimatı yönet.','cr'),
            (ic(PHN,DK,15),'Canlı sipariş takibi','Müşteri durumu kilit ekranından izler.','or')]
-    gv=''.join(f'<div class="card {c}" style="--h:24mm">{i}<div><h3>{t}</h3><p>{d}</p></div></div>' for i,t,d,c in gives)
+    gv=''.join(f'<div class="card {c}" style="--h:22mm">{i}<div><h3 style="font-size:6mm">{t}</h3></div></div>' for i,t,d,c in gives)
     return f'''<div class="pg" style="--b:{b}mm;background:{CR}"><svg class="abs" style="left:0;top:0" width="{W+2*B}mm" height="{H+2*B}mm" viewBox="0 0 {W+2*B} {H+2*B}" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6A38"/><stop offset="1" stop-color="#FF4A1A"/></linearGradient></defs><rect width="{W+2*B}" height="{B+88}" fill="url(#g)"/><rect y="{H+2*B-42-B}" width="{W+2*B}" height="{42+B}" fill="{ORG}"/></svg>
 <div class="c">
 <div class="abs logo" style="left:14mm;top:11mm">ada<b>'kolay</b></div>
@@ -75,8 +75,8 @@ def front(bleed):
 <div class="abs" style="left:139mm;top:56mm">{ic(IC['cart'],DK,17)}</div><div class="abs" style="left:182mm;top:12mm">{ic(UT,DK,17)}</div>
 <h2 class="abs" style="left:14mm;top:96mm">Nasıl <span>çalışır?</span></h2>
 <div class="abs steps" style="left:14mm;top:110mm;width:182mm"><div class="rail"></div>{st}</div>
-<h2 class="abs" style="left:14mm;top:182mm">Biz sana <span>ne veriyoruz?</span></h2>
-<div class="grid" style="top:195mm">{gv}</div>
+<h2 class="abs" style="left:14mm;top:185mm">Biz sana <span>ne veriyoruz?</span></h2>
+<div class="grid" style="top:200mm">{gv}</div>
 <div class="band" style="height:42mm;--q:28mm"><div class="abs" style="left:14mm;top:7mm"><h4>Kamerayı okut,<br><span>hemen başvur.</span></h4><small>partner.adakolay.com/basvuru</small></div>
 <div class="abs qc" style="left:{W-14-28}mm;top:7mm">{qr(BASVURU)}</div></div>
 </div></div>'''
