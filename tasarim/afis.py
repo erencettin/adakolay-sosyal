@@ -48,7 +48,7 @@ def html(bleed=True):
 .appic{{position:absolute;left:218mm;top:46mm;width:48mm;height:48mm;border-radius:11mm;background:#fff;box-shadow:0 2.2mm 0 rgba(23,20,18,.22);display:flex;align-items:center;justify-content:center}}
 .appic span{{font-weight:700;font-size:7.8mm;letter-spacing:-.045em;color:{DK}}}.appic b{{color:{ORG}}}
 .bub{{position:absolute;width:17mm;height:17mm;border-radius:50%;background:{DK};box-shadow:0 1.2mm 0 rgba(23,20,18,.25);display:flex;align-items:center;justify-content:center}}.bub svg{{width:10.4mm;height:10.4mm}}
-.soonb{{background:#fff;border:.5mm dashed {DK};box-shadow:none}}.soonb svg{{filter:brightness(0)}}
+
 .logo{{left:14mm;top:11mm;font-weight:700;font-size:12mm;letter-spacing:-.04em;color:#fff}}.logo b{{color:{DK}}}
 .tag{{left:14mm;top:30mm;background:{DK};color:#fff;font-weight:700;font-size:4.8mm;padding:1.6mm 5mm;border-radius:5mm;letter-spacing:.04em}}
 h1{{left:14mm;top:40.5mm;font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:31.5mm;line-height:1.08;color:#fff;letter-spacing:.005em}}h1 span{{color:{DK}}}
@@ -90,7 +90,7 @@ li i{{width:6.2mm;height:6.2mm;border-radius:50%;font-style:normal;font-size:4mm
 <rect x="{-b}" y="346" width="{PW}" height="{PH}" fill="url(#g2)"/>
 </svg>
 <div class="c">
-<div class="appic"><span>ada<b>'kolay</b></span></div><div class="bub" style="left:233.50mm;top:22.50mm"><svg viewBox="0 0 80 80">{IC["mega"]}</svg></div><div class="bub" style="left:263.99mm;top:37.18mm"><svg viewBox="0 0 80 80">{IC["chat"]}</svg></div><div class="bub" style="left:271.52mm;top:70.18mm"><svg viewBox="0 0 80 80">{IC["ferry"]}</svg></div><div class="bub" style="left:250.42mm;top:96.64mm"><svg viewBox="0 0 80 80">{IC["tag"]}</svg></div><div class="bub" style="left:216.58mm;top:96.64mm"><svg viewBox="0 0 80 80">{IC["cross"]}</svg></div><div class="bub soonb" style="left:195.48mm;top:70.18mm"><svg viewBox="0 0 80 80">{IC["cart"]}</svg></div><div class="bub soonb" style="left:203.01mm;top:37.18mm"><svg viewBox="0 0 80 80">{utens}</svg></div>
+<div class="appic"><span>ada<b>'kolay</b></span></div><div class="bub" style="left:233.50mm;top:22.50mm"><svg viewBox="0 0 80 80">{IC["mega"]}</svg></div><div class="bub" style="left:263.99mm;top:37.18mm"><svg viewBox="0 0 80 80">{IC["chat"]}</svg></div><div class="bub" style="left:271.52mm;top:70.18mm"><svg viewBox="0 0 80 80">{IC["ferry"]}</svg></div><div class="bub" style="left:250.42mm;top:96.64mm"><svg viewBox="0 0 80 80">{IC["tag"]}</svg></div><div class="bub" style="left:216.58mm;top:96.64mm"><svg viewBox="0 0 80 80">{IC["cross"]}</svg></div><div class="bub" style="left:195.48mm;top:70.18mm"><svg viewBox="0 0 80 80">{IC["cart"]}</svg></div><div class="bub" style="left:203.01mm;top:37.18mm"><svg viewBox="0 0 80 80">{utens}</svg></div>
 <div class="abs logo">ada<b>'kolay</b></div>
 <div class="abs tag">ADA'KOLAY UYGULAMASI</div>
 <h1 class="abs">Adada hayat<br><span>artık kolay.</span></h1>
