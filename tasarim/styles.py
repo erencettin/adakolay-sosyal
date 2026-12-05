@@ -8,8 +8,8 @@ BASE='''*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1920
 '''
 
 # ---------- STIL 1: POSTER (Anton, her sahne ayrı renk, döndürülmüş çıkartmalar) ----------
-PAL=[('#0E6F7C','#fff','#FFD23F'),('#FF5A2D','#fff','#171412'),('#FFD23F','#171412','#FF5A2D'),
-     ('#14213D','#fff','#FFB703'),('#F4E9DB','#171412','#FF5A2D'),('#171412','#fff','#FF5A2D'),('#FF5A2D','#171412','#fff')]
+PAL=[('#171412','#fff','#FF5A2D'),('#FF5A2D','#171412','#fff'),('#F8F5F2','#171412','#FF5A2D'),
+     ('#171412','#fff','#FF5A2D'),('#FBD5C5','#171412','#FF5A2D'),('#F8F5F2','#171412','#FF5A2D'),('#FF5A2D','#171412','#fff')]
 def poster(th,i,n,kick,title,body,icon,items=None):
     bg,fg,ac=PAL[i%len(PAL)]
     if i==n-1: bg,fg,ac=('#FF5A2D','#171412','#fff')
@@ -33,7 +33,8 @@ p{{font-size:46px;line-height:1.35;margin-top:36px;font-weight:500;max-width:880
 .badge{{width:230px;height:230px;border-radius:50%;background:{ac};display:flex;align-items:center;justify-content:center;margin-bottom:46px;box-shadow:12px 12px 0 {fg}}}
 '''
     inv='brightness(0)'
-    ic=f'<div class=badge><svg width="130" height="130" viewBox="0 0 80 80" style="filter:{inv}">{IC[icon]}</svg></div>' if icon and not items else ''
+    ic=''  # ikon karosu kullanılmıyor
+    _unused=f'<div class=badge><svg width="130" height="130" viewBox="0 0 80 80" style="filter:{inv}">{IC[icon]}</svg></div>' if icon and not items else ''
     its=''.join(f'<div class=card><i>{j+1}</i><span>{x}</span></div>' for j,x in enumerate(items)) if items else ''
     k=f'<div class=stk>{kick}</div>' if kick else ''
     return f'''<html><head><style>{css}</style></head><body><div class=s>
@@ -44,22 +45,22 @@ p{{font-size:46px;line-height:1.35;margin-top:36px;font-weight:500;max-width:880
 # ---------- STIL 2: EDITORYAL (Lora serif, kağıt zemin, çift çizgili künye) ----------
 def editorial(th,i,n,kick,title,body,icon,items=None):
     outro=(i==n-1); intro=(i==0)
-    paper,ink=('#1B1713','#F3EEE3') if outro else ('#F3EEE3','#1B1713')
-    t=re.sub(r'<span style="color:#[0-9A-Fa-f]{6}">','<em style="color:#E4491C;font-style:italic">',title).replace('</span>','</em>')
+    paper,ink=('#1B1713','#F8F5F2') if outro else ('#F8F5F2','#1B1713')
+    t=re.sub(r'<span style="color:#[0-9A-Fa-f]{6}">','<em style="color:#FF5A2D;font-style:italic">',title).replace('</span>','</em>')
     css=BASE+f'''.s{{background:{paper};color:{ink};font-family:'DM Sans',sans-serif}}
 .mast{{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double {ink};padding-bottom:18px;position:relative;z-index:3}}
-.logo{{font-family:'Lora';font-weight:700;font-size:50px;letter-spacing:-.02em}}.logo b{{color:#E4491C}}
+.logo{{font-family:'Lora';font-weight:700;font-size:50px;letter-spacing:-.02em}}.logo b{{color:#FF5A2D}}
 .no{{font-family:'Lora';font-style:italic;font-size:34px}}
 .mid{{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}}
 .lab{{font-weight:700;font-size:30px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:34px;display:flex;align-items:center;gap:22px}}
 .lab:after{{content:'';flex:1;height:2px;background:{ink};opacity:.35}}
-.stamp{{display:inline-block;border:5px solid #E4491C;color:#E4491C;font-weight:700;letter-spacing:.2em;font-size:34px;padding:8px 22px;transform:rotate(-5deg);margin-bottom:38px;align-self:flex-start;text-transform:uppercase}}
+.stamp{{display:inline-block;border:5px solid #FF5A2D;color:#FF5A2D;font-weight:700;letter-spacing:.2em;font-size:34px;padding:8px 22px;transform:rotate(-5deg);margin-bottom:38px;align-self:flex-start;text-transform:uppercase}}
 h1{{font-family:'Lora';font-weight:700;font-size:118px;line-height:1.05;letter-spacing:-.025em}}
 p{{font-size:44px;line-height:1.4;margin-top:36px;opacity:.78;max-width:900px}}
 .li{{display:flex;gap:28px;align-items:baseline;border-top:2px solid {ink};padding:26px 0;font-size:48px;font-weight:600}}
 .li:last-child{{border-bottom:2px solid {ink}}}
-.li b{{font-family:'Lora';color:#2E7D4F;font-size:56px;font-weight:700;min-width:60px}}
-.q{{position:absolute;right:-40px;top:300px;font-family:'Lora';font-weight:700;font-size:1100px;line-height:1;color:#E4491C;opacity:.14;z-index:0}}
+.li b{{font-family:'Lora';color:#FF5A2D;font-size:56px;font-weight:700;min-width:60px}}
+.q{{position:absolute;right:-40px;top:300px;font-family:'Lora';font-weight:700;font-size:1100px;line-height:1;color:#FF5A2D;opacity:.14;z-index:0}}
 '''
     its=''.join(f'<div class=li><b>✓</b><span>{x}</span></div>' for x in (items or []))
     if items: its=f'<div style="margin-top:46px">{its}</div>'
