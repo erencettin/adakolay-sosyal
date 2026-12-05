@@ -23,19 +23,20 @@ def poster(th,i,n,kick,title,body,icon,items=None):
 .cnt{{font-family:'Anton';font-size:44px;letter-spacing:.06em}}
 .ghost{{position:absolute;right:-30px;top:60px;font-family:'Anton';font-size:900px;line-height:1;color:transparent;-webkit-text-stroke:5px {fg};opacity:.16;z-index:0}}
 .mid{{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}}
-.stk{{align-self:flex-start;transform:rotate(-4deg);background:{ac};color:{bg};font-family:'Archivo Black';font-size:34px;padding:14px 30px;border-radius:12px;margin-bottom:40px;box-shadow:8px 8px 0 {fg}}}
+.stk{{align-self:flex-start;background:{ac};color:{bg};font-family:'Archivo Black';font-size:34px;padding:14px 30px;border-radius:12px;margin-bottom:40px;}}
 h1{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:160px;line-height:.98;letter-spacing:.005em}}
 .sm h1{{font-size:128px}}
 p{{font-size:46px;line-height:1.35;margin-top:36px;font-weight:500;max-width:880px}}
-.card{{background:{card_bg};color:{card_fg};font-family:'Archivo Black';font-size:46px;padding:26px 36px;margin-top:22px;border-radius:18px;box-shadow:10px 10px 0 {ac};display:flex;gap:24px;align-items:center}}
-.card:nth-of-type(even){{transform:rotate(1.6deg)}}.card:nth-of-type(odd){{transform:rotate(-1.6deg)}}
-.card i{{font-style:normal;font-family:'Anton';color:{num_c};font-size:56px}}
+.card{{display:flex;gap:30px;align-items:center;border-top:3px solid {fg};padding:26px 0;font-family:'DM Sans';font-weight:700;font-size:50px;letter-spacing:-.01em}}
+.card:last-of-type{{border-bottom:3px solid {fg}}}
+.card i{{font-style:normal;font-family:'Anton';font-weight:400;color:{ac};font-size:64px;min-width:56px;line-height:1}}
+.lst{{margin-top:48px}}
 .badge{{width:230px;height:230px;border-radius:50%;background:{ac};display:flex;align-items:center;justify-content:center;margin-bottom:46px;box-shadow:12px 12px 0 {fg}}}
 '''
     inv='brightness(0)'
     ic=''  # ikon karosu kullanılmıyor
     _unused=f'<div class=badge><svg width="130" height="130" viewBox="0 0 80 80" style="filter:{inv}">{IC[icon]}</svg></div>' if icon and not items else ''
-    its=''.join(f'<div class=card><i>{j+1}</i><span>{x}</span></div>' for j,x in enumerate(items)) if items else ''
+    its='<div class=lst>'+''.join(f'<div class=card><i>{j+1}</i><span>{x}</span></div>' for j,x in enumerate(items))+'</div>' if items else ''
     k=f'<div class=stk>{kick}</div>' if kick else ''
     return f'''<html><head><style>{css}</style></head><body><div class=s>
 <div class=ghost>{i+1}</div>
@@ -54,7 +55,7 @@ def editorial(th,i,n,kick,title,body,icon,items=None):
 .mid{{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}}
 .lab{{font-weight:700;font-size:30px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:34px;display:flex;align-items:center;gap:22px}}
 .lab:after{{content:'';flex:1;height:2px;background:{ink};opacity:.35}}
-.stamp{{display:inline-block;border:5px solid #FF5A2D;color:#FF5A2D;font-weight:700;letter-spacing:.2em;font-size:34px;padding:8px 22px;transform:rotate(-5deg);margin-bottom:38px;align-self:flex-start;text-transform:uppercase}}
+.stamp{{display:inline-block;border:5px solid #FF5A2D;color:#FF5A2D;font-weight:700;letter-spacing:.2em;font-size:34px;padding:8px 22px;margin-bottom:38px;align-self:flex-start;text-transform:uppercase}}
 h1{{font-family:'Lora';font-weight:700;font-size:118px;line-height:1.05;letter-spacing:-.025em}}
 p{{font-size:44px;line-height:1.4;margin-top:36px;opacity:.78;max-width:900px}}
 .li{{display:flex;gap:28px;align-items:baseline;border-top:2px solid {ink};padding:26px 0;font-size:48px;font-weight:600}}
