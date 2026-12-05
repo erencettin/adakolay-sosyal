@@ -104,32 +104,38 @@ def mock(th,i,n,kick,title,body,icon,items=None):
     bg,fg=MP[i%len(MP)]
     ac='#fff' if bg=='#FF5A2D' else '#FF5A2D'
     t=re.sub(r'<span style="color:#[0-9A-Fa-f]{6}">',f'<span style="color:{ac}">',title)
-    top=f'''<div class=top><div class=logo>ada<b>'kolay</b></div><div class=cnt>{i+1:02d} / {n:02d}</div></div>'''
+    bars=''.join(f'<i style="background:{ac if k==i else fg};opacity:{1 if k==i else .22};width:{54 if k==i else 26}px"></i>' for k in range(n))
+    top=f'''<div class=top><div class=logo>ada<b>'kolay</b></div><div class=bars>{bars}</div></div>'''
     css=BASE+f'''.s{{background:{bg};color:{fg};font-family:'DM Sans',sans-serif}}
 .logo{{font-family:'Poppins';font-weight:700;font-size:48px;letter-spacing:-.04em}}.logo b{{color:{ac}}}
 .top{{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:3}}
-.cnt{{font-family:'Anton';font-size:44px;letter-spacing:.06em}}
+.bars{{display:flex;gap:10px;align-items:center}}.bars i{{height:10px;border-radius:6px;display:block}}
+.glow{{position:absolute;left:50%;top:1150px;width:1300px;height:1300px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,{ac} 0%,transparent 62%);opacity:{.16 if bg!='#FF5A2D' else .0};z-index:0}}
 .hd{{position:absolute;left:80px;right:80px;top:290px;z-index:3}}
 .stk{{display:inline-block;background:{ac};color:{bg};font-family:'Archivo Black';font-size:32px;padding:12px 26px;border-radius:12px;margin-bottom:28px}}
-h1{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:112px;line-height:1;letter-spacing:.005em}}
-p{{font-size:42px;line-height:1.3;margin-top:24px;font-weight:500;opacity:.88}}
-.ph{{position:absolute;left:50%;top:730px;transform:translateX(-50%);height:870px;border-radius:56px;overflow:hidden;border:10px solid #171412;box-shadow:0 34px 70px rgba(0,0,0,.35);background:#fff}}
+h1{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:108px;line-height:1.02;letter-spacing:.01em}}
+p{{font-size:40px;line-height:1.35;margin-top:22px;font-weight:500;opacity:.82}}
+.ph{{position:absolute;left:50%;top:730px;transform:translateX(-50%);height:870px;border-radius:52px;overflow:hidden;border:2px solid rgba(23,20,18,.18);box-shadow:0 0 0 12px rgba(23,20,18,.92),0 40px 80px rgba(0,0,0,.38);background:#fff;z-index:2}}
 .ph img{{position:absolute;left:0;display:block}}
-.ring{{position:absolute;border:7px solid #FF5A2D;border-radius:30px;box-shadow:0 0 0 6px rgba(255,90,45,.25)}}
+.ring{{position:absolute;border:6px solid #FF5A2D;border-radius:28px;box-shadow:0 0 0 8px rgba(255,90,45,.22)}}
 '''
     if icon=='lock':
         css+=''' .lk{position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 105%,rgba(255,90,45,.55),rgba(255,90,45,0) 60%),linear-gradient(180deg,#171412,#241a15)}
 .date{position:absolute;top:760px;left:0;right:0;text-align:center;font-size:48px;font-weight:600;color:rgba(255,255,255,.85)}
 .clk{position:absolute;top:800px;left:0;right:0;text-align:center;font-family:'Inter';font-weight:200;font-size:330px;line-height:1.1;color:rgba(255,255,255,.92);letter-spacing:-.02em}
 .nt{position:absolute;left:70px;right:70px;top:1235px;background:rgba(70,60,55,.78);border:1px solid rgba(255,255,255,.16);border-radius:58px;padding:36px 40px;display:flex;gap:34px;color:#fff;box-shadow:0 24px 50px rgba(0,0,0,.35)}
-.ai{width:148px;height:148px;flex:none;border-radius:36px;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-weight:700;font-size:30px;letter-spacing:-.04em;color:#171412}
+.ai{width:148px;height:148px;flex:none;border-radius:36px;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-weight:700;font-size:25px;letter-spacing:-.04em;color:#171412}
 .ai b{color:#FF5A2D}
 .nb{flex:1}.nh{display:flex;justify-content:space-between;gap:20px;font-weight:700;font-size:42px;line-height:1.2}.nh span{font-weight:500;font-size:34px;color:rgba(255,255,255,.6);white-space:nowrap}
 .nx{font-size:40px;line-height:1.3;margin-top:8px;color:rgba(255,255,255,.88)}
-.bt{position:absolute;top:1620px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.14)}
+.bt{position:absolute;top:1560px;width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
+.lkic{position:absolute;top:690px;left:50%;transform:translateX(-50%)}
+.hi{position:absolute;left:50%;top:1860px;transform:translateX(-50%);width:300px;height:10px;border-radius:6px;background:rgba(255,255,255,.7)}
+.st2{position:absolute;left:100px;right:100px;top:1215px;height:60px;border-radius:50px;background:rgba(70,60,55,.45)}
 '''
-        body_html=f'''<div class=lk></div><div class=date>5 Ara Cmt</div><div class=clk>22:45</div>
-<div class=nt><div class=ai>ada<b>'kolay</b></div><div class=nb><div class=nh><div>Seferiniz 15 dk sonra kalkıyor</div><span>şimdi</span></div><div class=nx>Mavi Marmara · Bostancı → Kınalıada · 23:00 kalkış. İyi yolculuklar!</div></div></div>'''
+        body_html=f'''<div class=lk></div><svg class=lkic width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div class=date>5 Ara Cmt</div><div class=clk>22:45</div>
+<div class=st2></div><div class=nt><div class=ai>ada<b>'kolay</b></div><div class=nb><div class=nh><div>Seferiniz 15 dk sonra kalkıyor</div><span>şimdi</span></div><div class=nx>Mavi Marmara · Bostancı → Kınalıada · 23:00 kalkış. İyi yolculuklar!</div></div></div>
+<div class=bt style="left:90px"><svg width="56" height="56" viewBox="0 0 24 24" fill="#fff"><path d="M8 2h8l-1.5 6h-5zM9.5 9h5v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1zM10.5 13h3v8h-3z"/></svg></div><div class=bt style="right:90px"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></div><div class=hi></div>'''
         return f'''<html><head><style>{css}</style></head><body><div class=s>{body_html}{top}<div class=hd><div class=stk>{kick}</div><h1>{t}</h1></div></div></body></html>'''
     ph=''
     if icon in SH:
@@ -152,6 +158,6 @@ p{{font-size:42px;line-height:1.3;margin-top:24px;font-weight:500;opacity:.88}}
         gp='data:image/png;base64,'+base64.b64encode(open(os.path.join(_D,'rozetler','google-play.png'),'rb').read()).decode()
         ap='data:image/svg+xml;base64,'+base64.b64encode(open(os.path.join(_D,'rozetler','app-store.svg'),'rb').read()).decode()
         vis=f'''<div style="position:absolute;left:80px;right:80px;top:880px;background:#171412;border-radius:44px;padding:44px 40px;display:flex;flex-direction:column;align-items:center;gap:34px;box-shadow:0 26px 60px rgba(0,0,0,.3)"><div style="color:#fff;font-weight:700;font-size:54px">Linke tıkla, indir.</div><div style="display:flex;gap:30px;align-items:center"><img src="{gp}" style="height:128px"><img src="{ap}" style="height:120px"></div></div>'''
-    return f'''<html><head><style>{css}</style></head><body><div class=s>{top}<div class=hd>{k}<h1>{t}</h1><p>{body}</p></div>{ph}{vis}</div></body></html>'''
+    return f'''<html><head><style>{css}</style></head><body><div class=s><div class=glow></div>{top}<div class=hd>{k}<h1>{t}</h1><p>{body}</p></div>{ph}{vis}</div></body></html>'''
 
 STYLE['reel_app_seferler_hatirlatici']=mock
