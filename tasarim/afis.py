@@ -23,7 +23,7 @@ def card(kind,ic,title,tag,items):
 cards=[
  card('dk','mega','Bülten','Adanda olanı ilk sen öğren.',['Seçtiğin adanın duyurularını gör','Kesinti haberlerini kaçırma','Anketlere katıl']),
  card('cr','chat','Topluluk','Adanın sesi, bir akışta.',['Komşularına soru sor','Fotoğraf ve video paylaş','Adalılarla aynı akışta takip et']),
- card('or','ferry','Tarifeler','Vapura yetiş.',['Kalkış ve varış iskelesini seç','Şehir Hatları ve Mavi Marmara seferlerini gör','Hatırlatıcı kur: kalkıştan 5-60 dk önce bildirim al']),
+ card('or','ferry','Tarifeler','Vapura yetiş.',['Kalkış ve varış iskelesini seç','Şehir Hatları ve Mavi Marmara seferleri','Kalkıştan 5-60 dk önce hatırlatıcı kur']),
  card('dk','tag','İlanlar','Adada al, adada sat.',['İlanını ver','Satıcıya telefonla ulaş','Adadaki ikinci el ürünleri keşfet']),
  card('pe','cross','Yerel hizmetler','Eczaneden ustaya, ada bir arada.',['Nöbetçi eczaneyi bul','Veteriner, berber ve usta','Çalışma saatlerini gör']),
 ]
@@ -49,54 +49,55 @@ def html(bleed=True):
 .appic span{{font-weight:700;font-size:7.4mm;letter-spacing:-.045em;color:{DK}}}.appic b{{color:{ORG}}}
 .bub{{position:absolute;width:16mm;height:16mm;border-radius:50%;background:{DK};box-shadow:0 1.2mm 0 rgba(23,20,18,.25);display:flex;align-items:center;justify-content:center}}.bub svg{{width:9.6mm;height:9.6mm}}
 .logo{{left:14mm;top:11mm;font-weight:700;font-size:12mm;letter-spacing:-.04em;color:#fff}}.logo b{{color:{DK}}}
-.tag{{left:14mm;top:30mm;background:{DK};color:#fff;font-weight:700;font-size:4mm;padding:1.4mm 4.5mm;border-radius:5mm;letter-spacing:.04em}}
-h1{{left:14mm;top:38mm;font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:27mm;line-height:1.1;color:#fff;letter-spacing:.005em}}h1 span{{color:{DK}}}
-.lead{{left:14mm;top:99mm;width:190mm;font-family:'DM Sans';font-weight:500;font-size:4.9mm;line-height:1.35;color:#fff}}
-h2{{left:14mm;top:149mm;font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:11.5mm;color:{DK};letter-spacing:.01em}}h2 span{{color:{ORG}}}
-.h2s{{left:14mm;top:165mm;font-family:'DM Sans';font-size:4.4mm;color:#5a504a;font-weight:500}}
-.grid{{position:absolute;left:14mm;top:175.5mm;width:269mm;display:grid;grid-template-columns:1fr 1fr;gap:5mm}}
-.card{{height:48.5mm;border-radius:6mm;padding:5mm 6mm;position:relative;overflow:hidden}}
+.tag{{left:14mm;top:30mm;background:{DK};color:#fff;font-weight:700;font-size:4.8mm;padding:1.6mm 5mm;border-radius:5mm;letter-spacing:.04em}}
+h1{{left:14mm;top:40.5mm;font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:27mm;line-height:1.1;color:#fff;letter-spacing:.005em}}h1 span{{color:{DK}}}
+.lead{{left:14mm;top:102mm;width:200mm;font-family:'DM Sans';font-weight:500;font-size:6.2mm;line-height:1.3;color:#fff;font-weight:600}}
+h2{{left:14mm;top:124.5mm;font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:13mm;color:{DK};letter-spacing:.01em}}h2 span{{color:{ORG}}}
+.h2s{{left:14mm;top:141.5mm;font-family:'DM Sans';font-size:5.6mm;color:#5a504a;font-weight:500}}
+.grid{{position:absolute;left:14mm;top:152.5mm;width:269mm;display:grid;grid-template-columns:1fr 1fr;gap:5mm}}
+.card{{height:56mm;border-radius:6mm;padding:5mm 6mm;position:relative;overflow:hidden}}
 .ch{{display:flex;gap:4mm;align-items:center}}
-.ic{{width:17mm;height:17mm;border-radius:5mm;display:flex;align-items:center;justify-content:center;flex:none}}.ic svg{{width:11mm;height:11mm}}
-h3{{font-weight:700;font-size:6.4mm;letter-spacing:-.02em;line-height:1.1}}
-.card p{{font-family:'DM Sans';font-size:3.9mm;font-weight:600;margin-top:.8mm}}
-ul{{list-style:none;margin-top:3.2mm;display:flex;flex-direction:column;gap:1.7mm}}
-li{{display:flex;gap:2.4mm;align-items:center;font-family:'DM Sans';font-weight:500;font-size:3.9mm;line-height:1.2}}
-li i{{width:4.4mm;height:4.4mm;border-radius:50%;font-style:normal;font-size:2.8mm;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}}
+.ic{{width:19mm;height:19mm;border-radius:5.4mm;display:flex;align-items:center;justify-content:center;flex:none}}.ic svg{{width:12.4mm;height:12.4mm}}
+h3{{font-weight:700;font-size:8.2mm;letter-spacing:-.02em;line-height:1.1}}
+.card p{{font-family:'DM Sans';font-size:5mm;font-weight:600;margin-top:.8mm}}
+ul{{list-style:none;margin-top:3.4mm;display:flex;flex-direction:column;gap:1.8mm}}
+li{{display:flex;gap:2.6mm;align-items:center;font-family:'DM Sans';font-weight:600;font-size:5.1mm;line-height:1.2}}
+li i{{width:5.4mm;height:5.4mm;border-radius:50%;font-style:normal;font-size:3.5mm;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}}
 .soon{{background:{CR};border:.7mm dashed {ORG};color:{DK};padding:4mm 6mm}}
-.stag{{position:absolute;right:5mm;top:4mm;background:{ORG};color:{DK};font-weight:700;font-size:3.4mm;padding:1mm 3.4mm;border-radius:4mm;letter-spacing:.08em}}
-.srow{{display:flex;gap:4mm;align-items:center;margin-top:3.4mm}}.srow:first-of-type{{margin-top:7mm}}
-.srow .ic{{width:15mm;height:15mm;border-radius:4.4mm}}.srow .ic svg{{width:10mm;height:10mm}}
+.stag{{position:absolute;right:5mm;top:4.5mm;background:{ORG};color:{DK};font-weight:700;font-size:4.2mm;padding:1.1mm 3.8mm;border-radius:4mm;letter-spacing:.08em}}
+.srow{{display:flex;gap:4mm;align-items:center;margin-top:2.6mm}}.srow:first-of-type{{margin-top:8mm}}
+.srow .ic{{width:16mm;height:16mm;border-radius:4.6mm}}.srow .ic svg{{width:10.6mm;height:10.6mm}}
 .soon p{{color:#5a504a}}
-.cta{{left:14mm;top:357.5mm;color:#fff}}
+.cta{{left:14mm;top:355mm;color:#fff}}
 .cta h4{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:15mm;line-height:1.1;letter-spacing:.005em}}.cta h4 span{{color:{DK}}}
-.cta p{{font-family:'DM Sans';font-size:4.8mm;font-weight:500;color:#fff;margin-top:3mm;width:130mm;line-height:1.4}}
-.qb{{position:absolute;top:353.5mm;width:40mm}}
+.cta p{{font-family:'DM Sans';font-size:5.8mm;font-weight:600;color:#fff;margin-top:3.5mm;width:150mm;line-height:1.35}}
+.qb{{position:absolute;top:351mm;width:40mm}}
 .qb img{{height:10mm;display:block;margin:0 auto 3mm}}
 .qc{{width:40mm;height:40mm;background:#fff;border-radius:4mm;padding:2.4mm;border:.4mm solid #fff}}.qc svg{{display:block;width:100%;height:100%}}
-.qb small{{display:block;text-align:center;color:#fff;font-family:'DM Sans';font-size:3.4mm;font-weight:600;margin-top:2.4mm}}
+.qb small{{display:block;text-align:center;color:#fff;font-family:'DM Sans';font-size:4.6mm;font-weight:700;margin-top:2.2mm}}
 </style></head><body><div class="pg">
 <svg class="bg" viewBox="{-b} {-b} {PW} {PH}" xmlns="http://www.w3.org/2000/svg"><defs>
 <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B3B"/><stop offset="1" stop-color="#FF4A1C"/></linearGradient>
 <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B3B"/><stop offset="1" stop-color="#FF4A1C"/></linearGradient></defs>
 <rect x="{-b}" y="{-b}" width="{PW}" height="{PH}" fill="#FFF8F2"/>
-<polygon points="{-b},{-b} {h3} 301,{-b}" fill="#FFC9AE"/>
-<polygon points="{-b},{-b} {h2} 301,{-b}" fill="#FF8A5C"/>
-<polygon points="{-b},{-b} {h1} 301,{-b}" fill="url(#g1)"/>
+<rect x="{-b}" y="{-b}" width="{PW}" height="{120+b}" fill="#FFC9AE"/>
+<rect x="{-b}" y="{-b}" width="{PW}" height="{116.5+b}" fill="#FF8A5C"/>
+<rect x="{-b}" y="{-b}" width="{PW}" height="{113+b}" fill="url(#g1)"/>
 <circle cx="252" cy="62" r="44.5" fill="#fff" opacity=".10"/><circle cx="252" cy="62" r="38" fill="none" stroke="#fff" stroke-width=".5" opacity=".55"/><circle cx="252" cy="62" r="44.5" fill="none" stroke="#fff" stroke-width=".4" opacity=".3"/>
-<polygon points="{-b},{PH} {hills(340,4,2.0)} 301,{PH}" fill="#FFC9AE"/>
-<polygon points="{-b},{PH} {bt} 301,{PH}" fill="url(#g2)"/>
+<rect x="{-b}" y="338" width="{PW}" height="{PH}" fill="#FFC9AE"/>
+<rect x="{-b}" y="342" width="{PW}" height="{PH}" fill="#FF8A5C"/>
+<rect x="{-b}" y="346" width="{PW}" height="{PH}" fill="url(#g2)"/>
 </svg>
 <div class="c">
 <div class="appic"><span>ada<b>'kolay</b></span></div><div class="bub" style="left:251.9mm;top:16.8mm"><svg viewBox="0 0 80 80">{IC["mega"]}</svg></div><div class="bub" style="left:279.2mm;top:39.8mm"><svg viewBox="0 0 80 80">{IC["chat"]}</svg></div><div class="bub" style="left:274.7mm;top:76.3mm"><svg viewBox="0 0 80 80">{IC["ferry"]}</svg></div><div class="bub" style="left:240.0mm;top:91.8mm"><svg viewBox="0 0 80 80">{IC["tag"]}</svg></div><div class="bub" style="left:209.3mm;top:69.5mm"><svg viewBox="0 0 80 80">{IC["cross"]}</svg></div>
 <div class="abs logo">ada<b>'kolay</b></div>
 <div class="abs tag">DÖRT ADANIN UYGULAMASI</div>
 <h1 class="abs">Adanın her şeyi<br><span>tek uygulamada.</span></h1>
-<div class="abs lead">Kınalıada, Burgazada, Heybeliada ve Büyükada için: duyuru, vapur, ilan, yerel hizmet ve komşuluk tek yerde.</div>
+<div class="abs lead">Duyuru, vapur, ilan, yerel hizmet ve komşuluk tek yerde.</div>
 <h2 class="abs">Uygulamada neler <span>yapabilirsin?</span></h2>
 <div class="abs h2s">Adanı seç, her modül birkaç dokunuşla elinin altında.</div>
 <div class="grid">{''.join(cards)}{soon}</div>
-<div class="abs cta"><h4>Kamerayı okut,<br><span>hemen indir.</span></h4><p>Google Play ve App Store'da "adakolay". Telefonunun kamerasıyla QR kodu okut, uygulamayı indir.</p></div>
+<div class="abs cta"><h4>Kamerayı okut,<br><span>hemen indir.</span></h4><p>Google Play ve App Store'da "adakolay". Telefonunun kamerasıyla QR kodu okut.</p></div>
 <div class="qb" style="left:189mm"><img src="{gp}"><div class="qc">{qr(PLAY)}</div><small>Android için</small></div>
 <div class="qb" style="left:240mm"><img src="{ap}" style="height:9.4mm;margin-bottom:3.6mm"><div class="qc">{qr(APPS)}</div><small>iPhone için</small></div>
 </div></div></body></html>'''
