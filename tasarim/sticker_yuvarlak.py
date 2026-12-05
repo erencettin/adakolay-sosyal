@@ -8,6 +8,8 @@ APPS='https://apps.apple.com/tr/app/adakolay/id6807188880?l=tr'
 def qr(u): return segno.make(u,error='m',micro=False).svg_inline(dark='#171412',light='#ffffff',border=0,scale=1,omitsize=True)
 gp='data:image/png;base64,'+base64.b64encode(open(f'{D}/rozetler/google-play.png','rb').read()).decode()
 ap='data:image/svg+xml;base64,'+base64.b64encode(open(f'{D}/rozetler/app-store.svg','rb').read()).decode()
+IC={'cart':'<path d="M8 14h12l8 36h32l8-26H24" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="62" r="5" fill="#fff"/><circle cx="56" cy="62" r="5" fill="#fff"/>'}
+UT='<g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M24 12v20a6 6 0 0 0 12 0V12M30 12v56"/><path d="M54 68V12c-9 6-10 22-10 30h10"/></g>'
 B=3; S=100
 def html(bleed=True):
     b=B if bleed else 0; W=S+2*b; sw=2*B if bleed else 0
@@ -21,10 +23,10 @@ def html(bleed=True):
 .logo{{top:9.2mm;font-weight:700;font-size:6.2mm;letter-spacing:-.04em}}.logo b{{color:#FF5A2D}}
 h1{{top:17.6mm;font-weight:700;font-size:5.5mm;line-height:1.14;letter-spacing:-.03em}}h1 span{{color:#FF5A2D}}
 .sub{{top:31.8mm;font-size:2.4mm;line-height:1.5;color:#e9e2db;font-weight:500}}.sub i{{color:#FF5A2D;font-style:normal;padding:0 .7mm}}
-.soon{{position:absolute;top:40.2mm;left:0;right:0;display:flex;justify-content:center}}
-.soon div{{display:flex;align-items:center;gap:1.6mm;border:.3mm solid #FF5A2D;border-radius:5mm;padding:.6mm 2.8mm .6mm .7mm;font-size:2.25mm;font-weight:600;color:#fff;white-space:nowrap}}
-.soon b{{background:#FF5A2D;color:#171412;border-radius:4mm;padding:.7mm 2mm;font-size:2mm;font-weight:700;letter-spacing:.06em;text-transform:uppercase}}
-.soon i{{color:#FF5A2D;font-style:normal;padding:0 .5mm}}
+.soon{{position:absolute;top:43mm;left:0;right:0;display:flex;justify-content:center;gap:2.4mm}}
+.chip{{position:relative;display:flex;align-items:center;gap:1.5mm;border:.3mm dashed #FF5A2D;border-radius:3.4mm;padding:.8mm 2.6mm .8mm .8mm;font-size:2.3mm;font-weight:600;color:#fff;white-space:nowrap;height:5.6mm}}
+.chip em{{display:flex;align-items:center;justify-content:center;width:4.6mm;height:4.6mm;border-radius:50%;background:#FF5A2D}}.chip em svg{{width:2.9mm;height:2.9mm}}
+.tag{{position:absolute;top:38.9mm;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:2mm}}.tag::before,.tag::after{{content:"";width:12mm;height:.25mm;background:#FF5A2D;opacity:.8}}.tag b{{color:#FF5A2D;font-size:1.9mm;font-weight:700;letter-spacing:.22em;text-transform:uppercase}}
 .badge{{position:absolute;top:51.6mm}}
 .badge img{{height:6.1mm;display:block}}
 .card{{position:absolute;top:59mm;width:24mm;height:24mm;background:#fff;border:.3mm solid #171412;border-radius:2.6mm;padding:1.4mm}}
@@ -41,7 +43,8 @@ h1{{top:17.6mm;font-weight:700;font-size:5.5mm;line-height:1.14;letter-spacing:-
 <div class="t logo">ada<b>'kolay</b></div>
 <h1 class="t">Adanın her şeyi<br><span>tek uygulamada.</span></h1>
 <div class="t sub">Bülten<i>•</i>Topluluk<i>•</i>Tarifeler<br>İlanlar<i>•</i>Yerel hizmetler</div>
-<div class="soon"><div><b>Yakında</b>Online market<i>•</i>Online yemek siparişi</div></div>
+<div class="soon"><div class="chip"><em><svg viewBox="0 0 80 80">{IC['cart']}</svg></em>Online market</div><div class="chip"><em><svg viewBox="0 0 80 80">{UT}</svg></em>Online yemek siparişi</div></div>
+<div class="tag"><b>Yakında</b></div>
 <div class="badge" style="left:25.2mm"><img src="{gp}"></div>
 <div class="badge" style="left:52.6mm;top:51.8mm"><img src="{ap}" style="height:5.8mm"></div>
 <div class="card" style="left:24mm">{qr(PLAY)}</div><div class="card" style="left:52mm">{qr(APPS)}</div>
