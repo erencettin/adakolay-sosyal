@@ -168,6 +168,15 @@ REELS['reel_pos_qr_menu']=[
  ('dark','4 · Güvence',f'İnternet kesilse de {O}satış sürer.{Z}','Günlük otomatik yedek de var:','wifi',['Satış devam eder','Günlük otomatik yedek']),
  ('orange','Ücretsiz dene',f'Kart bilgisi {K}istenmez.{Z}','Ücretsiz demo için DM · adakolay.com','check')]
 NOVOICE|={'reel_pos_qr_menu'}
+REELS['reel_app_seferler_hatirlatici']=[
+ ('dark','Tarifeler',f'Vapura {O}yetişecek misin?{Z}','Seferlere bak, hatırlatıcı kur.','cover'),
+ ('cream','1 · İskeleleri seç',f'Nereden, {O}nereye?{Z}','Kalkış ve varış iskelesini seç.','e1'),
+ ('orange','2 · Seferi gör',f'Sıradaki vapur, {K}kalkışa kaç dk.{Z}','En yakın seferler firmaya göre listelenir.','e2'),
+ ('dark','3 · Hatırlat',f'Ne kadar önce {O}haber verelim?{Z}','5, 10, 15, 30 veya 60 dk önce seç.','e3'),
+ ('dark','4 · Kilit ekranında',f'Kalkıştan önce {O}bildirim gelir.{Z}','','lock'),
+ ('peach','Hepsi tek yerde',f'Telefonuna bak, {O}vapuru kaçırma.{Z}','Hatırlatıcılarım sekmesinde seferlerini görürsün.','bell'),
+ ('orange','Şimdi indir',f'Linke tıkla, {K}indir.{Z}','Google Play ve App Store\'da "adakolay"','check')]
+NOVOICE|={'reel_app_seferler_hatirlatici'}
 SES={
 'reel_app_yayinda':['ada kolay Adalar uygulaması artık Google Play ve App Store\'da.','Adanın restoranları, fırınları ve marketleri kapıya geliyor.','Siparişin her adımı, kilit ekranından canlı takip edilir.','Şehir Hatları ve Mavi Marmara seferleri tek yerde. Kalkışa kalan süre kilit ekranında.','Su, tüp ve ortak sepet de birkaç dokunuşta.','Duyurular, nöbetçi eczane ve ikinci el ilanlar da uygulamada.','Dört adada hizmette. Linke tıklayın, hemen indirin.'],
 'reel_app_adalilar':['Vapur saati, ilan, eczane. Hepsi ayrı yerde mi?','Bülten: duyurular, kesintiler, anketler.','Toplulukta soru sor, fotoğraf ve video paylaş.','Tarifelerde iskeleyi seç, en yakın seferleri gör.','İlanlarda adada al, adada sat. Satıcıya telefonla ulaş.','Nöbetçi eczane, veteriner, berber, usta. Hepsi tek listede.','Linke tıklayın, hemen indirin.'],

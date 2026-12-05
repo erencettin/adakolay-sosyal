@@ -89,3 +89,69 @@ p{{font-size:44px;line-height:1.4;margin-top:36px;opacity:.78;max-width:900px}}
 <div class=mid>{st}{lab}<h1>{t}</h1><p>{body}</p>{its}</div></div></body></html>'''
 
 STYLE={'reel_app_hangi_ada':poster,'reel_pos_sorun_cozum':editorial}
+
+
+# ---------- STIL 3: MOCKUP (gerçek uygulama ekran görüntüleri + yeniden çizilmiş kilit ekranı) ----------
+import base64, os
+_D=os.path.dirname(os.path.abspath(__file__))
+def _b64(n):
+    return 'data:image/png;base64,'+base64.b64encode(open(os.path.join(_D,'ekran',n),'rb').read()).decode()
+SH={'e1':dict(f='e1.png',y0=0,y1=1400,ring=[(50,440,1070,525)]),
+    'e2':dict(f='e2.png',y0=430,y1=2110,ring=[(60,1900,420,190)]),
+    'e3':dict(f='e3.png',y0=1020,y1=2400,ring=[(470,1478,215,115),(50,2205,1070,175)])}
+MP=[('#171412','#fff'),('#F8F5F2','#171412'),('#FF5A2D','#171412'),('#171412','#fff'),('#171412','#fff'),('#FBD5C5','#171412'),('#FF5A2D','#171412')]
+def mock(th,i,n,kick,title,body,icon,items=None):
+    bg,fg=MP[i%len(MP)]
+    ac='#fff' if bg=='#FF5A2D' else '#FF5A2D'
+    t=re.sub(r'<span style="color:#[0-9A-Fa-f]{6}">',f'<span style="color:{ac}">',title)
+    top=f'''<div class=top><div class=logo>ada<b>'kolay</b></div><div class=cnt>{i+1:02d} / {n:02d}</div></div>'''
+    css=BASE+f'''.s{{background:{bg};color:{fg};font-family:'DM Sans',sans-serif}}
+.logo{{font-family:'Poppins';font-weight:700;font-size:48px;letter-spacing:-.04em}}.logo b{{color:{ac}}}
+.top{{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:3}}
+.cnt{{font-family:'Anton';font-size:44px;letter-spacing:.06em}}
+.hd{{position:absolute;left:80px;right:80px;top:290px;z-index:3}}
+.stk{{display:inline-block;background:{ac};color:{bg};font-family:'Archivo Black';font-size:32px;padding:12px 26px;border-radius:12px;margin-bottom:28px}}
+h1{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:112px;line-height:1;letter-spacing:.005em}}
+p{{font-size:42px;line-height:1.3;margin-top:24px;font-weight:500;opacity:.88}}
+.ph{{position:absolute;left:50%;top:730px;transform:translateX(-50%);height:870px;border-radius:56px;overflow:hidden;border:10px solid #171412;box-shadow:0 34px 70px rgba(0,0,0,.35);background:#fff}}
+.ph img{{position:absolute;left:0;display:block}}
+.ring{{position:absolute;border:7px solid #FF5A2D;border-radius:30px;box-shadow:0 0 0 6px rgba(255,90,45,.25)}}
+'''
+    if icon=='lock':
+        css+=''' .lk{position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 105%,rgba(255,90,45,.55),rgba(255,90,45,0) 60%),linear-gradient(180deg,#171412,#241a15)}
+.date{position:absolute;top:760px;left:0;right:0;text-align:center;font-size:48px;font-weight:600;color:rgba(255,255,255,.85)}
+.clk{position:absolute;top:800px;left:0;right:0;text-align:center;font-family:'Inter';font-weight:200;font-size:330px;line-height:1.1;color:rgba(255,255,255,.92);letter-spacing:-.02em}
+.nt{position:absolute;left:70px;right:70px;top:1235px;background:rgba(70,60,55,.78);border:1px solid rgba(255,255,255,.16);border-radius:58px;padding:36px 40px;display:flex;gap:34px;color:#fff;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.ai{width:148px;height:148px;flex:none;border-radius:36px;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-weight:700;font-size:30px;letter-spacing:-.04em;color:#171412}
+.ai b{color:#FF5A2D}
+.nb{flex:1}.nh{display:flex;justify-content:space-between;gap:20px;font-weight:700;font-size:42px;line-height:1.2}.nh span{font-weight:500;font-size:34px;color:rgba(255,255,255,.6);white-space:nowrap}
+.nx{font-size:40px;line-height:1.3;margin-top:8px;color:rgba(255,255,255,.88)}
+.bt{position:absolute;top:1620px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.14)}
+'''
+        body_html=f'''<div class=lk></div><div class=date>5 Ara Cmt</div><div class=clk>22:45</div>
+<div class=nt><div class=ai>ada<b>'kolay</b></div><div class=nb><div class=nh><div>Seferiniz 15 dk sonra kalkıyor</div><span>şimdi</span></div><div class=nx>Mavi Marmara · Bostancı → Kınalıada · 23:00 kalkış. İyi yolculuklar!</div></div></div>'''
+        return f'''<html><head><style>{css}</style></head><body><div class=s>{body_html}{top}<div class=hd><div class=stk>{kick}</div><h1>{t}</h1></div></div></body></html>'''
+    ph=''
+    if icon in SH:
+        c=SH[icon]; H=850; W=1170*H/(c['y1']-c['y0']); sc=W/1170
+        rings=''.join(f'<div class=ring style="left:{x*sc-6:.0f}px;top:{(y-c["y0"])*sc-6:.0f}px;width:{w*sc+12:.0f}px;height:{h*sc+12:.0f}px"></div>' for x,y,w,h in c['ring'])
+        ph=f'<div class=ph style="width:{W:.0f}px"><img src="{_b64(c["f"])}" style="width:{W:.0f}px;top:{-c["y0"]*sc:.0f}px">{rings}</div>'
+    k=f'<div class=stk>{kick}</div>' if kick else ''
+    vis=''
+    if icon=='cover':
+        vis='''<div style="position:absolute;left:100px;right:100px;top:850px;background:#fff;color:#171412;border-radius:56px;padding:56px 60px;box-shadow:0 34px 70px rgba(0,0,0,.4)">
+<div style="font-size:44px;color:#6b625b;font-weight:500">Sıradaki vapur</div>
+<div style="display:flex;align-items:center;gap:30px;margin-top:6px"><div style="font-family:'Poppins';font-weight:700;font-size:176px;letter-spacing:-.04em;line-height:1.1">23:00</div><div style="background:#FBD5C5;color:#FF5A2D;font-weight:700;font-size:60px;padding:14px 36px;border-radius:99px;white-space:nowrap">20 dk</div></div>
+<div style="font-weight:700;font-size:62px;margin-top:10px">Mavi Marmara</div>
+<div style="font-size:46px;color:#6b625b;margin-top:16px">Bostancı → Kınalıada · ~23:25</div>
+<div style="margin-top:44px;display:inline-flex;align-items:center;gap:20px;border:4px solid #171412;border-radius:99px;padding:22px 48px;font-weight:700;font-size:54px"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>Hatırlat</div></div>'''
+    if icon=='bell':
+        vis='''<div style="position:absolute;left:50%;top:880px;transform:translateX(-50%);width:420px;height:420px;border-radius:50%;background:#FF5A2D;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 36px rgba(255,90,45,.22),0 0 0 84px rgba(255,90,45,.12)"><svg width="220" height="220" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+<div style="position:absolute;left:50%;top:1430px;transform:translateX(-50%);background:#171412;color:#fff;font-weight:700;font-size:54px;padding:22px 54px;border-radius:99px;white-space:nowrap">Hatırlatıcılarım</div>'''
+    if icon=='check':
+        gp='data:image/png;base64,'+base64.b64encode(open(os.path.join(_D,'rozetler','google-play.png'),'rb').read()).decode()
+        ap='data:image/svg+xml;base64,'+base64.b64encode(open(os.path.join(_D,'rozetler','app-store.svg'),'rb').read()).decode()
+        vis=f'''<div style="position:absolute;left:80px;right:80px;top:880px;background:#171412;border-radius:44px;padding:44px 40px;display:flex;flex-direction:column;align-items:center;gap:34px;box-shadow:0 26px 60px rgba(0,0,0,.3)"><div style="color:#fff;font-weight:700;font-size:54px">Linke tıkla, indir.</div><div style="display:flex;gap:30px;align-items:center"><img src="{gp}" style="height:128px"><img src="{ap}" style="height:120px"></div></div>'''
+    return f'''<html><head><style>{css}</style></head><body><div class=s>{top}<div class=hd>{k}<h1>{t}</h1><p>{body}</p></div>{ph}{vis}</div></body></html>'''
+
+STYLE['reel_app_seferler_hatirlatici']=mock
