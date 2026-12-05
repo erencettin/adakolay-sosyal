@@ -23,10 +23,10 @@ def html(bleed=True):
 .logo{{top:9.2mm;font-weight:700;font-size:6.2mm;letter-spacing:-.04em}}.logo b{{color:#FF5A2D}}
 h1{{top:17.6mm;font-weight:700;font-size:5.5mm;line-height:1.14;letter-spacing:-.03em}}h1 span{{color:#FF5A2D}}
 .sub{{top:31.8mm;font-size:2.4mm;line-height:1.5;color:#e9e2db;font-weight:500}}.sub i{{color:#FF5A2D;font-style:normal;padding:0 .7mm}}
-.soon{{position:absolute;top:43mm;left:0;right:0;display:flex;justify-content:center;gap:2.4mm}}
-.chip{{position:relative;display:flex;align-items:center;gap:1.5mm;border:.3mm dashed #FF5A2D;border-radius:3.4mm;padding:.8mm 2.6mm .8mm .8mm;font-size:2.3mm;font-weight:600;color:#fff;white-space:nowrap;height:5.6mm}}
-.chip em{{display:flex;align-items:center;justify-content:center;width:4.6mm;height:4.6mm;border-radius:50%;background:#FF5A2D}}.chip em svg{{width:2.9mm;height:2.9mm}}
-.tag{{position:absolute;top:38.9mm;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:2mm}}.tag::before,.tag::after{{content:"";width:12mm;height:.25mm;background:#FF5A2D;opacity:.8}}.tag b{{color:#FF5A2D;font-size:1.9mm;font-weight:700;letter-spacing:.22em;text-transform:uppercase}}
+.soon{{position:absolute;top:40.8mm;left:0;right:0;display:flex;justify-content:center;gap:2.6mm}}
+.chip{{display:flex;align-items:center;gap:1.8mm;border:.3mm dashed #FF5A2D;border-radius:3.2mm;padding:0 3mm 0 1.2mm;height:8.4mm;color:#fff;white-space:nowrap;background:rgba(255,90,45,.08)}}
+.chip em{{display:flex;align-items:center;justify-content:center;width:6mm;height:6mm;border-radius:50%;background:#FF5A2D}}.chip em svg{{width:3.6mm;height:3.6mm}}
+.chip span{{display:flex;flex-direction:column;line-height:1.2}}.chip strong{{font-size:2.55mm;font-weight:700;letter-spacing:-.01em}}.chip small{{font-size:1.65mm;font-weight:700;letter-spacing:.2em;color:#FF5A2D;text-transform:uppercase}}
 .badge{{position:absolute;top:51.6mm}}
 .badge img{{height:6.1mm;display:block}}
 .card{{position:absolute;top:59mm;width:24mm;height:24mm;background:#fff;border:.3mm solid #171412;border-radius:2.6mm;padding:1.4mm}}
@@ -43,8 +43,7 @@ h1{{top:17.6mm;font-weight:700;font-size:5.5mm;line-height:1.14;letter-spacing:-
 <div class="t logo">ada<b>'kolay</b></div>
 <h1 class="t">Adanın her şeyi<br><span>tek uygulamada.</span></h1>
 <div class="t sub">Bülten<i>•</i>Topluluk<i>•</i>Tarifeler<br>İlanlar<i>•</i>Yerel hizmetler</div>
-<div class="soon"><div class="chip"><em><svg viewBox="0 0 80 80">{IC['cart']}</svg></em>Online market</div><div class="chip"><em><svg viewBox="0 0 80 80">{UT}</svg></em>Online yemek siparişi</div></div>
-<div class="tag"><b>Yakında</b></div>
+<div class="soon"><div class="chip"><em><svg viewBox="0 0 80 80">{IC['cart']}</svg></em><span><strong>Market siparişi</strong><small>Yakında</small></span></div><div class="chip"><em><svg viewBox="0 0 80 80">{UT}</svg></em><span><strong>Yemek siparişi</strong><small>Yakında</small></span></div></div>
 <div class="badge" style="left:25.2mm"><img src="{gp}"></div>
 <div class="badge" style="left:52.6mm;top:51.8mm"><img src="{ap}" style="height:5.8mm"></div>
 <div class="card" style="left:24mm">{qr(PLAY)}</div><div class="card" style="left:52mm">{qr(APPS)}</div>
