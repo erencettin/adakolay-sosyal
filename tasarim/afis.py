@@ -13,7 +13,7 @@ IC=ast.literal_eval(re.search(r"\nIC=(\{.*?\n\})\n",src,re.S).group(1))
 def icon(k,bg,inner=None):
     return f'<div class="ic" style="background:{bg}"><svg viewBox="0 0 80 80">{inner or IC[k]}</svg></div>'
 B=3; W,H=297,420
-ORG,DK,CR,PE='#FF5A2D','#171412','#F8F5F2','#FBD5C5'
+ORG,DK,CR,PE='#FF5A2D','#171412','#FFF8F2','#FFD6C2'
 def card(kind,ic,title,tag,items):
     th={'dk':(DK,'#fff',ORG,'#e9e2db',ORG),'cr':('#fff',DK,ORG,'#5a504a',ORG),'or':(ORG,DK,DK,DK,'#fff'),'pe':(PE,DK,ORG,'#5a504a',ORG)}[kind]
     bg,fg,tile,soft,chk=th
@@ -37,18 +37,21 @@ def html(bleed=True):
         import math
         pts=[(x, y+amp*math.sin((x/297)*2*math.pi*1.6+ph)+amp*.45*math.sin((x/297)*2*math.pi*3.1+ph*2)) for x in range(-3,301,4)]
         return ' '.join(f'{x},{yy:.2f}' for x,yy in pts)
-    h1=hills(122,5,0.4); h2=hills(131,5,1.6); h3=hills(139,4,2.7); bt=hills(344,4,0.9)
+    h1=hills(122,5,0.4); h2=hills(131,5,1.6); h3=hills(139,4,2.7); bt=hills(347,4,0.9)
     return f'''<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>
 @page{{size:{PW}mm {PH}mm;margin:0}}
-*{{box-sizing:border-box;margin:0;padding:0}}html,body{{width:{PW}mm;height:{PH}mm;overflow:hidden;background:{CR}}}
+*{{box-sizing:border-box;margin:0;padding:0}}html,body{{width:{PW}mm;height:{PH}mm;overflow:hidden;background:#FFF8F2}}
 .pg{{position:absolute;left:0;top:0;width:{PW}mm;height:{PH}mm;font-family:'Poppins',sans-serif}}
 .bg{{position:absolute;left:0;top:0;width:{PW}mm;height:{PH}mm}}
 .c{{position:absolute;left:{b}mm;top:{b}mm;width:{W}mm;height:{H}mm}}
 .abs{{position:absolute}}
-.logo{{left:14mm;top:11mm;font-weight:700;font-size:12mm;letter-spacing:-.04em;color:#fff}}.logo b{{color:{ORG}}}
-.tag{{left:14mm;top:30mm;background:{ORG};color:{DK};font-weight:700;font-size:4mm;padding:1.4mm 4.5mm;border-radius:5mm;letter-spacing:.04em}}
-h1{{left:14mm;top:38mm;font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:27mm;line-height:1.1;color:#fff;letter-spacing:.005em}}h1 span{{color:{ORG}}}
-.lead{{left:14mm;top:99mm;width:190mm;font-family:'DM Sans';font-weight:500;font-size:4.9mm;line-height:1.35;color:#e9e2db}}
+.appic{{position:absolute;left:229mm;top:39mm;width:46mm;height:46mm;border-radius:10.5mm;background:#fff;box-shadow:0 2.2mm 0 rgba(23,20,18,.22);display:flex;align-items:center;justify-content:center}}
+.appic span{{font-weight:700;font-size:7.4mm;letter-spacing:-.045em;color:{DK}}}.appic b{{color:{ORG}}}
+.bub{{position:absolute;width:16mm;height:16mm;border-radius:50%;background:{DK};box-shadow:0 1.2mm 0 rgba(23,20,18,.25);display:flex;align-items:center;justify-content:center}}.bub svg{{width:9.6mm;height:9.6mm}}
+.logo{{left:14mm;top:11mm;font-weight:700;font-size:12mm;letter-spacing:-.04em;color:#fff}}.logo b{{color:{DK}}}
+.tag{{left:14mm;top:30mm;background:{DK};color:#fff;font-weight:700;font-size:4mm;padding:1.4mm 4.5mm;border-radius:5mm;letter-spacing:.04em}}
+h1{{left:14mm;top:38mm;font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:27mm;line-height:1.1;color:#fff;letter-spacing:.005em}}h1 span{{color:{DK}}}
+.lead{{left:14mm;top:99mm;width:190mm;font-family:'DM Sans';font-weight:500;font-size:4.9mm;line-height:1.35;color:#fff}}
 h2{{left:14mm;top:149mm;font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:11.5mm;color:{DK};letter-spacing:.01em}}h2 span{{color:{ORG}}}
 .h2s{{left:14mm;top:165mm;font-family:'DM Sans';font-size:4.4mm;color:#5a504a;font-weight:500}}
 .grid{{position:absolute;left:14mm;top:175.5mm;width:269mm;display:grid;grid-template-columns:1fr 1fr;gap:5mm}}
@@ -65,24 +68,27 @@ li i{{width:4.4mm;height:4.4mm;border-radius:50%;font-style:normal;font-size:2.8
 .srow{{display:flex;gap:4mm;align-items:center;margin-top:3.4mm}}.srow:first-of-type{{margin-top:7mm}}
 .srow .ic{{width:15mm;height:15mm;border-radius:4.4mm}}.srow .ic svg{{width:10mm;height:10mm}}
 .soon p{{color:#5a504a}}
-.cta{{left:14mm;top:356mm;color:#fff}}
-.cta h4{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:15mm;line-height:1.1;letter-spacing:.005em}}.cta h4 span{{color:{ORG}}}
-.cta p{{font-family:'DM Sans';font-size:4.8mm;font-weight:500;color:#e9e2db;margin-top:3mm;width:130mm;line-height:1.4}}
-.qb{{position:absolute;top:352mm;width:40mm}}
+.cta{{left:14mm;top:357.5mm;color:#fff}}
+.cta h4{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:15mm;line-height:1.1;letter-spacing:.005em}}.cta h4 span{{color:{DK}}}
+.cta p{{font-family:'DM Sans';font-size:4.8mm;font-weight:500;color:#fff;margin-top:3mm;width:130mm;line-height:1.4}}
+.qb{{position:absolute;top:353.5mm;width:40mm}}
 .qb img{{height:10mm;display:block;margin:0 auto 3mm}}
 .qc{{width:40mm;height:40mm;background:#fff;border-radius:4mm;padding:2.4mm;border:.4mm solid #fff}}.qc svg{{display:block;width:100%;height:100%}}
-.qb small{{display:block;text-align:center;color:#e9e2db;font-family:'DM Sans';font-size:3.4mm;font-weight:600;margin-top:2.4mm}}
+.qb small{{display:block;text-align:center;color:#fff;font-family:'DM Sans';font-size:3.4mm;font-weight:600;margin-top:2.4mm}}
 </style></head><body><div class="pg">
-<svg class="bg" viewBox="{-b} {-b} {PW} {PH}" xmlns="http://www.w3.org/2000/svg">
-<rect x="{-b}" y="{-b}" width="{PW}" height="{PH}" fill="{CR}"/>
-<polygon points="{-b},{-b} {h3} 301,{-b}" fill="{PE}"/>
-<polygon points="{-b},{-b} {h2} 301,{-b}" fill="{ORG}"/>
-<polygon points="{-b},{-b} {h1} 301,{-b}" fill="{DK}"/>
-<circle cx="246" cy="58" r="23" fill="{ORG}"/><circle cx="246" cy="58" r="30" fill="none" stroke="{ORG}" stroke-width=".5" opacity=".6"/><circle cx="246" cy="58" r="38" fill="none" stroke="{ORG}" stroke-width=".4" opacity=".35"/>
-<polygon points="{-b},{PH} {bt} 301,{PH}" fill="{DK}" transform="translate(0 0)"/>
-<polygon points="{-b},{PH-b*0} {hills(345.5,4,0.9)} 301,{PH}" fill="none"/>
+<svg class="bg" viewBox="{-b} {-b} {PW} {PH}" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B3B"/><stop offset="1" stop-color="#FF4A1C"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B3B"/><stop offset="1" stop-color="#FF4A1C"/></linearGradient></defs>
+<rect x="{-b}" y="{-b}" width="{PW}" height="{PH}" fill="#FFF8F2"/>
+<polygon points="{-b},{-b} {h3} 301,{-b}" fill="#FFC9AE"/>
+<polygon points="{-b},{-b} {h2} 301,{-b}" fill="#FF8A5C"/>
+<polygon points="{-b},{-b} {h1} 301,{-b}" fill="url(#g1)"/>
+<circle cx="252" cy="62" r="44.5" fill="#fff" opacity=".10"/><circle cx="252" cy="62" r="38" fill="none" stroke="#fff" stroke-width=".5" opacity=".55"/><circle cx="252" cy="62" r="44.5" fill="none" stroke="#fff" stroke-width=".4" opacity=".3"/>
+<polygon points="{-b},{PH} {hills(340,4,2.0)} 301,{PH}" fill="#FFC9AE"/>
+<polygon points="{-b},{PH} {bt} 301,{PH}" fill="url(#g2)"/>
 </svg>
 <div class="c">
+<div class="appic"><span>ada<b>'kolay</b></span></div><div class="bub" style="left:251.9mm;top:16.8mm"><svg viewBox="0 0 80 80">{IC["mega"]}</svg></div><div class="bub" style="left:279.2mm;top:39.8mm"><svg viewBox="0 0 80 80">{IC["chat"]}</svg></div><div class="bub" style="left:274.7mm;top:76.3mm"><svg viewBox="0 0 80 80">{IC["ferry"]}</svg></div><div class="bub" style="left:240.0mm;top:91.8mm"><svg viewBox="0 0 80 80">{IC["tag"]}</svg></div><div class="bub" style="left:209.3mm;top:69.5mm"><svg viewBox="0 0 80 80">{IC["cross"]}</svg></div>
 <div class="abs logo">ada<b>'kolay</b></div>
 <div class="abs tag">DÖRT ADANIN UYGULAMASI</div>
 <h1 class="abs">Adanın her şeyi<br><span>tek uygulamada.</span></h1>
