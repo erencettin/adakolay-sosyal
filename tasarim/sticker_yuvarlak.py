@@ -1,0 +1,64 @@
+# ada'kolay uygulaması tanıtım stickeri: YUVARLAK, çap 100 mm, 3 mm taşma payı (baskı sayfası 106 mm).
+# Çıktı: ../sticker/adakolay-sticker-yuvarlak-baski.pdf, -kesim-cizgisi.pdf, -onizleme.png
+import asyncio, base64, os, segno
+from playwright.async_api import async_playwright
+D=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(D,'..','sticker'); os.makedirs(OUT,exist_ok=True)
+PLAY='https://play.google.com/store/apps/details?id=com.adakolay.adakolay'
+APPS='https://apps.apple.com/tr/app/adakolay/id6807188880?l=tr'
+def qr(u): return segno.make(u,error='m',micro=False).svg_inline(dark='#171412',light='#ffffff',border=0,scale=1,omitsize=True)
+gp='data:image/png;base64,'+base64.b64encode(open(f'{D}/rozetler/google-play.png','rb').read()).decode()
+ap='data:image/svg+xml;base64,'+base64.b64encode(open(f'{D}/rozetler/app-store.svg','rb').read()).decode()
+B=3; S=100
+def html(bleed=True):
+    b=B if bleed else 0; W=S+2*b; sw=2*B if bleed else 0
+    return f'''<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>
+@page{{size:{W}mm {W}mm;margin:0}}
+*{{box-sizing:border-box;margin:0;padding:0}}html,body{{width:{W}mm;height:{W}mm;background:transparent;overflow:hidden}}
+.art{{position:absolute;left:0;top:0;width:{W}mm;height:{W}mm;font-family:'Poppins',sans-serif;color:#fff}}
+.bg{{position:absolute;left:0;top:0;width:{W}mm;height:{W}mm}}
+.c{{position:absolute;left:{b}mm;top:{b}mm;width:{S}mm;height:{S}mm}}
+.t{{position:absolute;left:0;right:0;text-align:center}}
+.logo{{top:9.2mm;font-weight:700;font-size:6.2mm;letter-spacing:-.04em}}.logo b{{color:#FF5A2D}}
+h1{{top:17.6mm;font-weight:700;font-size:5.5mm;line-height:1.14;letter-spacing:-.03em}}h1 span{{color:#FF5A2D}}
+.sub{{top:31.8mm;font-size:2.4mm;line-height:1.5;color:#e9e2db;font-weight:500}}.sub i{{color:#FF5A2D;font-style:normal;padding:0 .7mm}}
+.soon{{position:absolute;top:40.2mm;left:0;right:0;display:flex;justify-content:center}}
+.soon div{{display:flex;align-items:center;gap:1.6mm;border:.3mm solid #FF5A2D;border-radius:5mm;padding:.6mm 2.8mm .6mm .7mm;font-size:2.25mm;font-weight:600;color:#fff;white-space:nowrap}}
+.soon b{{background:#FF5A2D;color:#171412;border-radius:4mm;padding:.7mm 2mm;font-size:2mm;font-weight:700;letter-spacing:.06em;text-transform:uppercase}}
+.soon i{{color:#FF5A2D;font-style:normal;padding:0 .5mm}}
+.badge{{position:absolute;top:51.6mm}}
+.badge img{{height:6.1mm;display:block}}
+.card{{position:absolute;top:59mm;width:24mm;height:24mm;background:#fff;border:.3mm solid #171412;border-radius:2.6mm;padding:1.4mm}}
+.card svg{{display:block;width:100%;height:100%}}
+.cap{{top:85.2mm;font-size:2.55mm;font-weight:700;color:#171412;letter-spacing:-.01em}}.cap b{{color:#FF5A2D}}
+</style></head><body><div class="art">
+<svg class="bg" viewBox="{-b} {-b} {W} {W}" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="k"><circle cx="50" cy="50" r="50"/></clipPath><clipPath id="k2"><circle cx="50" cy="50" r="45.4"/></clipPath></defs>
+<circle cx="50" cy="50" r="50" fill="#171412" stroke="#171412" stroke-width="{sw}"/>
+<g clip-path="url(#k2)"><path d="M0 47 C14 36 28 34 40 41 C52 48 68 32 100 40 L100 60 L0 60Z" fill="#2c221c"/>
+<path d="M0 52 C16 44 32 45 46 50 C60 55 76 44 100 48 L100 62 L0 62Z" fill="#241b16"/>
+<rect x="0" y="49.6" width="100" height="60" rx="0" fill="#F8F5F2"/></g>
+<circle cx="50" cy="50" r="47.6" fill="none" stroke="#FF5A2D" stroke-width=".45" opacity=".95"/></svg>
+<div class="c">
+<div class="t logo">ada<b>'kolay</b></div>
+<h1 class="t">Adanın her şeyi<br><span>tek uygulamada.</span></h1>
+<div class="t sub">Bülten<i>•</i>Topluluk<i>•</i>Tarifeler<br>İlanlar<i>•</i>Yerel hizmetler</div>
+<div class="soon"><div><b>Yakında</b>Online market<i>•</i>Online yemek siparişi</div></div>
+<div class="badge" style="left:25.2mm"><img src="{gp}"></div>
+<div class="badge" style="left:52.6mm;top:51.8mm"><img src="{ap}" style="height:5.8mm"></div>
+<div class="card" style="left:24mm">{qr(PLAY)}</div><div class="card" style="left:52mm">{qr(APPS)}</div>
+<div class="t cap">Kamerayı okut, <b>hemen indir.</b></div>
+</div></div></body></html>'''
+def cut():
+    return f'''<!doctype html><html><head><meta charset="utf-8"><style>@page{{size:{S}mm {S}mm;margin:0}}html,body{{margin:0;width:{S}mm;height:{S-.1}mm;overflow:hidden}}svg{{display:block}}</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="{S}mm" height="{S}mm" viewBox="0 0 {S} {S}"><circle cx="50" cy="50" r="49.9" fill="none" stroke="#FF00FF" stroke-width=".25"/></svg></body></html>'''
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(); pg=await b.new_page()
+        await pg.set_content(html(True)); await pg.wait_for_timeout(500)
+        await pg.pdf(path=f'{OUT}/adakolay-sticker-yuvarlak-baski.pdf',width=f'{S+2*B}mm',height=f'{S+2*B}mm',print_background=True)
+        await pg.set_content(cut()); await pg.pdf(path=f'{OUT}/adakolay-sticker-yuvarlak-kesim-cizgisi.pdf',width=f'{S}mm',height=f'{S}mm',print_background=True)
+        px=lambda mm:round(mm/25.4*96)
+        pv=await b.new_page(viewport={'width':px(S),'height':px(S)},device_scale_factor=6.25)
+        await pv.set_content(html(False)); await pv.wait_for_timeout(500)
+        await pv.screenshot(path=f'{OUT}/adakolay-sticker-yuvarlak-onizleme.png',omit_background=True)
+        await b.close()
+asyncio.run(main())
