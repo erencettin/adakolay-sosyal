@@ -18,13 +18,13 @@ def poster(th,i,n,kick,title,body,icon,items=None):
 .logo{font-family:'Poppins';font-weight:700;font-size:48px;letter-spacing:-.04em}.logo b{color:#FF5A2D}
 .top{display:flex;justify-content:space-between;align-items:center}.cnt{font-family:'Anton';font-size:44px;letter-spacing:.06em}
 .mid{flex:1;display:flex;flex-direction:column;justify-content:center}
-.q{font-family:'Anton';text-transform:uppercase;font-size:150px;line-height:.98;margin-bottom:56px}
+.q{font-family:'Anton';text-transform:uppercase;font-size:150px;line-height:1.08;margin-bottom:56px}
 .isl{display:flex;justify-content:space-between;align-items:center;font-family:'Anton';text-transform:uppercase;font-size:104px;line-height:1;padding:26px 4px;border-top:2px solid rgba(255,255,255,.28);color:#fff}
 .isl b{font-family:'Anton';font-weight:400;font-size:84px}
 .isl.big{background:#FF5A2D;color:#171412;border-top:none;border-radius:26px;padding:30px 40px;margin-top:14px}
 p{font-size:44px;line-height:1.35;margin-top:48px;font-weight:500;opacity:.85}
 """
-        return f'''<html><head><style>{css0}</style></head><body><div class=s>
+        return f'''<html lang="tr"><head><style>{css0}</style></head><body><div class=s>
 <div class=top><div class=logo>ada<b>'kolay</b></div><div class=cnt>{i+1:02d} / {n:02d}</div></div>
 <div class=mid><div class=q>{kick}</div>{rows}<p>{body}</p></div></div></body></html>'''
     bg,fg,ac=PAL[i%len(PAL)]
@@ -40,8 +40,8 @@ p{font-size:44px;line-height:1.35;margin-top:48px;font-weight:500;opacity:.85}
 .ghost{{position:absolute;right:-30px;top:60px;font-family:'Anton';font-size:900px;line-height:1;color:transparent;-webkit-text-stroke:5px {fg};opacity:.16;z-index:0}}
 .mid{{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}}
 .stk{{align-self:flex-start;background:{ac};color:{bg};font-family:'Archivo Black';font-size:34px;padding:14px 30px;border-radius:12px;margin-bottom:40px;}}
-h1{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:160px;line-height:.98;letter-spacing:.005em}}
-.sm h1{{font-size:128px}}
+h1{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:160px;line-height:1.1;letter-spacing:.005em}}
+.sm h1{{font-size:128px;line-height:1.1}}
 p{{font-size:46px;line-height:1.35;margin-top:36px;font-weight:500;max-width:880px}}
 .card{{display:flex;gap:30px;align-items:center;border-top:3px solid {fg};padding:26px 0;font-family:'DM Sans';font-weight:700;font-size:50px;letter-spacing:-.01em}}
 .card:last-of-type{{border-bottom:3px solid {fg}}}
@@ -54,7 +54,7 @@ p{{font-size:46px;line-height:1.35;margin-top:36px;font-weight:500;max-width:880
     _unused=f'<div class=badge><svg width="130" height="130" viewBox="0 0 80 80" style="filter:{inv}">{IC[icon]}</svg></div>' if icon and not items else ''
     its='<div class=lst>'+''.join(f'<div class=card><i>{j+1}</i><span>{x}</span></div>' for j,x in enumerate(items))+'</div>' if items else ''
     k=f'<div class=stk>{kick}</div>' if kick else ''
-    return f'''<html><head><style>{css}</style></head><body><div class=s>
+    return f'''<html lang="tr"><head><style>{css}</style></head><body><div class=s>
 <div class=ghost>{i+1}</div>
 <div class=top><div class=logo>ada<b>'kolay</b></div><div class=cnt>{i+1:02d} / {n:02d}</div></div>
 <div class="mid{' sm' if items else ''}">{ic}{k}<h1>{t}</h1><p>{body}</p>{its}</div></div></body></html>'''
@@ -84,7 +84,7 @@ p{{font-size:44px;line-height:1.4;margin-top:36px;opacity:.78;max-width:900px}}
     mark='<div class=q>?</div>' if intro else ''
     lab=f'<div class=lab>{kick}</div>' if kick and not intro else ''
     st=f'<div class=stamp>{kick}</div>' if intro and kick else ''
-    return f'''<html><head><style>{css}</style></head><body><div class=s>{mark}
+    return f'''<html lang="tr"><head><style>{css}</style></head><body><div class=s>{mark}
 <div class=mast><div class=logo>ada<b>'kolay</b></div><div class=no>Sayfa {i+1} / {n}</div></div>
 <div class=mid>{st}{lab}<h1>{t}</h1><p>{body}</p>{its}</div></div></body></html>'''
 
@@ -113,7 +113,7 @@ def mock(th,i,n,kick,title,body,icon,items=None):
 .glow{{position:absolute;left:50%;top:1150px;width:1300px;height:1300px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,{ac} 0%,transparent 62%);opacity:{.16 if bg!='#FF5A2D' else .0};z-index:0}}
 .hd{{position:absolute;left:80px;right:80px;top:290px;z-index:3}}
 .stk{{display:inline-block;background:{ac};color:{bg};font-family:'Archivo Black';font-size:32px;padding:12px 26px;border-radius:12px;margin-bottom:28px}}
-h1{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:108px;line-height:1.02;letter-spacing:.01em}}
+h1{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:108px;line-height:1.12;letter-spacing:.01em}}
 p{{font-size:40px;line-height:1.35;margin-top:22px;font-weight:500;opacity:.82}}
 .ph{{position:absolute;left:50%;top:730px;transform:translateX(-50%);height:870px;border-radius:52px;overflow:hidden;border:2px solid rgba(23,20,18,.18);box-shadow:0 0 0 12px rgba(23,20,18,.92),0 40px 80px rgba(0,0,0,.38);background:#fff;z-index:2}}
 .ph img{{position:absolute;left:0;display:block}}
@@ -136,7 +136,7 @@ p{{font-size:40px;line-height:1.35;margin-top:22px;font-weight:500;opacity:.82}}
         body_html=f'''<div class=lk></div><svg class=lkic width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div class=date>5 Ara Cmt</div><div class=clk>22:45</div>
 <div class=st2></div><div class=nt><div class=ai>ada<b>'kolay</b></div><div class=nb><div class=nh><div>Seferiniz 15 dk sonra kalkıyor</div><span>şimdi</span></div><div class=nx>Mavi Marmara · Bostancı → Kınalıada · 23:00 kalkış. İyi yolculuklar!</div></div></div>
 <div class=bt style="left:90px"><svg width="56" height="56" viewBox="0 0 24 24" fill="#fff"><path d="M8 2h8l-1.5 6h-5zM9.5 9h5v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1zM10.5 13h3v8h-3z"/></svg></div><div class=bt style="right:90px"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></div><div class=hi></div>'''
-        return f'''<html><head><style>{css}</style></head><body><div class=s>{body_html}{top}<div class=hd><div class=stk>{kick}</div><h1>{t}</h1></div></div></body></html>'''
+        return f'''<html lang="tr"><head><style>{css}</style></head><body><div class=s>{body_html}{top}<div class=hd><div class=stk>{kick}</div><h1>{t}</h1></div></div></body></html>'''
     ph=''
     if icon in SH:
         c=SH[icon]; H=850; W=1170*H/(c['y1']-c['y0']); sc=W/1170
@@ -158,6 +158,6 @@ p{{font-size:40px;line-height:1.35;margin-top:22px;font-weight:500;opacity:.82}}
         gp='data:image/png;base64,'+base64.b64encode(open(os.path.join(_D,'rozetler','google-play.png'),'rb').read()).decode()
         ap='data:image/svg+xml;base64,'+base64.b64encode(open(os.path.join(_D,'rozetler','app-store.svg'),'rb').read()).decode()
         vis=f'''<div style="position:absolute;left:80px;right:80px;top:880px;background:#171412;border-radius:44px;padding:44px 40px;display:flex;flex-direction:column;align-items:center;gap:34px;box-shadow:0 26px 60px rgba(0,0,0,.3)"><div style="color:#fff;font-weight:700;font-size:54px">Linke tıkla, indir.</div><div style="display:flex;gap:30px;align-items:center"><img src="{gp}" style="height:128px"><img src="{ap}" style="height:120px"></div></div>'''
-    return f'''<html><head><style>{css}</style></head><body><div class=s><div class=glow></div>{top}<div class=hd>{k}<h1>{t}</h1><p>{body}</p></div>{ph}{vis}</div></body></html>'''
+    return f'''<html lang="tr"><head><style>{css}</style></head><body><div class=s><div class=glow></div>{top}<div class=hd>{k}<h1>{t}</h1><p>{body}</p></div>{ph}{vis}</div></body></html>'''
 
 STYLE['reel_app_seferler_hatirlatici']=mock
