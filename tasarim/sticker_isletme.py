@@ -3,6 +3,7 @@
 import asyncio, os
 from playwright.async_api import async_playwright
 D=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(D,'..','sticker'); os.makedirs(OUT,exist_ok=True)
+LOGO=open(os.path.join(D,'logo_beyaz.svgpath')).read().split('\n',1)[1]
 B=3; S=100; ORG,DK='#FF5A2D','#171412'
 def html(bleed=True):
     b=B if bleed else 0; W=S+2*b; sw=2*B if bleed else 0
@@ -11,18 +12,13 @@ def html(bleed=True):
 svg{{display:block;font-family:'Poppins',sans-serif}}</style></head><body>
 <svg width="{W}mm" height="{W}mm" viewBox="{-b} {-b} {W} {W}" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6A38"/><stop offset="1" stop-color="#FF4A1A"/></linearGradient>
-<path id="ta" d="M 8 50 A 42 42 0 0 1 92 50"/><path id="ba" d="M 5.4 50 A 44.6 44.6 0 0 0 94.6 50"/></defs>
+</defs>
 <circle cx="50" cy="50" r="50" fill="url(#g)" stroke="#FF5A2D" stroke-width="{sw}"/>
 <circle cx="50" cy="50" r="47.6" fill="none" stroke="#fff" stroke-width=".5" opacity=".85"/>
-<circle cx="50" cy="50" r="36.5" fill="none" stroke="#fff" stroke-width=".3" opacity=".45"/>
-<text font-weight="700" font-size="2.7" fill="{DK}" letter-spacing=".5" text-anchor="middle"><textPath href="#ta" startOffset="50%">• ADADA HAYAT ARTIK KOLAY •</textPath></text>
-<text x="50" y="22.2" text-anchor="middle" font-weight="800" font-size="5.6" fill="#fff" letter-spacing=".5">BU İŞLETME</text>
-<rect x="30" y="28.6" width="40" height="40" rx="9.4" fill="{DK}" opacity=".22"/>
-<rect x="30" y="27" width="40" height="40" rx="9.4" fill="#fff"/>
-<text x="50" y="49.6" text-anchor="middle" font-weight="700" font-size="7.3" letter-spacing="-.35" fill="{DK}">ada<tspan fill="{ORG}">'kolay</tspan></text>
-<rect x="31.5" y="71" width="37" height="6.4" rx="3.2" fill="{DK}"/>
-<text x="50" y="75.3" text-anchor="middle" font-weight="600" font-size="2.55" fill="#fff" letter-spacing=".15">Google Play  •  App Store</text>
-<text font-weight="700" font-size="3.1" fill="#fff" letter-spacing=".45" text-anchor="middle" dy="-.3"><textPath href="#ba" startOffset="50%">UYGULAMASINI KULLANIYOR</textPath></text>
+<g transform="translate(19 39.5) scale({62/2608:.6f})" fill="#fff"><path fill-rule="evenodd" d="{LOGO}"/></g>
+<text x="50" y="33" text-anchor="middle" font-weight="800" font-size="7" fill="{DK}" letter-spacing=".5">BU İŞLETME</text>
+<text x="50" y="67.4" text-anchor="middle" font-weight="800" font-size="6" fill="{DK}" letter-spacing=".3">UYGULAMASINI</text>
+<text x="50" y="74.6" text-anchor="middle" font-weight="800" font-size="6" fill="{DK}" letter-spacing=".3">KULLANIYOR</text>
 </svg></body></html>'''
 def cut():
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>@page{{size:{S}mm {S}mm;margin:0}}html,body{{margin:0;width:{S}mm;height:{S-.1}mm;overflow:hidden}}svg{{display:block}}</style></head><body>
