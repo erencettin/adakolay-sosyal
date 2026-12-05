@@ -229,8 +229,13 @@
           "story": "2026-12-05/new_yerel2_story.jpg",
           "caption": "Eczaneden ustaya, ada bir arada. 🏝️\nYerel hizmetler: nöbetçi eczane, veteriner, berber ve usta; çalışma saatleriyle aynı yerde. Bülten, Topluluk, Tarifeler ve İlanlar da tek uygulamada.\n\n👇 Hangi adadan öğrenmek istersin? Yoruma yaz.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
           "alt": "Krem zeminde Nöbetçi eczane, Veteriner, Berber ve Usta kartları; altında Google Play ve App Store rozetleriyle Linke tıkla, indir çağrısı.",
-          "status": "pending",
-          "note": "Kullanıcı isteğiyle app_10_adalar yerine öne alındı"
+          "status": "published",
+          "note": "Kullanıcı isteğiyle app_10_adalar yerine öne alındı",
+          "published_at": "2026-12-05T09:57:39Z",
+          "media_id": "17965720820999614",
+          "story_id": "18131614738888840",
+          "fb_post_id": "1498479103346137_122101651605569524",
+          "fb_story_id": "1814409866502381"
         },
         {
           "id": "app_10_adalar",
@@ -393,7 +398,12 @@
           "story": "2026-12-04/new_yedek_story.jpg",
           "caption": "Yedeği siz değil, sistem alır. ✅\nGünlük otomatik yedek. Veritabanı kasa bilgisayarında durur, internet kesilse de satış sürer.\nÜcretsiz demo için DM. Kart bilgisi istenmez.\nadakolay.com\n\n#restoranprogramı #marketprogramı #kasaprogramı #yedekleme #adakolay #pos",
           "alt": "Koyu zeminde turuncu halka içinde onay işareti ve Her gün yazısı; günlük otomatik yedek, veritabanı kasa bilgisayarında, internet kesilse de satış sürer.",
-          "status": "pending"
+          "status": "published",
+          "published_at": "2026-12-05T09:57:39Z",
+          "media_id": "18136110137482590",
+          "story_id": "17918195406514549",
+          "fb_post_id": "1498479103346137_122101651737569524",
+          "fb_story_id": "1464308712504544"
         },
         {
           "id": "pos_04_barkod",
