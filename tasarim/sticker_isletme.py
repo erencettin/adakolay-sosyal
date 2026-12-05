@@ -39,7 +39,7 @@ svg{{display:block;font-family:'Poppins',sans-serif}}</style></head><body>
 <path id="ta" d="M 12.5 50 A 37.5 37.5 0 0 1 87.5 50"/><path id="ba" d="M 8.5 50 A 41.5 41.5 0 0 0 91.5 50"/></defs>
 <circle cx="50" cy="50" r="50" fill="#FF5A2D" stroke="#FF5A2D" stroke-width="{sw}"/>
 <circle cx="50" cy="50" r="47.6" fill="none" stroke="#fff" stroke-width=".5" opacity=".85"/>
-<g transform="translate(17.5 43.6) scale({65/LG['w']:.6f})"><path fill-rule="evenodd" fill="#fff" d="{LG['ada']}"/><path fill-rule="evenodd" fill="{DK}" d="{LG['kolay']}"/></g>
+<g transform="translate(17.5 43.6) scale({65/LG['w']:.6f})"><path fill-rule="evenodd" fill="{DK}" d="{LG['ada']}"/><path fill-rule="evenodd" fill="#fff" d="{LG['kolay']}"/></g>
 <text font-weight="800" font-size="4.8" fill="{DK}" letter-spacing="1.2" text-anchor="middle"><textPath href="#ta" startOffset="50%">BU İŞLETME</textPath></text>
 <text font-weight="800" font-size="4.8" fill="{DK}" letter-spacing="1.2" text-anchor="middle"><textPath href="#ba" startOffset="50%">UYGULAMASINI KULLANIYOR</textPath></text>
 </svg></body></html>'''
