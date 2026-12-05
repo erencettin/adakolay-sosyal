@@ -35,14 +35,14 @@ def html_t(bleed=True):
 @page{{size:{W}mm {W}mm;margin:0}}*{{margin:0;padding:0}}html,body{{width:{W}mm;height:{W}mm;background:transparent;overflow:hidden}}
 svg{{display:block;font-family:'Poppins',sans-serif}}</style></head><body>
 <svg width="{W}mm" height="{W}mm" viewBox="{-b} {-b} {W} {W}" xmlns="http://www.w3.org/2000/svg">
-<defs>
-</defs>
+<defs><path id="ta" d="M 10.4 50 A 39.6 39.6 0 0 1 89.6 50"/><path id="ba" d="M 6.2 50 A 43.8 43.8 0 0 0 93.8 50"/></defs>
 <circle cx="50" cy="50" r="50" fill="#FF5A2D" stroke="#FF5A2D" stroke-width="{sw}"/>
 <circle cx="50" cy="50" r="47.6" fill="none" stroke="#fff" stroke-width=".5" opacity=".85"/>
-<g transform="translate(19 36.2) scale({62/LG['w']:.6f})"><path fill-rule="evenodd" fill="#fff" d="{LG['ada']}"/><path fill-rule="evenodd" fill="{DK}" d="{LG['kolay']}"/></g>
-<text x="50" y="29" text-anchor="middle" font-weight="800" font-size="8.2" fill="{DK}" letter-spacing=".6">BU İŞLETME</text>
-<text x="50" y="68" text-anchor="middle" font-weight="800" font-size="7.2" fill="{DK}" letter-spacing=".4">UYGULAMASINI</text>
-<text x="50" y="77" text-anchor="middle" font-weight="800" font-size="7.2" fill="{DK}" letter-spacing=".4">KULLANIYOR</text>
+<circle cx="50" cy="50" r="34.6" fill="#fff"/>
+<circle cx="50" cy="38.2" r="4.4" fill="{ORG}"/><path d="M47.8 38.3l1.7 1.7 3-3.5" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(25.5 49.4) scale({49/LG['w']:.6f})"><path fill-rule="evenodd" fill="{DK}" d="{LG['ada']}"/><path fill-rule="evenodd" fill="{ORG}" d="{LG['kolay']}"/></g>
+<text font-weight="900" font-size="4.7" fill="{DK}" letter-spacing="1.1" text-anchor="middle" stroke="{DK}" stroke-width=".18" stroke-linejoin="round"><textPath href="#ta" startOffset="50%">BU İŞLETME</textPath></text>
+<text font-weight="900" font-size="4.7" fill="{DK}" letter-spacing="1.1" text-anchor="middle" stroke="{DK}" stroke-width=".18" stroke-linejoin="round"><textPath href="#ba" startOffset="50%">UYGULAMASINI KULLANIYOR</textPath></text>
 </svg></body></html>'''
 def cut():
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>@page{{size:{S}mm {S}mm;margin:0}}html,body{{margin:0;width:{S}mm;height:{S-.1}mm;overflow:hidden}}svg{{display:block}}</style></head><body>
