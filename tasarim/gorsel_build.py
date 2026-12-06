@@ -434,6 +434,24 @@ D['topluluk']=lambda: f"""
 <div class="vis bb" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;margin-top:30px">
 <div class=bb style="display:flex;flex-direction:column;gap:20px">{bub('Soru sor','l','#2a2420','#fff')}{bub('Fotoğraf paylaş','r','#FF5A2D','#fff')}{bub('Video paylaş','l','#2a2420','#fff')}{bub('Komşularınla aynı akışta','r','#F8F5F2','#171412')}</div>
 <div class=dl4><div><div class=x>Linke tıkla, indir.</div><div class=y>Google Play ve App Store</div></div>{badge_row()}</div></div></div>"""
+
+# --- 6 Aralık: POS "hangi işletmeye ne sağlar" (post+story: üç yatay bant) ---
+def band(t,items,bg,fg,ac):
+    li=''.join(f'<div style="display:flex;align-items:center;gap:16px;font-weight:600;font-size:36px;letter-spacing:-.02em"><span style="width:14px;height:14px;border-radius:50%;background:{ac};flex:none"></span>{x}</div>' for x in items)
+    return f'<div class=bnd style="background:{bg};color:{fg}"><div class=bt>{t}</div><div class=bl>{li}</div></div>'
+D['isletme']=lambda: f"""
+<style>.bnd{{flex:1;border-radius:36px;padding:4px 44px;min-height:0;display:flex;align-items:center;gap:30px;box-shadow:0 10px 0 rgba(23,20,18,.10)}}.bt{{font-weight:700;font-size:58px;letter-spacing:-.04em;width:310px;flex:none}}.bl{{display:flex;flex-direction:column;gap:10px}}
+.story .bnd{{flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:22px 54px}}.story .bt{{width:auto;font-size:60px}}.story .bl{{gap:8px}}.story .bl>div{{font-size:42px!important}}.story h1{{font-size:84px!important}}</style>
+<div class=c style="background:#F8F5F2;color:#171412">
+<div class=hd>{logo('#171412')}<div class=pill>İŞLETME YAZILIMI</div></div>
+<div style="height:34px"></div>
+<h1 style="font-size:84px">Restoran, kafe, market.<br><span style="color:#FF5A2D">Tek yazılım.</span></h1>
+<div class=vis style="display:flex;flex-direction:column;gap:20px;margin-top:28px">
+{band('Restoran',['Masa ve adisyon','Garson telefondan','Mutfak yazıcısı ve ekranı'],'#171412','#fff','#FF5A2D')}
+{band('Kafe',['QR menü','Garson çağırma','Bölünmüş ödeme'],'#FF5A2D','#fff','#171412')}
+{band('Market',['Barkodlu satış','Stok takibi','ÖKC / TSM entegrasyonu'],'#fff','#171412','#FF5A2D')}
+</div>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:2"><span class=chip style="background:#171412;color:#fff;font-size:28px">Windows 10 ve 11</span><span class=chip style="background:#171412;color:#fff;font-size:28px">Türkçe destek</span><span class=chip style="background:#FBD5C5;font-size:28px">Ücretsiz demo için DM · adakolay.com</span></div></div>"""
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 def fmts(n):
     # carousel slaytları yalnızca gönderi, nkstory yalnızca story üretir

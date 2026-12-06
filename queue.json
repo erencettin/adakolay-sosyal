@@ -274,6 +274,15 @@
           "caption": "Komşuna sormak bir dokunuş. 💬\nTopluluk: soru sor, fotoğraf ve video paylaş; adanın sesi tek akışta. Bülten, Tarifeler, İlanlar ve Yerel hizmetler de aynı uygulamada.\n\n👇 Bugün adada ne soracaksın? Yoruma yaz.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
           "alt": "Koyu zeminde 'Komşuna sormak bir dokunuş' başlığı; Soru sor, Fotoğraf paylaş, Video paylaş ve Komşularınla aynı akışta mesaj balonları; Google Play ve App Store rozetleri.",
           "status": "pending"
+        },
+        {
+          "id": "reel_app_siparis",
+          "type": "reel",
+          "video": "2026-12-09/reel_app_siparis_muzikli.mp4",
+          "cover": "2026-12-09/reel_app_siparis_cover.jpg",
+          "caption": "Adada ihtiyaçların bitmez. Hepsi tek yerden gelsin. 🏝️\n🛒 Yemek ve market: adanın restoranları, fırınları ve marketleri kapında.\n💧 Su ve tüp: birkaç dokunuşla sipariş et, saatini sen seç.\n👥 Ortak sepet: arkadaşlarınla tek siparişte birleş, kimin ne ödeyeceği hazır.\n📍 Canlı takip: siparişin kilit ekranında.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
+          "alt": "Yemek ve market, su ve tüp, ortak sepet ve canlı takip adımlarını anlatan ada'kolay Adalar uygulaması reel'i.",
+          "status": "pending"
         }
       ]
     },
@@ -451,6 +460,15 @@
           "cover": "2026-12-05/reel_pos_qr_menu_cover.jpg",
           "caption": "Müşteri menü için garson mu bekliyor? 📱\nQR menü ile masada başlayan sipariş:\n1️⃣ QR menü: müşteri menüyü açar, garson çağırır, sipariş verir.\n2️⃣ Garson: siparişi telefondan girer, fiş mutfak yazıcısına çıkar, mutfak ekranında görünür.\n3️⃣ Kasa: nakit, kart, yemek kartı ve döviz tek adisyonda bölünür.\n4️⃣ İnternet kesilse de satış sürer; günlük otomatik yedek alınır.\nÜcretsiz demo için DM. Kart bilgisi istenmez.\nadakolay.com\n\n#restoranprogramı #kafeprogramı #qrmenü #adisyon #kasaprogramı #adakolay #pos",
           "alt": "Koyu ve krem sahnelerle QR menü, garson, bölünmüş ödeme ve internet kesilse de satış konularını anlatan 20 saniyelik müzikli reel.",
+          "status": "pending"
+        },
+        {
+          "id": "pos_08_isletme",
+          "type": "post",
+          "post": "2026-12-09/new_isletme_post.jpg",
+          "story": "2026-12-09/new_isletme_story.jpg",
+          "caption": "Restoran, kafe, market. Tek yazılım. 🧾\nRestoran: masa ve adisyon, garson telefondan, mutfak yazıcısı ve ekranı.\nKafe: QR menü, garson çağırma, bölünmüş ödeme.\nMarket: barkodlu satış, stok takibi, ÖKC/TSM entegrasyonu.\nWindows 10 ve 11'de çalışır, Türkçe destek var.\nÜcretsiz demo için DM. Kart bilgisi istenmez.\nadakolay.com\n\n#restoranprogramı #kafeprogramı #marketprogramı #kasaprogramı #adisyon #adakolay #pos",
+          "alt": "Restoran, kafe ve market için ada'kolay işletme yazılımının özelliklerini üç bantta gösteren görsel.",
           "status": "pending"
         }
       ]
