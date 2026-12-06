@@ -457,22 +457,26 @@ D['isletme']=lambda: f"""
 def _apstore():
     p=os.path.join(BADGE_DIR,'app-store.svg'); return 'data:image/svg+xml;base64,'+base64.b64encode(open(p,'rb').read()).decode()
 D['ios27_s']=lambda: f"""
-<style>.gs{{display:flex;align-items:center;gap:30px;background:#2a2420;border-radius:40px;padding:34px 40px;position:relative;z-index:2}}
-.gs .n{{width:84px;height:84px;border-radius:50%;background:#FF5A2D;color:#fff;font-weight:700;font-size:48px;display:flex;align-items:center;justify-content:center;flex:none}}
-.gs .t{{font-weight:600;font-size:46px;letter-spacing:-.02em;line-height:1.2}}</style>
-<div class=c style="background:#171412;color:#fff">
-<div class=blob style="width:1000px;height:1000px;right:-440px;top:-420px;background:#2a2420"></div>
-<div class=blob style="width:760px;height:760px;right:-340px;bottom:-330px;background:#FF5A2D;opacity:.95"></div>
-<div class=hd>{logo('#fff')}<div class=pill>GÜNCELLEME</div></div>
-<div style="height:46px"></div>
-<div style="width:210px;height:210px;border-radius:60px;background:#FF5A2D;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;box-shadow:0 12px 0 rgba(255,255,255,.12)"><svg width="130" height="130" viewBox="0 0 80 80"><g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 62V18M22 36l18-18 18 18"/></g></svg></div>
-<h1 style="font-size:112px;margin-top:44px">iOS 27 için<br><span style="color:#FF5A2D">güncelledik.</span></h1>
-<div class=sub style="color:#d9d2cb;font-size:40px;margin-top:26px">Uygulamanın iOS 27'de düzgün çalışması için yeni sürümü yayınladık.</div>
-<div class=vis style="display:flex;flex-direction:column;justify-content:flex-end;gap:22px;margin-top:40px">
-<div class=gs><div class=n>1</div><div class=t>App Store'u aç</div></div>
-<div class=gs><div class=n>2</div><div class=t>ada'kolay'ı bul, Güncelle'ye dokun</div></div>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:14px;position:relative;z-index:2"><div style="font-weight:700;font-size:58px;letter-spacing:-.03em;line-height:1.1;color:#fff">Linke tıkla,<br><span style="color:#FF5A2D">güncelle.</span></div><img src="{_apstore()}" style="height:104px"></div>
-</div></div>"""
+<style>.rg{{position:absolute;border-radius:50%;border:3px solid rgba(255,255,255,.16)}}
+.sr{{display:flex;align-items:center;gap:30px;padding:26px 0}}.sr+.sr{{border-top:3px solid #FBD5C5}}
+.sr .n{{width:76px;height:76px;border-radius:50%;background:#171412;color:#fff;font-weight:700;font-size:42px;display:flex;align-items:center;justify-content:center;flex:none}}
+.sr .t{{font-weight:600;font-size:38px;letter-spacing:-.02em;line-height:1.2;color:#171412}}.sr .t b{{color:#FF5A2D;font-weight:700}}</style>
+<div class=c style="background:linear-gradient(160deg,#FF6A3D 0%,#FF5A2D 45%,#E84A1F 100%);color:#fff">
+<div class=rg style="width:1100px;height:1100px;left:-10px;top:60px"></div><div class=rg style="width:820px;height:820px;left:130px;top:200px"></div><div class=rg style="width:540px;height:540px;left:270px;top:340px"></div>
+<div class=hd><div class="logo" style="color:#fff">ada<b style="color:#171412">'kolay</b></div><div class=pill style="background:#171412">GÜNCELLEME</div></div>
+<div style="position:relative;z-index:2;display:flex;justify-content:center;margin-top:70px">
+ <div style="position:relative;width:330px;height:330px">
+  <div style="width:330px;height:330px;border-radius:92px;background:#fff;box-shadow:0 18px 0 rgba(23,20,18,.22);display:flex;align-items:center;justify-content:center"><span style="font-weight:700;font-size:56px;letter-spacing:-.045em;color:#171412">ada<b style="color:#FF5A2D">'kolay</b></span></div>
+  <div style="position:absolute;right:-48px;bottom:-40px;width:150px;height:150px;border-radius:50%;background:#171412;border:9px solid #FF5A2D;display:flex;align-items:center;justify-content:center"><svg width="84" height="84" viewBox="0 0 80 80"><g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 62V18M22 36l18-18 18 18"/></g></svg></div>
+ </div></div>
+<h1 style="font-size:116px;text-align:center;margin-top:78px;line-height:1.04">iOS 27 için<br><span>güncelledik.</span></h1>
+<div class=sub style="color:#FFE3DA;font-size:40px;text-align:center;margin:26px auto 0;max-width:860px">Uygulamanın iOS 27'de düzgün çalışması için yeni sürümü yayınladık.</div>
+<div style="position:relative;z-index:2;background:#FFF8F2;border-radius:48px;padding:14px 44px;margin-top:48px;box-shadow:0 12px 0 rgba(23,20,18,.18)">
+ <div class=sr><div class=n>1</div><div class=t>App Store'u aç</div></div>
+ <div class=sr><div class=n>2</div><div class=t>ada'kolay'ı bul, <b>Güncelle</b>'ye dokun</div></div>
+</div>
+<div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:34px"><div style="font-weight:700;font-size:54px;letter-spacing:-.03em;line-height:1.12;color:#fff">Linke tıkla,<br><span style="color:#171412">güncelle.</span></div><img src="{_apstore()}" style="height:104px"></div>
+</div>"""
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 def fmts(n):
     # carousel slaytları yalnızca gönderi, nkstory yalnızca story üretir
