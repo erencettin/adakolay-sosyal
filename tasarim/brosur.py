@@ -47,12 +47,14 @@ h2{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:10.5m
 .step{{display:flex;gap:6mm;align-items:center;position:relative}}.step h3{{font-weight:700;font-size:5.6mm;letter-spacing:-.02em;line-height:1.1;color:{DK}}}.step p{{font-family:'DM Sans';font-weight:600;font-size:4.3mm;color:#5a504a;margin-top:.6mm}}
 .sn{{width:13.4mm;height:13.4mm;border-radius:50%;background:{ORG};color:#fff;font-family:'Anton';font-size:8.4mm;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 1.6mm {CR}}}
 .band{{position:absolute;left:0;right:0;bottom:0}}
-.band h4{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:11mm;line-height:1.08;color:#fff;letter-spacing:.01em}}.band h4 span{{color:{DK}}}
+.band h4{{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:10mm;line-height:1.08;color:#fff;letter-spacing:.01em}}.band h4 span{{color:{DK}}}
 .band small{{display:block;font-family:'DM Sans';font-weight:700;font-size:4mm;color:{DK};margin-top:2.2mm}}
+.band small.tel{{font-size:4.6mm;margin-top:.8mm;color:#fff}}
 .qc{{background:#fff;border-radius:3.2mm;padding:2.2mm;width:var(--q);height:var(--q);border:.4mm solid {DK}}}.qc svg{{display:block;width:100%;height:100%}}
 .chk{{display:flex;gap:2.6mm;align-items:center;font-family:'DM Sans';font-weight:700;font-size:4.3mm;color:{DK}}}
 .chk i{{width:6mm;height:6mm;border-radius:50%;background:{ORG};flex:none;display:flex;align-items:center;justify-content:center}}.chk i svg{{width:3.6mm;height:3.6mm}}
 '''
+TEL='0552 091 75 74 · 0531 306 47 34'
 CK='<svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 def front(bleed):
     b=B if bleed else 0
@@ -65,7 +67,7 @@ def front(bleed):
            (ic(BAR,ORG,15),'İşletme paneli','Menü, kampanya, rapor ve yazıcı ayarı.','cr'),
            (ic(BIKE,ORG,15),'Kurye uygulaması','Kendi kuryeni ekle, teslimatı yönet.','cr'),
            (ic(PHN,DK,15),'Canlı sipariş takibi','Müşteri durumu kilit ekranından izler.','or')]
-    gv=''.join(f'<div class="card {c}" style="--h:22mm">{i}<div><h3 style="font-size:6mm">{t}</h3></div></div>' for i,t,d,c in gives)
+    gv=''.join(f'<div class="card {c}" style="--h:21mm">{i}<div><h3 style="font-size:6mm">{t}</h3></div></div>' for i,t,d,c in gives)
     return f'''<div class="pg" style="--b:{b}mm;background:{CR}"><svg class="abs" style="left:0;top:0" width="{W+2*B}mm" height="{H+2*B}mm" viewBox="0 0 {W+2*B} {H+2*B}" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6A38"/><stop offset="1" stop-color="#FF4A1A"/></linearGradient></defs><rect width="{W+2*B}" height="{B+88}" fill="url(#g)"/><rect y="{H+2*B-42-B}" width="{W+2*B}" height="{42+B}" fill="{ORG}"/></svg>
 <div class="c">
 <div class="abs logo" style="left:14mm;top:11mm">ada<b>'kolay</b></div>
@@ -78,8 +80,8 @@ def front(bleed):
 <div class="abs steps" style="left:14mm;top:110mm;width:182mm"><div class="rail"></div>{st}</div>
 <h2 class="abs" style="left:14mm;top:185mm">Biz sana <span>ne veriyoruz?</span></h2>
 <div class="grid" style="top:200mm">{gv}</div>
-<div class="band" style="height:46mm;--q:34mm"><div class="abs" style="left:14mm;top:7mm"><h4>Kamerayı okut,<br><span>hemen başvur.</span></h4><small>partner.adakolay.com/basvuru</small></div>
-<div class="abs qc" style="left:{W-14-34}mm;top:6mm">{qr(BASVURU)}</div></div>
+<div class="band" style="height:46mm;--q:34mm"><div class="abs" style="left:14mm;top:7mm"><h4>Kamerayı okut,<br><span>hemen başvur.</span></h4><small>partner.adakolay.com/basvuru</small><small class="tel">{TEL}</small></div>
+<div class="abs qc" style="left:{W-14-34}mm;top:7mm">{qr(BASVURU)}</div></div>
 </div></div>'''
 def back(bleed):
     b=B if bleed else 0
@@ -102,8 +104,8 @@ def back(bleed):
 <div class="grid" style="top:107mm">{pr}</div>
 <h2 class="abs" style="left:14mm;top:200mm">Neden <span>ada'kolay POS?</span></h2>
 <div class="abs" style="left:14mm;top:214mm;width:182mm;display:grid;grid-template-columns:1fr 1fr;gap:3.6mm 5mm">{ck}</div>
-<div class="band" style="height:50mm;--q:37mm"><div class="abs" style="left:14mm;top:7mm"><h4>Ücretsiz dene,<br><span>kart bilgisi yok.</span></h4><small>pos.adakolay.com</small><small style="margin-top:.6mm">info@adakolay.com</small></div>
-<div class="abs qc" style="left:{W-14-37}mm;top:6.5mm">{qr(POS)}</div></div>
+<div class="band" style="height:48mm;--q:37mm"><div class="abs" style="left:14mm;top:5mm"><h4>Ücretsiz dene,<br><span>kart bilgisi yok.</span></h4><small>pos.adakolay.com · info@adakolay.com</small><small class="tel">{TEL}</small></div>
+<div class="abs qc" style="left:{W-14-37}mm;top:5.5mm">{qr(POS)}</div></div>
 </div></div>'''
 def doc(bleed,which=None):
     pages={'on':front(bleed),'arka':back(bleed)}
