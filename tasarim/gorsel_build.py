@@ -477,6 +477,43 @@ D['ios27_s']=lambda: f"""
 </div>
 <div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:34px"><div style="font-weight:700;font-size:54px;letter-spacing:-.03em;line-height:1.12;color:#fff">Linke tıkla,<br><span style="color:#171412">güncelle.</span></div><img src="{_apstore()}" style="height:104px"></div>
 </div>"""
+
+# --- 6 Aralık: BÜLTEN carousel (ne görürsün / nasıl paylaşırsın) — yalnızca gönderi (nk* = post) ---
+def _chip(t,bg='#fff',fg='#171412'): return f'<span style="background:{bg};color:{fg};font-weight:700;font-size:38px;padding:20px 38px;border-radius:99px;box-shadow:0 8px 0 rgba(23,20,18,.16)">{t}</span>'
+D['nkb1']=lambda: f"""{NK_CSS}<div class=c style="background:#171412;color:#fff">
+<div class=blob style="width:620px;height:620px;right:-300px;top:-330px;background:#FF5A2D"></div><div class=blob style="width:700px;height:700px;left:-330px;bottom:-330px;background:#2a2420"></div>
+<div class=hd>{logo('#fff')}<div class=pill style="background:#fff;color:#171412">BÜLTEN</div></div>
+<div style="height:70px"></div>
+<h1 style="font-size:100px">Bülten'de<br>ne görürsün?<br><span style="color:#FF5A2D">Nasıl paylaşırsın?</span></h1>
+<div class=sub style="color:#d9d2cb">Adanın duyuruları, kesintileri ve anketleri tek yerde.</div>
+<div class=vis style="display:flex;flex-direction:column;justify-content:flex-end;gap:26px"><div style="display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:2">{_chip('Duyuru','#FF5A2D','#fff')}{_chip('Kesinti')}{_chip('Anket')}</div>
+<div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2">{nkdots(0)}<div class=swipe>Kaydır <span style="color:#FF5A2D">→</span></div></div></div></div>"""
+D['nkb2']=lambda: nk_slide(1,'bulten','mega','Bülten','Bültende ne görürsün?',[('Duyurular','Adanla ilgili duyurular'),('Kesintiler','Adandaki kesinti haberleri'),('Anketler','Adana dair anketler')])
+D['nkb3']=lambda: f"""{NK_CSS}<div class=c style="background:#F8F5F2;color:#171412">
+<div class=blob style="width:700px;height:700px;right:-320px;top:-340px;background:#FBD5C5"></div>
+<div class=hd>{logo('#171412')}<div class=pill style="background:#171412;color:#fff">BÜLTEN</div></div>
+<div style="height:50px"></div>
+<h1 style="font-size:104px;color:#171412">Adanı seç,<br><span style="color:#FF5A2D">ilk sen öğren.</span></h1>
+<div class=sub style="color:#5a504a">Bülten yalnızca seçtiğin adadan getirir.</div>
+<div class=vis style="display:flex;flex-direction:column;justify-content:center;gap:22px">{''.join(f'<div style="background:#fff;border:3px solid #FBD5C5;border-radius:36px;padding:30px 40px;display:flex;align-items:center;gap:30px;box-shadow:0 8px 0 rgba(23,20,18,.08);position:relative;z-index:2"><div style="width:18px;height:62px;background:#FF5A2D;border-radius:6px"></div><div style="font-weight:700;font-size:56px;letter-spacing:-.03em">{n}</div></div>' for n in ['Kınalıada','Burgazada','Heybeliada','Büyükada'])}</div>
+<div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;margin-top:26px">{nkdots(2)}<div class=swipe>Kaydır <span style="color:#FF5A2D">→</span></div></div></div>"""
+D['nkb4']=lambda: f"""{NK_CSS}<div class=c style="background:#FF5A2D;color:#fff">
+<div class=blob style="width:900px;height:900px;left:-420px;bottom:-460px;background:#E84A1F"></div><div class=blob style="width:700px;height:700px;right:-300px;top:-300px;background:#FF7A52"></div>
+<div class=hd>{logo('#fff').replace("<b>","<b style='color:#171412'>")}<div class=pill style="background:#171412">PAYLAŞIM</div></div>
+<div style="height:70px"></div>
+<h1 style="font-size:112px">Belediye<br>olmak<br><span style="color:#171412">şart değil.</span></h1>
+<div class=sub style="color:#fff;font-size:42px;max-width:900px">Adaya duyuracağın bir şey varsa Bülten'de paylaşabilirsin.</div>
+<div class=vis style="display:flex;flex-direction:column;justify-content:flex-end;gap:26px"><div style="display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:2">{_chip('Duyuru','#171412','#fff')}{_chip('Kesinti bilgisi')}{_chip('Anket')}</div>
+<div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;color:#fff">{nkdots(3)}<div class=swipe>Kaydır <span style="color:#171412">→</span></div></div></div></div>"""
+D['nkb5']=lambda: nk_slide(4,'ilan','mega','Paylaşım',"Bülten'de 3 adımda.",[('Bize yaz','Instagram DM ile ulaş'),('Ne duyuracağını ilet','Duyuru, kesinti ya da anket; hangi ada?'),('Adalıya ulaş',"Paylaşımın Bülten'de görünür")])
+D['nkb6']=lambda: f"""{NK_CSS}<div class=c style="background:#171412;color:#fff">
+<div class=blob style="width:800px;height:800px;right:-380px;top:-380px;background:#FF5A2D"></div><div class=blob style="width:760px;height:760px;left:-360px;bottom:-380px;background:#2a2420"></div>
+<div class=hd>{logo('#fff')}<div class=pill style="background:#fff;color:#171412">BİZE YAZ</div></div>
+<div style="height:80px"></div>
+<h1 style="font-size:104px">Duyurun<br>adalıya<br><span style="color:#FF5A2D">ulaşsın.</span></h1>
+<div class=sub style="color:#d9d2cb">Bülten'de paylaşmak için bize DM'den yaz.</div>
+<style>.nk6 .bdg span{{background:#171412!important;color:#fff!important}}</style><div class="vis nk6" style="display:flex;flex-direction:column;justify-content:flex-end;gap:26px"><div style="background:#fff;color:#171412;border-radius:38px;padding:36px 40px;display:flex;flex-direction:column;gap:22px;position:relative;z-index:2"><div style="font-weight:700;font-size:54px;letter-spacing:-.03em">Linke tıkla, indir.</div>{badge_row().replace('class=bdg','class=bdg style="gap:18px"')}<div style="font-size:28px;color:#5a504a">Google Play ve App Store'da "adakolay"</div></div>
+<div style="display:flex;justify-content:flex-end">{nkdots(5)}</div></div></div>"""
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 def fmts(n):
     # carousel slaytları yalnızca gönderi, nkstory yalnızca story üretir
