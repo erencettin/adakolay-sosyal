@@ -7,7 +7,8 @@ D=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(D,'..','brosur');
 BASVURU='https://partner.adakolay.com/basvuru'
 POS='https://pos.adakolay.com'
 ORG,DK,CR,PE='#FF5A2D','#171412','#FFF8F2','#FFD6C2'
-B=3; W,H=210,297
+A5=os.environ.get('A5')=='1'; SC=148/210 if A5 else 1.0   # A5: A4 tasarımı 0.7048 oranında küçültülür (yazılar ~8 pt altına inmez)
+B=3/SC; W,H=210,297; SFX='-a5' if A5 else ''
 def qr(u): return segno.make(u,error='m',micro=False).svg_inline(dark=DK,light='#ffffff',border=0,scale=1,omitsize=True)
 src=open(f'{D}/reels.py',encoding='utf-8').read()
 IC=ast.literal_eval(re.search(r"\nIC=(\{.*?\n\})\n",src,re.S).group(1))
@@ -107,16 +108,16 @@ def back(bleed):
 def doc(bleed,which=None):
     pages={'on':front(bleed),'arka':back(bleed)}
     body=''.join(pages[k] for k in (which or ['on','arka']))
-    return f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>@page{{size:{W+2*B}mm {H+2*B}mm;margin:0}}html,body{{margin:0}}{CSS}</style></head><body>{body}</body></html>'
+    return f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>@page{{size:{(W+2*B)*SC:.3f}mm {(H+2*B)*SC:.3f}mm;margin:0}}html,body{{margin:0}}body{{zoom:{SC}}}{CSS}</style></head><body>{body}</body></html>'
 async def main():
     async with async_playwright() as p:
         br=await p.chromium.launch(); pg=await br.new_page()
         await pg.set_content(doc(True)); await pg.wait_for_timeout(800)
-        await pg.pdf(path=f'{OUT}/adakolay-esnaf-brosur-baski.pdf',width=f'{W+2*B}mm',height=f'{H+2*B}mm',print_background=True)
+        await pg.pdf(path=f'{OUT}/adakolay-esnaf-brosur{SFX}-baski.pdf',width=f'{(W+2*B)*SC:.3f}mm',height=f'{(H+2*B)*SC:.3f}mm',print_background=True)
         for k in ('on','arka'):
             # önizleme: taşma payı olmadan kırp
-            pv=await br.new_page(viewport={'width':round((W+2*B)/25.4*96),'height':round((H+2*B)/25.4*96)},device_scale_factor=2.4)
+            pv=await br.new_page(viewport={'width':round((W+2*B)*SC/25.4*96),'height':round((H+2*B)*SC/25.4*96)},device_scale_factor=2.4)
             await pv.set_content(doc(True,[k])); await pv.wait_for_timeout(800)
-            await pv.screenshot(path=f'{OUT}/adakolay-esnaf-brosur-{k}-onizleme.png')
+            await pv.screenshot(path=f'{OUT}/adakolay-esnaf-brosur{SFX}-{k}-onizleme.png')
         await br.close()
 asyncio.run(main())
