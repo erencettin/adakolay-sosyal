@@ -452,6 +452,27 @@ D['isletme']=lambda: f"""
 {band('Market',['Barkodlu satış','Stok takibi','ÖKC / TSM entegrasyonu'],'#fff','#171412','#FF5A2D')}
 </div>
 <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:2"><span class=chip style="background:#171412;color:#fff;font-size:28px">Windows 10 ve 11</span><span class=chip style="background:#171412;color:#fff;font-size:28px">Türkçe destek</span><span class=chip style="background:#FBD5C5;font-size:28px">Ücretsiz demo için DM · adakolay.com</span></div></div>"""
+
+# --- 6 Aralık: iOS 27 güncelleme duyurusu (yalnızca story; elle paylaşılır, kuyruğa eklenmez) ---
+def _apstore():
+    p=os.path.join(BADGE_DIR,'app-store.svg'); return 'data:image/svg+xml;base64,'+base64.b64encode(open(p,'rb').read()).decode()
+D['ios27_s']=lambda: f"""
+<style>.gs{{display:flex;align-items:center;gap:30px;background:#2a2420;border-radius:40px;padding:34px 40px;position:relative;z-index:2}}
+.gs .n{{width:84px;height:84px;border-radius:50%;background:#FF5A2D;color:#fff;font-weight:700;font-size:48px;display:flex;align-items:center;justify-content:center;flex:none}}
+.gs .t{{font-weight:600;font-size:46px;letter-spacing:-.02em;line-height:1.2}}</style>
+<div class=c style="background:#171412;color:#fff">
+<div class=blob style="width:1000px;height:1000px;right:-440px;top:-420px;background:#2a2420"></div>
+<div class=blob style="width:760px;height:760px;right:-340px;bottom:-330px;background:#FF5A2D;opacity:.95"></div>
+<div class=hd>{logo('#fff')}<div class=pill>GÜNCELLEME</div></div>
+<div style="height:46px"></div>
+<div style="width:210px;height:210px;border-radius:60px;background:#FF5A2D;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;box-shadow:0 12px 0 rgba(255,255,255,.12)"><svg width="130" height="130" viewBox="0 0 80 80"><g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 62V18M22 36l18-18 18 18"/></g></svg></div>
+<h1 style="font-size:112px;margin-top:44px">iOS 27 için<br><span style="color:#FF5A2D">güncelledik.</span></h1>
+<div class=sub style="color:#d9d2cb;font-size:40px;margin-top:26px">Uygulamanın iOS 27'de düzgün çalışması için yeni sürümü yayınladık.</div>
+<div class=vis style="display:flex;flex-direction:column;justify-content:flex-end;gap:22px;margin-top:40px">
+<div class=gs><div class=n>1</div><div class=t>App Store'u aç</div></div>
+<div class=gs><div class=n>2</div><div class=t>ada'kolay'ı bul, Güncelle'ye dokun</div></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:14px;position:relative;z-index:2"><div style="font-weight:700;font-size:58px;letter-spacing:-.03em;line-height:1.1;color:#fff">Linke tıkla,<br><span style="color:#FF5A2D">güncelle.</span></div><img src="{_apstore()}" style="height:104px"></div>
+</div></div>"""
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 def fmts(n):
     # carousel slaytları yalnızca gönderi, nkstory yalnızca story üretir
