@@ -78,8 +78,8 @@ def front(bleed):
 <div class="abs steps" style="left:14mm;top:110mm;width:182mm"><div class="rail"></div>{st}</div>
 <h2 class="abs" style="left:14mm;top:185mm">Biz sana <span>ne veriyoruz?</span></h2>
 <div class="grid" style="top:200mm">{gv}</div>
-<div class="band" style="height:42mm;--q:28mm"><div class="abs" style="left:14mm;top:7mm"><h4>Kamerayı okut,<br><span>hemen başvur.</span></h4><small>partner.adakolay.com/basvuru</small></div>
-<div class="abs qc" style="left:{W-14-28}mm;top:7mm">{qr(BASVURU)}</div></div>
+<div class="band" style="height:46mm;--q:34mm"><div class="abs" style="left:14mm;top:7mm"><h4>Kamerayı okut,<br><span>hemen başvur.</span></h4><small>partner.adakolay.com/basvuru</small></div>
+<div class="abs qc" style="left:{W-14-34}mm;top:6mm">{qr(BASVURU)}</div></div>
 </div></div>'''
 def back(bleed):
     b=B if bleed else 0
@@ -102,8 +102,8 @@ def back(bleed):
 <div class="grid" style="top:107mm">{pr}</div>
 <h2 class="abs" style="left:14mm;top:200mm">Neden <span>ada'kolay POS?</span></h2>
 <div class="abs" style="left:14mm;top:214mm;width:182mm;display:grid;grid-template-columns:1fr 1fr;gap:3.6mm 5mm">{ck}</div>
-<div class="band" style="height:46mm;--q:31mm"><div class="abs" style="left:14mm;top:7mm"><h4>Ücretsiz dene,<br><span>kart bilgisi yok.</span></h4><small>pos.adakolay.com</small><small style="margin-top:.6mm">info@adakolay.com</small></div>
-<div class="abs qc" style="left:{W-14-31}mm;top:7.5mm">{qr(POS)}</div></div>
+<div class="band" style="height:50mm;--q:37mm"><div class="abs" style="left:14mm;top:7mm"><h4>Ücretsiz dene,<br><span>kart bilgisi yok.</span></h4><small>pos.adakolay.com</small><small style="margin-top:.6mm">info@adakolay.com</small></div>
+<div class="abs qc" style="left:{W-14-37}mm;top:6.5mm">{qr(POS)}</div></div>
 </div></div>'''
 def doc(bleed,which=None):
     pages={'on':front(bleed),'arka':back(bleed)}
