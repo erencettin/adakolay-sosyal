@@ -36,12 +36,12 @@ def html_t(bleed=True):
 svg{{display:block;font-family:'Poppins',sans-serif}}</style></head><body>
 <svg width="{W}mm" height="{W}mm" viewBox="{-b} {-b} {W} {W}" xmlns="http://www.w3.org/2000/svg">
 <defs><path id="ta" d="M 9.7 50 A 40.3 40.3 0 0 1 90.3 50"/><path id="ba" d="M 6.2 50 A 43.8 43.8 0 0 0 93.8 50"/></defs>
-<circle cx="50" cy="50" r="50" fill="{DK}" stroke="{DK}" stroke-width="{sw}"/>
-<circle cx="50" cy="50" r="48.2" fill="none" stroke="{ORG}" stroke-width=".5"/>
-<circle cx="50" cy="50" r="36.2" fill="{ORG}"/>
-<circle cx="50" cy="41.2" r="5.2" fill="#fff"/><path d="M47.5 41.3l1.9 1.9 3.4-4" fill="none" stroke="{ORG}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<g transform="translate(25 51.6) scale({50/LG['w']:.6f})"><path fill-rule="evenodd" fill="#fff" d="{LG['ada']}"/><path fill-rule="evenodd" fill="{DK}" d="{LG['kolay']}"/></g>
-<text font-weight="900" font-size="5" fill="{ORG}" letter-spacing="1.4" text-anchor="middle"><textPath href="#ta" startOffset="50%">BU İŞLETME</textPath></text>
+<circle cx="50" cy="50" r="50" fill="{ORG}" stroke="{ORG}" stroke-width="{sw}"/>
+<circle cx="50" cy="50" r="47.6" fill="none" stroke="#FFD6C2" stroke-width=".6"/>
+<circle cx="50" cy="50" r="36.4" fill="#FFD6C2"/><circle cx="50" cy="50" r="34.8" fill="#FFF8F2"/>
+<circle cx="50" cy="41.2" r="5.2" fill="{ORG}"/><path d="M47.5 41.3l1.9 1.9 3.4-4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(25 51.6) scale({50/LG['w']:.6f})"><path fill-rule="evenodd" fill="{DK}" d="{LG['ada']}"/><path fill-rule="evenodd" fill="{ORG}" d="{LG['kolay']}"/></g>
+<text font-weight="900" font-size="5" fill="#fff" letter-spacing="1.4" text-anchor="middle"><textPath href="#ta" startOffset="50%">BU İŞLETME</textPath></text>
 <text font-weight="900" font-size="5" fill="#fff" letter-spacing="1.1" text-anchor="middle"><textPath href="#ba" startOffset="50%">UYGULAMASINI KULLANIYOR</textPath></text>
 </svg></body></html>'''
 def cut():
