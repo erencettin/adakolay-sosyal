@@ -505,13 +505,14 @@ D['nkb4']=lambda: f"""{NK_CSS}<div class=c style="background:#FF5A2D;color:#fff"
 <div class=sub style="color:#fff;font-size:42px;max-width:900px">Bülten'de paylaşabilirsin. Bize yaz.</div>
 <div class="vis mid1" style="display:flex;flex-direction:column;justify-content:flex-end;gap:26px"><div style="display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:2">{_chip('Duyuru','#171412','#fff')}{_chip('Kesinti bilgisi')}{_chip('Anket')}</div>
 <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;color:#fff">{nkdots(3)}<div class=swipe>Kaydır <span style="color:#171412">→</span></div></div></div></div>"""
-D['nkb5']=lambda: nk_slide(4,'ilan','mega','Paylaşım',"Bülten'de 3 adımda.",[('Bize yaz','Instagram DM ile ulaş'),('Ne duyuracağını ilet','Duyuru, kesinti ya da anket; hangi ada?'),('Adalıya ulaş',"Paylaşımın Bülten'de görünür")])
+D['nkb5']=lambda: nk_slide(4,'ilan','mega','Paylaşım',"Bülten'de 3 adımda.",[('Bize yaz','Instagram DM ya da info@adakolay.com'),('Ne duyuracağını ilet','Duyuru, kesinti ya da anket; hangi ada?'),('Adalıya ulaş',"Paylaşımın Bülten'de görünür")])
 D['nkb6']=lambda: f"""{NK_CSS}<div class=c style="background:#171412;color:#fff">
 <div class=blob style="width:800px;height:800px;right:-380px;top:-380px;background:#FF5A2D"></div><div class=blob style="width:760px;height:760px;left:-360px;bottom:-380px;background:#2a2420"></div>
 <div class=hd>{logo('#fff')}<div class=pill style="background:#fff;color:#171412">BİZE YAZ</div></div>
 <div style="height:80px"></div>
 <h1 style="font-size:104px">Duyurun<br>adalıya<br><span style="color:#FF5A2D">ulaşsın.</span></h1>
-<div class=sub style="color:#d9d2cb">Bülten'de paylaşmak için bize DM'den yaz.</div>
+<div class=sub style="color:#d9d2cb">Bülten'de paylaşmak için bize yaz:</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:28px;position:relative;z-index:2">{_chip('Instagram DM','#FF5A2D','#fff')}{_chip('info@adakolay.com')}</div>
 <style>.nk6 .bdg span{{background:#171412!important;color:#fff!important}}</style><div class="vis nk6" style="display:flex;flex-direction:column;justify-content:flex-end;gap:26px"><div style="background:#fff;color:#171412;border-radius:38px;padding:36px 40px;display:flex;flex-direction:column;gap:22px;position:relative;z-index:2"><div style="font-weight:700;font-size:54px;letter-spacing:-.03em">Linke tıkla, indir.</div>{badge_row().replace('class=bdg','class=bdg style="gap:18px"')}<div style="font-size:28px;color:#5a504a">Google Play ve App Store'da "adakolay"</div></div>
 <div style="display:flex;justify-content:flex-end">{nkdots(5)}</div></div></div>"""
 
