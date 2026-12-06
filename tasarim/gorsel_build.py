@@ -501,8 +501,8 @@ D['nkb4']=lambda: f"""{NK_CSS}<div class=c style="background:#FF5A2D;color:#fff"
 <div class=blob style="width:900px;height:900px;left:-420px;bottom:-460px;background:#E84A1F"></div><div class=blob style="width:700px;height:700px;right:-300px;top:-300px;background:#FF7A52"></div>
 <div class=hd>{logo('#fff').replace("<b>","<b style='color:#171412'>")}<div class=pill style="background:#171412">PAYLAŞIM</div></div>
 <div style="height:70px"></div>
-<h1 style="font-size:112px">Belediye<br>olmak<br><span style="color:#171412">şart değil.</span></h1>
-<div class=sub style="color:#fff;font-size:42px;max-width:900px">Adaya duyuracağın bir şey varsa Bülten'de paylaşabilirsin.</div>
+<h1 style="font-size:98px">Adaya<br>duyuracağın<br><span style="color:#171412">bir şey mi var?</span></h1>
+<div class=sub style="color:#fff;font-size:42px;max-width:900px">Bülten'de paylaşabilirsin. Bize yaz.</div>
 <div class=vis style="display:flex;flex-direction:column;justify-content:flex-end;gap:26px"><div style="display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:2">{_chip('Duyuru','#171412','#fff')}{_chip('Kesinti bilgisi')}{_chip('Anket')}</div>
 <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;color:#fff">{nkdots(3)}<div class=swipe>Kaydır <span style="color:#171412">→</span></div></div></div></div>"""
 D['nkb5']=lambda: nk_slide(4,'ilan','mega','Paylaşım',"Bülten'de 3 adımda.",[('Bize yaz','Instagram DM ile ulaş'),('Ne duyuracağını ilet','Duyuru, kesinti ya da anket; hangi ada?'),('Adalıya ulaş',"Paylaşımın Bülten'de görünür")])
