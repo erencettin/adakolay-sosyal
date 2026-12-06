@@ -1,9 +1,15 @@
 # İşletme vitrin stickeri: "Bu işletme ada'kolay uygulamasını kullanıyor". YUVARLAK, çap 100 mm, 3 mm taşma payı.
 # Çıktı: ../sticker/adakolay-sticker-isletme-baski.pdf, -kesim-cizgisi.pdf, -onizleme.png
-import asyncio, os
+import asyncio, os, base64, segno
 from playwright.async_api import async_playwright
 D=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(D,'..','sticker'); os.makedirs(OUT,exist_ok=True)
 LOGO=open(os.path.join(D,'logo_beyaz.svgpath')).read().split('\n',1)[1]
+PLAY='https://play.google.com/store/apps/details?id=com.adakolay.adakolay'
+APPS='https://apps.apple.com/tr/app/adakolay/id6807188880?l=tr'
+def qrs(u,x,y,sz):
+    return segno.make(u,error='m',micro=False).svg_inline(dark='#171412',light='#ffffff',border=0,scale=1,omitsize=True).replace('<svg ',f'<svg x="{x}" y="{y}" width="{sz}" height="{sz}" ',1)
+gp='data:image/png;base64,'+base64.b64encode(open(f'{D}/rozetler/google-play.png','rb').read()).decode()
+ap='data:image/svg+xml;base64,'+base64.b64encode(open(f'{D}/rozetler/app-store.svg','rb').read()).decode()
 B=3; S=100; ORG,DK='#FF5A2D','#171412'
 import json
 LG=json.load(open(os.path.join(D,'logo_ayri.json')))
@@ -39,8 +45,12 @@ svg{{display:block;font-family:'Poppins',sans-serif}}</style></head><body>
 <circle cx="50" cy="50" r="50" fill="{ORG}" stroke="{ORG}" stroke-width="{sw}"/>
 <circle cx="50" cy="50" r="47.6" fill="none" stroke="#FFD6C2" stroke-width=".6"/>
 <circle cx="50" cy="50" r="36.4" fill="#FFD6C2"/><circle cx="50" cy="50" r="34.8" fill="#FFF8F2"/>
-<circle cx="50" cy="41.2" r="5.2" fill="{ORG}"/><path d="M47.5 41.3l1.9 1.9 3.4-4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<g transform="translate(25 51.6) scale({50/LG['w']:.6f})"><path fill-rule="evenodd" fill="{DK}" d="{LG['ada']}"/><path fill-rule="evenodd" fill="{ORG}" d="{LG['kolay']}"/></g>
+<circle cx="50" cy="27" r="3.7" fill="{ORG}"/><path d="M48.2 27.1l1.4 1.4 2.5-2.9" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(28 33.3) scale({44/LG['w']:.6f})"><path fill-rule="evenodd" fill="{DK}" d="{LG['ada']}"/><path fill-rule="evenodd" fill="{ORG}" d="{LG['kolay']}"/></g>
+<rect x="26.5" y="48" width="22" height="22" rx="2.6" fill="#fff" stroke="#FFD6C2" stroke-width=".5"/>{qrs(PLAY,27.7,49.2,19.6)}
+<rect x="51.5" y="48" width="22" height="22" rx="2.6" fill="#fff" stroke="#FFD6C2" stroke-width=".5"/>{qrs(APPS,52.7,49.2,19.6)}
+<image href="{gp}" x="29.2" y="72.4" width="16.6" height="4.9" preserveAspectRatio="xMidYMid meet"/>
+<image href="{ap}" x="54.4" y="72.4" width="16.6" height="4.9" preserveAspectRatio="xMidYMid meet"/>
 <text font-weight="900" font-size="5" fill="#fff" letter-spacing="1.4" text-anchor="middle"><textPath href="#ta" startOffset="50%">BU İŞLETME</textPath></text>
 <text font-weight="900" font-size="5" fill="#fff" letter-spacing="1.1" text-anchor="middle"><textPath href="#ba" startOffset="50%">UYGULAMASINI KULLANIYOR</textPath></text>
 </svg></body></html>'''
