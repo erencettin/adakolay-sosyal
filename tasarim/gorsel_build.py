@@ -486,7 +486,7 @@ D['nkb1']=lambda: f"""{NK_CSS}<div class=c style="background:#171412;color:#fff"
 <div style="height:70px"></div>
 <h1 style="font-size:100px">Bülten'de<br>ne görürsün?<br><span style="color:#FF5A2D">Nasıl paylaşırsın?</span></h1>
 <div class=sub style="color:#d9d2cb">Adanın duyuruları, kesintileri ve anketleri tek yerde.</div>
-<div class=vis style="display:flex;flex-direction:column;justify-content:flex-end;gap:26px"><div style="display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:2">{_chip('Duyuru','#FF5A2D','#fff')}{_chip('Kesinti')}{_chip('Anket')}</div>
+<div class="vis mid1" style="display:flex;flex-direction:column;justify-content:flex-end;gap:26px"><div style="display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:2">{_chip('Duyuru','#FF5A2D','#fff')}{_chip('Kesinti')}{_chip('Anket')}</div>
 <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2">{nkdots(0)}<div class=swipe>Kaydır <span style="color:#FF5A2D">→</span></div></div></div></div>"""
 D['nkb2']=lambda: nk_slide(1,'bulten','mega','Bülten','Bültende ne görürsün?',[('Duyurular','Adanla ilgili duyurular'),('Kesintiler','Adandaki kesinti haberleri'),('Anketler','Adana dair anketler')])
 D['nkb3']=lambda: f"""{NK_CSS}<div class=c style="background:#F8F5F2;color:#171412">
@@ -495,7 +495,7 @@ D['nkb3']=lambda: f"""{NK_CSS}<div class=c style="background:#F8F5F2;color:#1714
 <div style="height:50px"></div>
 <h1 style="font-size:104px;color:#171412">Adanı seç,<br><span style="color:#FF5A2D">ilk sen öğren.</span></h1>
 <div class=sub style="color:#5a504a">Bülten yalnızca seçtiğin adadan getirir.</div>
-<div class=vis style="display:flex;flex-direction:column;justify-content:center;gap:22px">{''.join(f'<div style="background:#fff;border:3px solid #FBD5C5;border-radius:36px;padding:30px 40px;display:flex;align-items:center;gap:30px;box-shadow:0 8px 0 rgba(23,20,18,.08);position:relative;z-index:2"><div style="width:18px;height:62px;background:#FF5A2D;border-radius:6px"></div><div style="font-weight:700;font-size:56px;letter-spacing:-.03em">{n}</div></div>' for n in ['Kınalıada','Burgazada','Heybeliada','Büyükada'])}</div>
+<div class=vis style="display:flex;flex-direction:column;justify-content:center;gap:22px">{''.join(f'<div class=c3 style="background:#fff;border:3px solid #FBD5C5;border-radius:36px;padding:30px 40px;display:flex;align-items:center;gap:30px;box-shadow:0 8px 0 rgba(23,20,18,.08);position:relative;z-index:2"><div style="width:18px;height:62px;background:#FF5A2D;border-radius:6px"></div><div style="font-weight:700;font-size:56px;letter-spacing:-.03em">{n}</div></div>' for n in ['Kınalıada','Burgazada','Heybeliada','Büyükada'])}</div>
 <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;margin-top:26px">{nkdots(2)}<div class=swipe>Kaydır <span style="color:#FF5A2D">→</span></div></div></div>"""
 D['nkb4']=lambda: f"""{NK_CSS}<div class=c style="background:#FF5A2D;color:#fff">
 <div class=blob style="width:900px;height:900px;left:-420px;bottom:-460px;background:#E84A1F"></div><div class=blob style="width:700px;height:700px;right:-300px;top:-300px;background:#FF7A52"></div>
@@ -503,7 +503,7 @@ D['nkb4']=lambda: f"""{NK_CSS}<div class=c style="background:#FF5A2D;color:#fff"
 <div style="height:70px"></div>
 <h1 style="font-size:98px">Adaya<br>duyuracağın<br><span style="color:#171412">bir şey mi var?</span></h1>
 <div class=sub style="color:#fff;font-size:42px;max-width:900px">Bülten'de paylaşabilirsin. Bize yaz.</div>
-<div class=vis style="display:flex;flex-direction:column;justify-content:flex-end;gap:26px"><div style="display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:2">{_chip('Duyuru','#171412','#fff')}{_chip('Kesinti bilgisi')}{_chip('Anket')}</div>
+<div class="vis mid1" style="display:flex;flex-direction:column;justify-content:flex-end;gap:26px"><div style="display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:2">{_chip('Duyuru','#171412','#fff')}{_chip('Kesinti bilgisi')}{_chip('Anket')}</div>
 <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;color:#fff">{nkdots(3)}<div class=swipe>Kaydır <span style="color:#171412">→</span></div></div></div></div>"""
 D['nkb5']=lambda: nk_slide(4,'ilan','mega','Paylaşım',"Bülten'de 3 adımda.",[('Bize yaz','Instagram DM ile ulaş'),('Ne duyuracağını ilet','Duyuru, kesinti ya da anket; hangi ada?'),('Adalıya ulaş',"Paylaşımın Bülten'de görünür")])
 D['nkb6']=lambda: f"""{NK_CSS}<div class=c style="background:#171412;color:#fff">
@@ -514,6 +514,16 @@ D['nkb6']=lambda: f"""{NK_CSS}<div class=c style="background:#171412;color:#fff"
 <div class=sub style="color:#d9d2cb">Bülten'de paylaşmak için bize DM'den yaz.</div>
 <style>.nk6 .bdg span{{background:#171412!important;color:#fff!important}}</style><div class="vis nk6" style="display:flex;flex-direction:column;justify-content:flex-end;gap:26px"><div style="background:#fff;color:#171412;border-radius:38px;padding:36px 40px;display:flex;flex-direction:column;gap:22px;position:relative;z-index:2"><div style="font-weight:700;font-size:54px;letter-spacing:-.03em">Linke tıkla, indir.</div>{badge_row().replace('class=bdg','class=bdg style="gap:18px"')}<div style="font-size:28px;color:#5a504a">Google Play ve App Store'da "adakolay"</div></div>
 <div style="display:flex;justify-content:flex-end">{nkdots(5)}</div></div></div>"""
+
+# Bülten carousel'inin STORY sürümleri (1080x1920; sırayla dokunarak geçilir, "Kaydır"/nokta yok)
+import re as _re
+def _story(f):
+    def g():
+        h=f()
+        h=_re.sub(r'<div class=nkd>.*?</div>','',h,flags=_re.S); h=_re.sub(r'<div class=swipe>.*?</div>','',h,flags=_re.S)
+        return '<style>.story .stept{font-size:60px}.story .steps2{font-size:38px;margin-top:10px}.story .stepn{width:116px;height:116px;font-size:70px}.story .stepc{padding:44px 48px;gap:40px}.story .flow{gap:40px}.story .flow .stepc:not(:last-child)::after{left:104px;height:40px}.story .sub{font-size:42px!important}.story .mid1{justify-content:center!important;gap:40px!important}.story .c3{padding:50px 54px!important}.story .c3>div:last-child{font-size:70px!important}.story .c3>div:first-child{height:80px!important}.story .chip,.story .vis span{font-size:44px!important}</style>'+h
+    return g
+for _i in range(1,7): D[f'nkb{_i}_s']=_story(D[f'nkb{_i}'])
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 def fmts(n):
     # carousel slaytları yalnızca gönderi, nkstory yalnızca story üretir
