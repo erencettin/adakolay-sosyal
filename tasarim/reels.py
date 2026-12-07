@@ -188,6 +188,18 @@ REELS['reel_app_reklam']=[
  ('sea','Dört ada, tek uygulama',f'Adanı seç, {O}hepsi senin için.{Z}','Kınalıada · Burgazada · Heybeliada · Büyükada','pin'),
  ('orange','Şimdi indir',f'Linke tıkla, {K}indir.{Z}','','check')]
 NOVOICE|={'reel_app_reklam'}
+REELS['reel_app_ekran']=[
+ ('cream','Adalar uygulaması',f'Adada her şey {O}tek uygulamada.{Z}','Kınalıada · Burgazada · Heybeliada · Büyükada','sun'),
+ ('dark','1 · Bülten',f'Adanda olanı {O}ilk sen{Z} öğren.','','mega'),
+ ('cream','2 · Topluluk',f'Adanın sesi, {O}bir akışta.{Z}','','chat'),
+ ('sea','3 · Tarifeler',f'İskeleni seç, {O}seferleri gör.{Z}','','ferry'),
+ ('sea','3 · Tarifeler',f'Vapuru {O}kaçırma.{Z}','','ferry'),
+ ('sand','4 · İlanlar',f'Adada al, {O}adada sat.{Z}','','tag'),
+ ('teal','5 · Yerel hizmetler',f'Eczaneden ustaya, {OT}ada bir arada.{Z}','','cross'),
+ ('dark','Yakında',f'Online yemek ve market {O}geliyor.{Z}','Adanın yemek ve market siparişi de bu uygulamada olacak.','cart'),
+ ('orange','Şimdi indir',f'Linke tıkla, {K}indir.{Z}','','check')]
+NOVOICE|={'reel_app_ekran'}
+DUR={'reel_app_ekran':[3.4,3.6,3.6,3.6,3.6,3.6,3.6,3.4,3.8]}
 REELS['reel_app_seferler_hatirlatici']=[
  ('dark','Tarifeler',f'Vapura {O}yetişecek misin?{Z}','Seferlere bak, hatırlatıcı kur.','cover'),
  ('cream','1 · İskeleleri seç',f'Nereden, {O}nereye?{Z}','Kalkış ve varış iskelesini seç.','e1'),
@@ -231,6 +243,50 @@ def _rek_scene(th,i,n,kick,title,body,icon=None,items=None):
         h=h.replace('</p></div></div></body>','</p>'+b+'</div></div></body>')
     return h
 styles.STYLE['reel_app_reklam']=_rek_scene
+
+import io as _io
+_EK=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ekran','app')
+_EKC={}
+def _ek(n):
+    if n not in _EKC:
+        from PIL import Image
+        im=Image.open(f'{_EK}/{n}.jpg'); b=_io.BytesIO(); im.save(b,'JPEG',quality=90)
+        _EKC[n]=(im.width,im.height,'data:image/jpeg;base64,'+_b64.b64encode(b.getvalue()).decode())
+    return _EKC[n]
+def _card(n,w,x,y,rot=0,z=2):
+    cw,ch,u=_ek(n); h=int(w*ch/cw)
+    return f'<img src="{u}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({rot}deg);z-index:{z};border-radius:54px;box-shadow:0 34px 70px rgba(0,0,0,.30),0 0 0 6px rgba(255,255,255,.9)">'
+def _chip(t,x,y,rot,bg,fg,fs=36,z=6):
+    return f'<div style="position:absolute;left:{x}px;top:{y}px;transform:rotate({rot}deg);z-index:{z};background:{bg};color:{fg};font-weight:700;font-size:{fs}px;padding:18px 34px;border-radius:99px;box-shadow:0 8px 0 rgba(23,20,18,.18);white-space:nowrap">{t}</div>'
+_EKCSS='<style>.tt{position:absolute;left:80px;top:268px;width:920px;z-index:5}.tt .kick{margin-bottom:26px}.tt h1{font-size:92px;animation:none}</style>'
+def _ek_scene(th,i,n,kick,title,body,icon=None,items=None):
+    h=scene(th,i,n,kick,title,body,icon,items)
+    if i>=n-2: return _rek_scene(th,i,n,kick,title,body,icon,items)
+    bg,fg,bl,tile,soft=T[th]; dark=th in('dark','sea')
+    A=('#FF5A2D','#fff'); B=('#fff','#171412') if dark else ('#171412','#fff')
+    ch=lambda t,x,y,r,k=0,fs=36:_chip(t,x,y,r,*(A if k==0 else B),fs=fs)
+    L=[]
+    if i==0:
+        L=[_card('t_sonuc',470,30,800,-8,2),_card('yerel',470,580,800,8,2),_card('bulten',560,260,690,0,3)]
+        L.append(f'<div style="position:absolute;left:80px;top:560px;font-size:40px;font-weight:500;color:{soft};z-index:5">{body}</div>')
+    elif i==1:
+        L=[_card('bulten',620,410,640,3),ch('Duyuru',60,760,-5,0),ch('Haber',90,900,4,1),ch('Anket',60,1040,-4,0),ch('Adanı seç',100,1230,3,1,34)]
+    elif i==2:
+        L=[ch('Soru sor',70,600,-3,0),ch('Fotoğraf',360,620,3,1),ch('Video',620,600,-3,0),_card('top_feed',500,40,760,-4,2),_card('top_yeni',500,540,860,4,3)]
+    elif i==3:
+        L=[ch('Şehir Hatları',60,610,-3,1),ch('Mavi Marmara',400,630,3,0),_card('t_bos',500,40,780,-5,2),_card('t_sonuc',540,500,700,4,3)]
+    elif i==4:
+        L=[_card('t_hat',640,400,640,3)]+[ch(f'{d} dk',70+(k%2)*10,760+k*130,(-4,3,-3,4,-2)[k],k%2,40) for k,d in enumerate((5,10,15,30,60))]+[f'<div style="position:absolute;left:60px;top:1430px;width:320px;font-size:34px;font-weight:600;line-height:1.3;color:{soft};z-index:5">Kalkıştan önce haber verir.</div>']
+    elif i==5:
+        L=[ch('İlanını ver',70,610,-3,0),ch('Telefonla ulaş',400,630,3,1),_card('ilan1',520,40,790,-4,2),_card('ilan_bike',520,520,740,4,3)]
+    elif i==6:
+        L=[_card('yerel',620,410,630,-3)]+[ch(t,40+(k%2)*20,720+k*140,(-4,3,-3,4)[k],k%2,32) for k,t in enumerate(('Nöbetçi eczane','Berber / Kuaför','Otel / Pansiyon','Doktor / Klinik'))]
+    top=h.split('<div class="mid')[0]
+    top=top.replace('</style></head>',_EKCSS[7:-8]+'</style></head>') if False else top
+    t=f'<div class=tt><div class=kick>{kick}</div><h1>{title}</h1></div>'
+    out=top+t+''.join(L)+'</div></body></html>'
+    return out.replace('</style></head>',_EKCSS.replace('<style>','').replace('</style>','')+'</style></head>',1)
+styles.STYLE['reel_app_ekran']=_ek_scene
 def dur(p): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))
 def tts(text):
     h=hashlib.md5(text.encode()).hexdigest()[:10]; p=f'{TMP}/ses_{h}.mp3'
@@ -304,7 +360,7 @@ def video(name,n,Ds,starts,vo,total,seed):
     Image.open(f'{TMP}/{name}_cover.png').convert('RGB').save(f'{OUT}/{name}_cover.jpg',quality=92)
 for seed,(name,sc) in enumerate(REELS.items()):
     if name in NOVOICE:
-        X=0.6; vo=[]; Ds=[3.4 if len(sc)>6 else 3.8]*len(sc)
+        X=0.6; vo=[]; Ds=DUR.get(name) or [3.4 if len(sc)>6 else 3.8]*len(sc)
     else:
         X=0.5; vo=[tts(t) for t in SES[name]]; assert len(vo)==len(sc),name
         Ds=[max(3.6,dur(v)+1.1) for v in vo]
