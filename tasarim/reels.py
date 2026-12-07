@@ -287,10 +287,10 @@ def _ek_scene(th,i,n,kick,title,body,icon=None,items=None):
     out=top+t+''.join(L)+'</div></body></html>'
     return out.replace('</style></head>',_EKCSS.replace('<style>','').replace('</style>','')+'</style></head>',1)
 styles.STYLE['reel_app_ekran']=_ek_scene
-REELS['reel_app_film']=[('ink','','','','sun')]*10
+REELS['reel_app_film']=[('ink','','','','sun')]*11
 NOVOICE|={'reel_app_film'}
-DUR['reel_app_film']=[3.0,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.8]
-TRANS={'reel_app_film':['fadeblack','smoothleft','smoothleft','smoothleft','smoothup','smoothleft','smoothleft','circleopen','fade']}
+DUR['reel_app_film']=[3.0,3.2,3.2,3.2,3.2,3.2,3.2,3.2,3.6,3.2,3.8]
+TRANS={'reel_app_film':['fadeblack','smoothleft','smoothleft','smoothleft','smoothup','smoothleft','smoothleft','smoothleft','circleopen','fade']}
 import film
 styles.STYLE['reel_app_film']=lambda th,i,n,kick,title,body,icon=None,items=None: film.html(i,n,IC)
 def dur(p): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))

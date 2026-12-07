@@ -80,7 +80,8 @@ def html(i,n,IC):
     if i==5: return scn('sea','3 · TARİFELER',f'Vapuru<br>{S("#FF8A63")}kaçırma.{Z}',['5 dk','10 dk','15 dk','30 dk','60 dk'],'f_t_hat','03')
     if i==6: return scn('sand','4 · İLANLAR',f'Adada al,<br>{O}adada sat.{Z}',['İlanını ver','Telefonla ulaş'],'f_ilan','04')
     if i==7: return scn('teal','5 · YEREL HİZMETLER',f'<span style="font-size:90px">Eczaneden ustaya,<br>{T}ada bir arada.{Z}</span>',['Nöbetçi eczane','Berber','Usta'],'f_yerel','05')
-    if i==8:
+    if i==8: return scn('cream','6 · MARTI · DİJİTAL ASİSTAN',f'Sor,<br>{O}Martı{Z} bulsun.',['Vapur saati','Açık işletme','Nöbetçi eczane'],'f_marti','06')
+    if i==9:
         bg,fg,soft,ac,gl=TH['ink']
         b='<div class=glow style="width:800px;height:800px;left:140px;top:500px;background:#FF5A2D"></div>'
         b+='<div style="position:absolute;left:30px;top:440px;z-index:3;font-weight:800;font-size:236px;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:4px #FF5A2D;transform:rotate(-7deg);white-space:nowrap;opacity:.8">YAKINDA</div>'
