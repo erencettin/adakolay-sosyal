@@ -267,8 +267,13 @@
           "story": "2026-12-10/new_nkb1_s_story.jpg",
           "caption": "Bülten'de ne görürsün, nasıl paylaşırsın? 📣\nDuyurular, kesintiler ve anketler: seçtiğin adadan, tek yerde.\nAdaya duyuracağın bir şey mi var? Bülten'de paylaşabilirsin:\n1️⃣ Bize yaz: DM at ya da info@adakolay.com'a mail gönder.\n2️⃣ Ne duyuracağını ilet: duyuru, kesinti ya da anket; hangi ada?\n3️⃣ Adalıya ulaş: paylaşımın Bülten'de görünür.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
           "alt": "6 slaytlık Bülten anlatımı: Bülten'de ne görürsün, nasıl paylaşırsın; bize yaz, duyuruyu ilet, adalıya ulaş.",
-          "status": "pending",
-          "note": "Kullanıcı isteğiyle 7 Aralık 13:00 için öne alındı"
+          "status": "published",
+          "note": "Kullanıcı isteğiyle 7 Aralık 13:00 için öne alındı",
+          "published_at": "2026-12-07T13:00:00+03:00",
+          "media_id": "17935727412162730",
+          "story_id": "18084911780592853",
+          "fb_post_id": "1498479103346137_122103420435569524",
+          "fb_story_id": "2047602036272342"
         },
         {
           "id": "reel_app_hangi_ada",
@@ -479,7 +484,12 @@
           "story": "2026-12-02/new_barkod_story.jpg",
           "caption": "Barkodu okut, satış tamam. 🛒\n1️⃣ Okut: barkodlu satış.\n2️⃣ Sat: tek ekranda.\n3️⃣ İzle: stok takibi.\nMarketiniz için ada'kolay.\nÜcretsiz demo için DM. Kart bilgisi istenmez.\nadakolay.com\n\n#marketprogramı #barkod #stoktakibi #kasaprogramı #adakolay #pos",
           "alt": "Turuncu zeminde barkod çizimi ve Okut, Sat, İzle adımları.",
-          "status": "pending"
+          "status": "published",
+          "published_at": "2026-12-07T13:00:00+03:00",
+          "media_id": "18103251287453023",
+          "story_id": "18139063798656306",
+          "fb_post_id": "1498479103346137_122103420813569524",
+          "fb_story_id": "1474930097379328"
         },
         {
           "id": "pos_07_odeme",
