@@ -40,10 +40,10 @@ def call(n,w,x,y,rot=0):
     cw,ch,u=img(n); h=int(w*ch/cw)
     return f'<img class=call src="{u}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({rot}deg)">'
 
-def phone(n,w,x,y,z=5):
+def phone(n,w,x,y,z=5,fade=False):
     cw,ch,u=img(n); sc=(w-24)/cw; h=int(ch*sc)+24
     return (f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:{int(w*.115)}px;background:#0c0c0e;padding:12px;z-index:{z};'
-            f'box-shadow:0 50px 90px rgba(0,0,0,.38),0 0 0 3px rgba(255,255,255,.22) inset,0 0 0 2px rgba(0,0,0,.5)">'
+            f'box-shadow:0 50px 90px rgba(0,0,0,.38),0 0 0 3px rgba(255,255,255,.22) inset,0 0 0 2px rgba(0,0,0,.5);'+('-webkit-mask-image:linear-gradient(#000 80%,transparent 100%)' if fade else '')+'">'
             f'<img src="{u}" style="width:100%;height:100%;display:block;border-radius:{int(w*.115)-12}px">'
             '</div>')
 def chiprow(th,items):
@@ -87,7 +87,8 @@ def html(i,n,IC):
         b+='<div style="position:absolute;left:30px;top:440px;z-index:3;font-weight:800;font-size:236px;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:4px #FF5A2D;transform:rotate(-7deg);white-space:nowrap;opacity:.8">YAKINDA</div>'
         b+=f'<div style="position:absolute;left:80px;top:760px;z-index:8"><div style="width:260px;height:260px;border-radius:74px;background:#FF5A2D;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 0 rgba(0,0,0,.35)"><svg width="150" height="150" viewBox="0 0 80 80">{IC["cart"]}</svg></div><div style="font-weight:800;font-size:116px;line-height:1.03;letter-spacing:-.045em;margin-top:56px">Online yemek<br>ve market<br>{O}geliyor.{Z}</div><div style="font-size:42px;margin-top:34px;color:#cfc7c0;max-width:860px">Adanın yemek ve market siparişi de bu uygulamada olacak.</div></div>'
         return frame('ink',i,n,b)
-    # CTA
+    return cta(i,n)
+def cta(i,n):
     d=os.path.join(_D,'rozetler')
     gp='data:image/png;base64,'+base64.b64encode(open(f'{d}/google-play.png','rb').read()).decode()
     ap='data:image/svg+xml;base64,'+base64.b64encode(open(f'{d}/app-store.svg','rb').read()).decode()
@@ -95,3 +96,35 @@ def html(i,n,IC):
     b+=f'<div style="display:flex;gap:24px;margin-top:64px"><img src="{gp}" style="height:128px"><img src="{ap}" style="height:128px"></div><div style="font-size:38px;font-weight:600;margin-top:34px">Google Play ve App Store\'da "adakolay"</div>'
     b+='<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:56px">'+''.join(f'<span style="background:#171412;color:#fff;font-weight:700;font-size:32px;padding:16px 32px;border-radius:99px">{a}</span>' for a in ['Kınalıada','Burgazada','Heybeliada','Büyükada'])+'</div></div>'
     return frame('fire',i,n,b)
+
+CATS=['İkinci el eşya','Bisiklet &amp; elektrikli araç','Tekne &amp; deniz','Ücretsiz veriyorum','İş ilanları','Özel ders','Bakıcı &amp; ev işleri']
+def html_ilan(i,n,IC):
+    O='<span style="color:#FF5A2D">'; Z='</span>'
+    def scn(th,eb,t,chips,name,gh,fade=False):
+        bb=title(th,eb,t)+'<div class=ring style="left:-20px;top:610px"></div>'+chiprow(th,chips)+phone(name,600,240,730,5,fade)
+        return frame(th,i,n,bb,gh)
+    if i==0:
+        b='<div class=glow style="width:700px;height:700px;right:-250px;top:300px;background:#FF5A2D"></div>'
+        b+=f'<div style="position:absolute;left:80px;top:600px;z-index:8;font-weight:800;font-size:146px;line-height:1.02;letter-spacing:-.055em">İlanını ver,<br>{O}adalıya<br>ulaş.{Z}</div><div style="position:absolute;left:80px;top:1130px;z-index:8;font-size:42px;font-weight:500;color:#cfc7c0">Adalar uygulaması · İlanlar</div>'
+        b+=''.join(pill(t,80,1230+k*112,0,'rgba(255,255,255,.10)','#fff',40) for k,t in enumerate(['Adada al, adada sat','5 adımda ilan ver']))
+        return frame('ink',i,n,b)
+    if i==1:
+        cols=[('#171412','#fff'),('#FF5A2D','#fff'),('#fff','#171412')]
+        b=title('sand','İLANLAR · KATEGORİLER',f'Ne ilan<br>{O}verebilirsin?{Z}')
+        b+='<div style="position:absolute;left:80px;top:640px;width:920px;z-index:8;display:flex;flex-wrap:wrap;gap:30px">'+''.join(f'<div style="background:{cols[k%3][0]};color:{cols[k%3][1]};font-weight:700;font-size:56px;padding:38px 60px;border-radius:99px;box-shadow:0 10px 0 rgba(23,20,18,.16)">{c}</div>' for k,c in enumerate(CATS))+'</div>'
+        return frame('sand',i,n,b,'İlan')
+    if i==2: return scn('sand','1 · KATEGORİ VE FOTOĞRAF',f'Kategoriyi seç,<br>{O}fotoğraf ekle.{Z}',['Kategori','10 fotoğraf','İlki kapak'],'f_ilan','01')
+    if i==3: return scn('sand','2 · BİLGİLER',f'Başlık, fiyat,<br>{O}ada / mahalle.{Z}',['Başlık','Açıklama','Fiyat','Ada'],'f_ilan2','02')
+    if i==4:
+        b=title('ink','3 · ONAY',f'Onaya gönder,<br>{O}yayına girsin.{Z}')+'<div class=glow style="width:700px;height:700px;right:-250px;top:700px;background:#FF5A2D"></div>'
+        st=[('Formu doldur','Kategori, fotoğraf, bilgiler'),('Onaya gönder','Tek dokunuş'),('İlan yayında','Ada ada görünür')]
+        b+='<div style="position:absolute;left:80px;top:610px;width:920px;z-index:8;display:flex;flex-direction:column;gap:22px">'+''.join(f'<div style="display:flex;align-items:center;gap:30px;background:rgba(255,255,255,.10);border:3px solid rgba(255,255,255,.22);border-radius:40px;padding:30px 40px"><div style="min-width:88px;height:88px;border-radius:50%;background:#FF5A2D;font-weight:800;font-size:50px;display:flex;align-items:center;justify-content:center">{k+1}</div><div><div style="font-weight:700;font-size:56px;letter-spacing:-.03em">{a}</div><div style="font-size:32px;color:#cfc7c0;margin-top:4px">{c}</div></div></div>' for k,(a,c) in enumerate(st))+'</div>'
+        b+=call('c_onay',920,80,1280,0)
+        return frame('ink',i,n,b,'03')
+    if i==5: return scn('sand','4 · YAYINDA',f'İlanın yayında,<br>{O}adalı görsün.{Z}',['Yayında','Fotoğraf','Ada seçimi'],'f_ilan_det','04',True)
+    if i==6:
+        b=title('cream','ALICI İÇİN',f'Alıcıysan,<br>{O}satıcıya ulaş.{Z}')
+        st=[('İlanı bul','Adanın ilanlarına bak'),('Telefonla ulaş','Satıcıyla doğrudan görüş'),('Ödeme ve teslim','Alıcı ile satıcı arasında')]
+        b+='<div style="position:absolute;left:80px;top:640px;width:920px;z-index:8;display:flex;flex-direction:column;gap:36px">'+''.join(f'<div style="display:flex;align-items:center;gap:30px;background:#fff;border-radius:44px;padding:56px 48px;box-shadow:0 12px 0 rgba(23,20,18,.08)"><div style="min-width:96px;height:96px;border-radius:50%;background:#171412;color:#fff;font-weight:800;font-size:54px;display:flex;align-items:center;justify-content:center">{k+1}</div><div><div style="font-weight:700;font-size:58px;letter-spacing:-.03em">{a}</div><div style="font-size:34px;color:#5a504a;margin-top:4px">{c}</div></div></div>' for k,(a,c) in enumerate(st))+'</div>'
+        return frame('cream',i,n,b,'İlan')
+    return cta(i,n)

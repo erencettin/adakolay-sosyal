@@ -293,6 +293,11 @@ DUR['reel_app_film']=[3.6,3.6,3.6,3.2,3.2,3.2,3.2,3.2,3.6,3.2,3.8]
 TRANS={'reel_app_film':['fadeblack','smoothleft','smoothleft','smoothleft','smoothup','smoothleft','smoothleft','smoothleft','circleopen','fade']}
 import film
 styles.STYLE['reel_app_film']=lambda th,i,n,kick,title,body,icon=None,items=None: film.html(i,n,IC)
+REELS['reel_app_ilan']=[('ink','','','','sun')]*8
+NOVOICE|={'reel_app_ilan'}
+DUR['reel_app_ilan']=[3.4,3.8,3.8,3.8,3.8,3.8,3.6,3.8]
+TRANS['reel_app_ilan']=['fadeblack','smoothleft','smoothleft','smoothleft','smoothup','smoothleft','fade']
+styles.STYLE['reel_app_ilan']=lambda th,i,n,kick,title,body,icon=None,items=None: film.html_ilan(i,n,IC)
 def dur(p): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))
 def tts(text):
     h=hashlib.md5(text.encode()).hexdigest()[:10]; p=f'{TMP}/ses_{h}.mp3'
