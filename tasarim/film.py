@@ -28,7 +28,7 @@ h1{font-weight:700;font-size:104px;line-height:1.02;letter-spacing:-.04em}
 .glow{position:absolute;border-radius:50%%;filter:blur(90px);opacity:.55;z-index:2}
 .card{position:absolute;border-radius:58px;z-index:5;box-shadow:0 44px 80px rgba(0,0,0,.34),0 0 0 7px rgba(255,255,255,.95),0 0 0 9px rgba(23,20,18,.06)}
 .call{position:absolute;border-radius:40px;z-index:7;box-shadow:0 30px 60px rgba(0,0,0,.34),0 0 0 6px #fff}
-.back{position:absolute;border-radius:62px;z-index:4}
+.ring{position:absolute;width:1120px;height:1120px;border-radius:50%%;border:3px solid rgba(255,255,255,.18);z-index:2}.back{position:absolute;border-radius:62px;z-index:4}
 .pill{position:absolute;z-index:9;font-weight:700;white-space:nowrap;border-radius:99px;box-shadow:0 10px 0 rgba(23,20,18,.18)}
 '''%GRAIN
 def prog(i,n): return '<div class=prog>'+''.join(f'<i class="{"on" if k==i else ""}"></i>' for k in range(n))+'</div>'
@@ -39,6 +39,17 @@ def card(n,w,x,y,rot=0,back=None):
 def call(n,w,x,y,rot=0):
     cw,ch,u=img(n); h=int(w*ch/cw)
     return f'<img class=call src="{u}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({rot}deg)">'
+
+def phone(n,w,x,y,z=5):
+    cw,ch,u=img(n); sc=(w-24)/cw; h=int(ch*sc)+24
+    return (f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:{int(w*.115)}px;background:#0c0c0e;padding:12px;z-index:{z};'
+            f'box-shadow:0 50px 90px rgba(0,0,0,.38),0 0 0 3px rgba(255,255,255,.22) inset,0 0 0 2px rgba(0,0,0,.5)">'
+            f'<img src="{u}" style="width:100%;height:100%;display:block;border-radius:{int(w*.115)-12}px">'
+            '</div>')
+def chiprow(th,items):
+    bg,fg,soft,ac,gl=TH[th]; dark=th in('ink','sea')
+    st='background:rgba(255,255,255,.14);border:3px solid rgba(255,255,255,.4);color:#fff' if dark else 'background:rgba(23,20,18,.06);border:3px solid rgba(23,20,18,.22);color:'+fg
+    return '<div style="position:absolute;left:80px;top:590px;z-index:8;display:flex;gap:14px;flex-wrap:nowrap">'+''.join(f'<div style="{st};font-weight:600;font-size:32px;padding:14px 28px;border-radius:99px;white-space:nowrap"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#FF5A2D;margin-right:12px"></span>{t}</div>' for t in items)+'</div>'
 def pill(t,x,y,rot,bg,fg,fs=38): return f'<div class=pill style="left:{x}px;top:{y}px;transform:rotate({rot}deg);background:{bg};color:{fg};font-size:{fs}px;padding:20px 40px">{t}</div>'
 def frame(th,i,n,body,ghost=None,logo=True):
     bg,fg,soft,ac,gl=TH[th]
@@ -58,32 +69,17 @@ def html(i,n,IC):
     if i==1:
         b='<div class=glow style="width:800px;height:800px;left:140px;top:900px;background:#FF8A63"></div>'
         b+='<div style="position:absolute;left:0;right:0;top:270px;text-align:center;z-index:8"><div style="font-weight:700;font-size:30px;letter-spacing:.2em;color:#FF5A2D">ADALAR UYGULAMASI</div><div style="font-weight:700;font-size:170px;letter-spacing:-.05em;line-height:1.05;margin-top:12px">ada<span style="color:#FF5A2D">\'kolay</span></div><div style="font-size:42px;font-weight:600;margin-top:8px;color:#5a504a">Adada her şey tek uygulamada.</div></div>'
-        b+=card('t_sonuc',470,10,900,-9)+card('yerel',470,600,900,9)+card('bulten',560,260,800,0)
+        b+=phone('f_t_sonuc',440,40,880,2)+phone('f_yerel',440,600,880,2)+phone('f_bulten',540,270,760,5)
         return frame('cream',i,n,b)
-    if i==2:
-        b=title('ink','1 · BÜLTEN',f'Adanda olanı<br>{O}ilk sen{Z} öğren.')+'<div class=glow style="width:600px;height:600px;right:-100px;top:800px;background:#FF5A2D"></div>'
-        b+=card('bulten',600,430,720,4,(-30,24,-5,'#FF5A2D'))+call('c_chips',620,30,1330,-5)+pill('Adanı seç',70,880,-5,'#FF5A2D','#fff')+pill('Haber',100,1010,4,'#fff','#171412')
-        return frame('ink',i,n,b,'01')
-    if i==3:
-        b=title('cream','2 · TOPLULUK',f'Adanın sesi,<br>{O}bir akışta.{Z}')
-        b+=card('top_feed',520,30,720,-4,(18,22,3,'#FFB596'))+card('top_yeni',500,540,860,4)+call('c_paylas',560,420,640,-3)
-        return frame('cream',i,n,b,'02')
-    if i==4:
-        b=title('sea','3 · TARİFELER',f'İskeleni seç,<br>{S("#FF8A63")}seferleri gör.{Z}')+'<div class=glow style="width:600px;height:600px;left:-150px;top:900px;background:#5CC4D4"></div>'
-        b+=card('t_bos',500,30,780,-5)+card('t_sonuc',540,500,700,4,(26,22,3,'#FF8A63'))+pill('Şehir Hatları',70,640,-3,'#fff','#0E3B47')+pill('Mavi Marmara',420,660,3,'#FF8A63','#171412')
-        return frame('sea',i,n,b,'03')
-    if i==5:
-        b=title('sea','3 · TARİFELER',f'Vapuru<br>{S("#FF8A63")}kaçırma.{Z}')+'<div class=glow style="width:700px;height:700px;right:-250px;top:800px;background:#FF8A63"></div>'
-        b+=card('t_hat',600,440,650,3,(-28,24,-4,'#FF8A63'))+call('c_sefer',470,10,1190,-5)+pill('Haber verir',60,880,-4,'#fff','#0E3B47',36)
-        return frame('sea',i,n,b,'03')
-    if i==6:
-        b=title('sand','4 · İLANLAR',f'Adada al,<br>{O}adada sat.{Z}')
-        b+=card('ilan1',520,40,760,-4,(-16,24,-3,'#FF5A2D'))+card('ilan_bike',520,520,700,4)+pill('İlanını ver',60,640,-4,'#171412','#fff')+pill('Telefonla ulaş',560,1400,3,'#FF5A2D','#fff')
-        return frame('sand',i,n,b,'04')
-    if i==7:
-        b=title('teal','5 · YEREL HİZMETLER',f'Eczaneden ustaya,<br>{T}ada bir arada.{Z}')
-        b+=card('yerel',620,430,720,-3,(-26,22,-5,'#0E6F7C'))+call('c_eczane',640,20,1120,-5)+pill('Berber / Kuaför',50,800,-4,'#0E3B47','#fff',34)+pill('Doktor / Klinik',80,930,3,'#fff','#0E3B47',34)
-        return frame('teal',i,n,b,'05')
+    def scn(th,eb,t,chips,name,gh,w=600,top=730):
+        bb=title(th,eb,t)+f'<div class=ring style="left:{540-560}px;top:{top-120}px"></div>'+chiprow(th,chips)+phone(name,w,(1080-w)//2,top,5)
+        return frame(th,i,n,bb,gh)
+    if i==2: return scn('ink','1 · BÜLTEN',f'Adanda olanı<br>{O}ilk sen{Z} öğren.',['Duyuru','Haber','Anket'],'f_bulten','01')
+    if i==3: return scn('cream','2 · TOPLULUK',f'Adanın sesi,<br>{O}bir akışta.{Z}',['Soru sor','Fotoğraf','Video'],'f_feed','02')
+    if i==4: return scn('sea','3 · TARİFELER',f'İskeleni seç,<br>{S("#FF8A63")}seferleri gör.{Z}',['Şehir Hatları','Mavi Marmara'],'f_t_sonuc','03')
+    if i==5: return scn('sea','3 · TARİFELER',f'Vapuru<br>{S("#FF8A63")}kaçırma.{Z}',['5 dk','10 dk','15 dk','30 dk','60 dk'],'f_t_hat','03')
+    if i==6: return scn('sand','4 · İLANLAR',f'Adada al,<br>{O}adada sat.{Z}',['İlanını ver','Telefonla ulaş'],'f_ilan','04')
+    if i==7: return scn('teal','5 · YEREL HİZMETLER',f'<span style="font-size:90px">Eczaneden ustaya,<br>{T}ada bir arada.{Z}</span>',['Nöbetçi eczane','Berber','Usta'],'f_yerel','05')
     if i==8:
         bg,fg,soft,ac,gl=TH['ink']
         b='<div class=glow style="width:800px;height:800px;left:140px;top:500px;background:#FF5A2D"></div>'
