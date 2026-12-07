@@ -63,8 +63,8 @@ def html(i,n,IC):
     O='<span style="color:#FF5A2D">'; Z='</span>'; T='<span style="color:#0E6F7C">'; S=lambda c:f'<span style="color:{c}">'
     if i==0:
         bg,fg,soft,ac,gl=TH['ink']
-        b=f'<div class=glow style="width:700px;height:700px;right:-250px;top:300px;background:#FF5A2D"></div><div style="position:absolute;left:80px;top:430px;z-index:8;font-weight:800;font-size:178px;line-height:1;letter-spacing:-.055em">Adada<br>bir şey<br>{O}arıyorsun?{Z}</div>'
-        b+=''.join(pill(t,80+k*0,1270+k*118,0,'rgba(255,255,255,.10)','#fff',40).replace('box-shadow:0 10px 0 rgba(23,20,18,.18)','border:3px solid rgba(255,255,255,.35)') for k,t in enumerate(['Vapur saati mi?','İkinci el mi?','Nöbetçi eczane mi?']))
+        b=f'<div class=glow style="width:700px;height:700px;right:-250px;top:300px;background:#FF5A2D"></div><div style="position:absolute;left:80px;top:650px;z-index:8;font-weight:800;font-size:186px;line-height:1;letter-spacing:-.055em">Ada hayatı<br>{O}cebinde.{Z}</div><div style="position:absolute;left:80px;top:1140px;z-index:8;font-size:42px;font-weight:500;color:#cfc7c0">Adalar uygulaması</div>'
+        b+=''.join(pill(t,80+(k%2)*0,1240+k*112,0,'rgba(255,255,255,.10)','#fff',40).replace('box-shadow:0 10px 0 rgba(23,20,18,.18)','border:3px solid rgba(255,255,255,.35)') for k,t in enumerate(['Bülten · Topluluk','Tarifeler · İlanlar','Yerel hizmetler']))
         return frame('ink',i,n,b)
     if i==1:
         b='<div class=glow style="width:800px;height:800px;left:140px;top:900px;background:#FF8A63"></div>'
