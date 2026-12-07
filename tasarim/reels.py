@@ -289,7 +289,7 @@ def _ek_scene(th,i,n,kick,title,body,icon=None,items=None):
 styles.STYLE['reel_app_ekran']=_ek_scene
 REELS['reel_app_film']=[('ink','','','','sun')]*11
 NOVOICE|={'reel_app_film'}
-DUR['reel_app_film']=[3.0,3.2,3.2,3.2,3.2,3.2,3.2,3.2,3.6,3.2,3.8]
+DUR['reel_app_film']=[3.6,3.6,3.6,3.2,3.2,3.2,3.2,3.2,3.6,3.2,3.8]
 TRANS={'reel_app_film':['fadeblack','smoothleft','smoothleft','smoothleft','smoothup','smoothleft','smoothleft','smoothleft','circleopen','fade']}
 import film
 styles.STYLE['reel_app_film']=lambda th,i,n,kick,title,body,icon=None,items=None: film.html(i,n,IC)
@@ -319,6 +319,11 @@ async def render(name,sc,Ds):
 def music(dur_s,bpm,seed,out):
     mf=os.environ.get('MUSIC_FILE')
     if mf:
+        sp=os.environ.get('MUSIC_SPLICE')  # "T1,T2": T1'e kadar çal, T2'den devam et (arada sessiz bölümü atlar)
+        if sp:
+            t1,t2=[float(v) for v in sp.split(',')]
+            fc=f"[0:a]atrim=0:{t1+.3},asetpts=PTS-STARTPTS[a];[0:a]atrim={t2}:{t2+dur_s},asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.3:c1=tri:c2=tri,atrim=0:{dur_s:.2f}[o]"
+            subprocess.run(['ffmpeg','-y','-v','error','-i',mf,'-filter_complex',fc,'-map','[o]','-ar','44100','-ac','2',out],check=True); return
         subprocess.run(['ffmpeg','-y','-v','error','-ss',os.environ.get('MUSIC_SS','0'),'-i',mf,'-t',f'{dur_s:.2f}','-ar','44100','-ac','2',out],check=True); return
     try:
         if os.environ.get('MUZIK','pop')=='pop':
