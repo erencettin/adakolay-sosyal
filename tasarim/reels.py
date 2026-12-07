@@ -177,6 +177,17 @@ REELS['reel_pos_market']=[
  ('cream','5 · Başlamak kolay',f'Windows 10 ve 11\'de {O}çalışır.{Z}','Takıldığında:','desk',['Windows 10 ve 11','Türkçe destek yanında']),
  ('orange','Ücretsiz dene',f'Kart bilgisi {K}istenmez.{Z}','Ücretsiz demo için DM · adakolay.com','check')]
 NOVOICE|={'reel_pos_market'}
+REELS['reel_app_reklam']=[
+ ('cream','Adalar uygulaması',f'Adada her şey {O}tek uygulamada.{Z}','Kınalıada, Burgazada, Heybeliada ve Büyükada için. Hızlı tur:','sun'),
+ ('dark','1 · Bülten',f'Adanda olanı {O}ilk sen{Z} öğren.','Adanı seç, yalnızca o adadan gelsin:','mega',['Duyurular','Kesintiler','Anketler']),
+ ('cream','2 · Topluluk',f'Adanın sesi, {O}bir akışta.{Z}','Komşularınla aynı akışta:','chat',['Soru sor','Fotoğraf ve video paylaş']),
+ ('sea','3 · Tarifeler',f'Vapuru {O}kaçırma.{Z}','Şehir Hatları ve Mavi Marmara seferleri:','ferry',['Kalkış ve varış iskelesini seç','En yakın seferleri gör','Kalkışa kalan süreyi takip et']),
+ ('sand','4 · İlanlar',f'Adada al, {O}adada sat.{Z}','İkinci el alım-satım:','tag',['İlanını ver','Satıcıya telefonla ulaş']),
+ ('teal','5 · Yerel hizmetler',f'Eczaneden ustaya, {OT}ada bir arada.{Z}','Çalışma saatleriyle tek listede:','cross',['Nöbetçi eczane','Veteriner, berber, usta']),
+ ('dark','Yakında',f'Online yemek ve market {O}geliyor.{Z}','Adanın yemek ve market siparişi de bu uygulamada olacak.','cart'),
+ ('sea','Dört ada, tek uygulama',f'Adanı seç, {O}hepsi senin için.{Z}','Kınalıada · Burgazada · Heybeliada · Büyükada','pin'),
+ ('orange','Şimdi indir',f'Linke tıkla, {K}indir.{Z}','','check')]
+NOVOICE|={'reel_app_reklam'}
 REELS['reel_app_seferler_hatirlatici']=[
  ('dark','Tarifeler',f'Vapura {O}yetişecek misin?{Z}','Seferlere bak, hatırlatıcı kur.','cover'),
  ('cream','1 · İskeleleri seç',f'Nereden, {O}nereye?{Z}','Kalkış ve varış iskelesini seç.','e1'),
@@ -208,6 +219,18 @@ X=0.5; FPS=30; ANIM=2.0; VOICE='en-US-AvaMultilingualNeural'
 import hashlib, wave
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import styles; styles.IC.update(IC)
+
+import base64 as _b64
+def _rek_scene(th,i,n,kick,title,body,icon=None,items=None):
+    h=scene(th,i,n,kick,title,body,icon,items)
+    if i==n-1:
+        D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'rozetler')
+        gp='data:image/png;base64,'+_b64.b64encode(open(f'{D}/google-play.png','rb').read()).decode()
+        ap='data:image/svg+xml;base64,'+_b64.b64encode(open(f'{D}/app-store.svg','rb').read()).decode()
+        b=f'<div style="display:flex;gap:22px;margin-top:50px;position:relative;z-index:2"><img src="{gp}" style="height:120px"><img src="{ap}" style="height:120px"></div><div style="font-size:38px;margin-top:30px;font-weight:600">Google Play ve App Store\'da "adakolay"</div>'
+        h=h.replace('</p></div></div></body>','</p>'+b+'</div></div></body>')
+    return h
+styles.STYLE['reel_app_reklam']=_rek_scene
 def dur(p): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))
 def tts(text):
     h=hashlib.md5(text.encode()).hexdigest()[:10]; p=f'{TMP}/ses_{h}.mp3'
