@@ -318,6 +318,8 @@ async def render(name,sc,Ds):
         await b.close()
 def music(dur_s,bpm,seed,out):
     try:
+        if os.environ.get('MUZIK','pop')=='pop':
+            import muzik3; return muzik3.music(dur_s,bpm,seed,out)
         import muzik2; return muzik2.music(dur_s,bpm,seed,out,style=os.environ.get('MUZIK','enerjik'))
     except Exception as e: print('muzik2 yok, eski müzik:',e)
     import numpy as np
