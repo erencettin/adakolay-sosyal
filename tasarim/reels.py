@@ -317,6 +317,9 @@ async def render(name,sc,Ds):
             if i==0: await pg.screenshot(path=f'{TMP}/{name}_cover.png')
         await b.close()
 def music(dur_s,bpm,seed,out):
+    mf=os.environ.get('MUSIC_FILE')
+    if mf:
+        subprocess.run(['ffmpeg','-y','-v','error','-ss',os.environ.get('MUSIC_SS','0'),'-i',mf,'-t',f'{dur_s:.2f}','-ar','44100','-ac','2',out],check=True); return
     try:
         if os.environ.get('MUZIK','pop')=='pop':
             import muzik3; return muzik3.music(dur_s,bpm,seed,out)
