@@ -1,0 +1,100 @@
+# Reklam filmi sahneleri (statik kareler; yalnızca sahneler arası geçiş). Gerçek uygulama ekranları ekran/app/ içinde.
+import os, io, base64
+from PIL import Image
+_D=os.path.dirname(os.path.abspath(__file__)); _EK=os.path.join(_D,'ekran','app'); _C={}
+def img(n):
+    if n not in _C:
+        im=Image.open(f'{_EK}/{n}.jpg'); b=io.BytesIO(); im.save(b,'JPEG',quality=90)
+        _C[n]=(im.width,im.height,'data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode())
+    return _C[n]
+GRAIN="data:image/svg+xml;utf8,"+"%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"
+TH={ # bg, fg, soft, accent, glow
+ 'ink':('radial-gradient(900px 700px at 85% 8%,#3b1d12 0%,transparent 60%),radial-gradient(800px 800px at 0% 100%,#2a1d17 0%,transparent 65%),#171412','#fff','#cfc7c0','#FF5A2D','#FF5A2D'),
+ 'cream':('radial-gradient(900px 700px at 100% 0%,#FFD9C8 0%,transparent 60%),radial-gradient(800px 700px at 0% 100%,#FFE9DD 0%,transparent 60%),#F8F5F2','#171412','#5a504a','#FF5A2D','#FF8A63'),
+ 'sea':('radial-gradient(900px 800px at 100% 0%,#14808E 0%,transparent 60%),radial-gradient(800px 700px at 0% 100%,#0B2F39 0%,transparent 70%),#0E3B47','#fff','#CFE3E6','#FF8A63','#5CC4D4'),
+ 'sand':('radial-gradient(900px 700px at 100% 0%,#FFC796 0%,transparent 60%),radial-gradient(800px 700px at 0% 100%,#F8D9BF 0%,transparent 65%),#F3E5D8','#171412','#5a504a','#FF5A2D','#FF8A63'),
+ 'teal':('radial-gradient(900px 700px at 100% 0%,#9FD7DC 0%,transparent 60%),radial-gradient(800px 700px at 0% 100%,#CDEBEE 0%,transparent 65%),#E3F3F4','#0E3B47','#41666d','#0E6F7C','#0E6F7C'),
+ 'fire':('radial-gradient(1000px 900px at 80% 0%,#FF7A45 0%,transparent 60%),radial-gradient(900px 800px at 0% 100%,#C93A12 0%,transparent 65%),#FF5A2D','#fff','#FFE3DA','#171412','#FFB08F')}
+CSS='''*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;font-family:'Poppins',sans-serif}
+.s{position:relative;width:1080px;height:1920px;overflow:hidden}
+.gr{position:absolute;inset:0;background-image:url("%s");mix-blend-mode:overlay;opacity:.5;z-index:20;pointer-events:none}
+.logo{font-weight:700;font-size:52px;letter-spacing:-.04em}.logo b{color:#FF5A2D}
+.top{position:absolute;left:80px;right:80px;top:150px;display:flex;justify-content:space-between;align-items:center;z-index:9}
+.prog{display:flex;gap:8px}.prog i{width:26px;height:6px;border-radius:4px;background:currentColor;opacity:.22}.prog i.on{background:#FF5A2D;opacity:1;width:56px}
+.ghost{position:absolute;right:20px;top:200px;font-weight:800;font-size:560px;line-height:1;letter-spacing:-.06em;z-index:1;color:transparent}
+.tt{position:absolute;left:80px;top:270px;width:920px;z-index:8}
+.eb{display:flex;align-items:center;gap:18px;font-weight:700;font-size:30px;letter-spacing:.2em;margin-bottom:26px}.eb:before{content:"";width:64px;height:6px;border-radius:4px;background:#FF5A2D}
+h1{font-weight:700;font-size:104px;line-height:1.02;letter-spacing:-.04em}
+.glow{position:absolute;border-radius:50%%;filter:blur(90px);opacity:.55;z-index:2}
+.card{position:absolute;border-radius:58px;z-index:5;box-shadow:0 44px 80px rgba(0,0,0,.34),0 0 0 7px rgba(255,255,255,.95),0 0 0 9px rgba(23,20,18,.06)}
+.call{position:absolute;border-radius:40px;z-index:7;box-shadow:0 30px 60px rgba(0,0,0,.34),0 0 0 6px #fff}
+.back{position:absolute;border-radius:62px;z-index:4}
+.pill{position:absolute;z-index:9;font-weight:700;white-space:nowrap;border-radius:99px;box-shadow:0 10px 0 rgba(23,20,18,.18)}
+'''%GRAIN
+def prog(i,n): return '<div class=prog>'+''.join(f'<i class="{"on" if k==i else ""}"></i>' for k in range(n))+'</div>'
+def card(n,w,x,y,rot=0,back=None):
+    cw,ch,u=img(n); h=int(w*ch/cw); o=''
+    if back: o+=f'<div class=back style="left:{x+back[0]}px;top:{y+back[1]}px;width:{w}px;height:{h}px;transform:rotate({rot+back[2]}deg);background:{back[3]}"></div>'
+    return o+f'<img class=card src="{u}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({rot}deg)">'
+def call(n,w,x,y,rot=0):
+    cw,ch,u=img(n); h=int(w*ch/cw)
+    return f'<img class=call src="{u}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({rot}deg)">'
+def pill(t,x,y,rot,bg,fg,fs=38): return f'<div class=pill style="left:{x}px;top:{y}px;transform:rotate({rot}deg);background:{bg};color:{fg};font-size:{fs}px;padding:20px 40px">{t}</div>'
+def frame(th,i,n,body,ghost=None,logo=True):
+    bg,fg,soft,ac,gl=TH[th]
+    g=f'<div class=ghost style="-webkit-text-stroke:3px {ac};opacity:.16">{ghost}</div>' if ghost else ''
+    lg=f'<div class=logo style="color:{fg}">ada<b{" style=color:#171412" if th=="fire" else ""}>\'kolay</b></div>'
+    return f'<html><head><style>{CSS}</style></head><body><div class=s style="background:{bg};color:{fg}">{g}<div class=top>{lg}<div class=prog style="color:{fg}">{prog(i,n)[18:-6] if False else ""}{"".join(f"<i class=%s></i>"%("on" if k==i else "x") for k in range(n))}</div></div>{body}<div class=gr></div></div></body></html>'.replace('class=x','')
+def title(th,eb,t):
+    bg,fg,soft,ac,gl=TH[th]
+    return f'<div class=tt><div class=eb style="color:{ac if th not in("fire",) else "#171412"}">{eb}</div><h1>{t}</h1></div>'
+def html(i,n,IC):
+    O='<span style="color:#FF5A2D">'; Z='</span>'; T='<span style="color:#0E6F7C">'; S=lambda c:f'<span style="color:{c}">'
+    if i==0:
+        bg,fg,soft,ac,gl=TH['ink']
+        b=f'<div class=glow style="width:700px;height:700px;right:-250px;top:300px;background:#FF5A2D"></div><div style="position:absolute;left:80px;top:430px;z-index:8;font-weight:800;font-size:178px;line-height:1;letter-spacing:-.055em">Adada<br>bir şey<br>{O}arıyorsun?{Z}</div>'
+        b+=''.join(pill(t,80+k*0,1270+k*118,0,'rgba(255,255,255,.10)','#fff',40).replace('box-shadow:0 10px 0 rgba(23,20,18,.18)','border:3px solid rgba(255,255,255,.35)') for k,t in enumerate(['Vapur saati mi?','İkinci el mi?','Nöbetçi eczane mi?']))
+        return frame('ink',i,n,b)
+    if i==1:
+        b='<div class=glow style="width:800px;height:800px;left:140px;top:900px;background:#FF8A63"></div>'
+        b+='<div style="position:absolute;left:0;right:0;top:270px;text-align:center;z-index:8"><div style="font-weight:700;font-size:30px;letter-spacing:.2em;color:#FF5A2D">ADALAR UYGULAMASI</div><div style="font-weight:700;font-size:170px;letter-spacing:-.05em;line-height:1.05;margin-top:12px">ada<span style="color:#FF5A2D">\'kolay</span></div><div style="font-size:42px;font-weight:600;margin-top:8px;color:#5a504a">Adada her şey tek uygulamada.</div></div>'
+        b+=card('t_sonuc',470,10,900,-9)+card('yerel',470,600,900,9)+card('bulten',560,260,800,0)
+        return frame('cream',i,n,b)
+    if i==2:
+        b=title('ink','1 · BÜLTEN',f'Adanda olanı<br>{O}ilk sen{Z} öğren.')+'<div class=glow style="width:600px;height:600px;right:-100px;top:800px;background:#FF5A2D"></div>'
+        b+=card('bulten',600,430,720,4,(-30,24,-5,'#FF5A2D'))+call('c_chips',620,30,1330,-5)+pill('Adanı seç',70,880,-5,'#FF5A2D','#fff')+pill('Haber',100,1010,4,'#fff','#171412')
+        return frame('ink',i,n,b,'01')
+    if i==3:
+        b=title('cream','2 · TOPLULUK',f'Adanın sesi,<br>{O}bir akışta.{Z}')
+        b+=card('top_feed',520,30,720,-4,(18,22,3,'#FFB596'))+card('top_yeni',500,540,860,4)+call('c_paylas',560,420,640,-3)
+        return frame('cream',i,n,b,'02')
+    if i==4:
+        b=title('sea','3 · TARİFELER',f'İskeleni seç,<br>{S("#FF8A63")}seferleri gör.{Z}')+'<div class=glow style="width:600px;height:600px;left:-150px;top:900px;background:#5CC4D4"></div>'
+        b+=card('t_bos',500,30,780,-5)+card('t_sonuc',540,500,700,4,(26,22,3,'#FF8A63'))+pill('Şehir Hatları',70,640,-3,'#fff','#0E3B47')+pill('Mavi Marmara',420,660,3,'#FF8A63','#171412')
+        return frame('sea',i,n,b,'03')
+    if i==5:
+        b=title('sea','3 · TARİFELER',f'Vapuru<br>{S("#FF8A63")}kaçırma.{Z}')+'<div class=glow style="width:700px;height:700px;right:-250px;top:800px;background:#FF8A63"></div>'
+        b+=card('t_hat',600,440,650,3,(-28,24,-4,'#FF8A63'))+call('c_sefer',470,10,1190,-5)+pill('Haber verir',60,880,-4,'#fff','#0E3B47',36)
+        return frame('sea',i,n,b,'03')
+    if i==6:
+        b=title('sand','4 · İLANLAR',f'Adada al,<br>{O}adada sat.{Z}')
+        b+=card('ilan1',520,40,760,-4,(-16,24,-3,'#FF5A2D'))+card('ilan_bike',520,520,700,4)+pill('İlanını ver',60,640,-4,'#171412','#fff')+pill('Telefonla ulaş',560,1400,3,'#FF5A2D','#fff')
+        return frame('sand',i,n,b,'04')
+    if i==7:
+        b=title('teal','5 · YEREL HİZMETLER',f'Eczaneden ustaya,<br>{T}ada bir arada.{Z}')
+        b+=card('yerel',620,430,720,-3,(-26,22,-5,'#0E6F7C'))+call('c_eczane',640,20,1120,-5)+pill('Berber / Kuaför',50,800,-4,'#0E3B47','#fff',34)+pill('Doktor / Klinik',80,930,3,'#fff','#0E3B47',34)
+        return frame('teal',i,n,b,'05')
+    if i==8:
+        bg,fg,soft,ac,gl=TH['ink']
+        b='<div class=glow style="width:800px;height:800px;left:140px;top:500px;background:#FF5A2D"></div>'
+        b+='<div style="position:absolute;left:30px;top:440px;z-index:3;font-weight:800;font-size:236px;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:4px #FF5A2D;transform:rotate(-7deg);white-space:nowrap;opacity:.8">YAKINDA</div>'
+        b+=f'<div style="position:absolute;left:80px;top:760px;z-index:8"><div style="width:260px;height:260px;border-radius:74px;background:#FF5A2D;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 0 rgba(0,0,0,.35)"><svg width="150" height="150" viewBox="0 0 80 80">{IC["cart"]}</svg></div><div style="font-weight:800;font-size:116px;line-height:1.03;letter-spacing:-.045em;margin-top:56px">Online yemek<br>ve market<br>{O}geliyor.{Z}</div><div style="font-size:42px;margin-top:34px;color:#cfc7c0;max-width:860px">Adanın yemek ve market siparişi de bu uygulamada olacak.</div></div>'
+        return frame('ink',i,n,b)
+    # CTA
+    d=os.path.join(_D,'rozetler')
+    gp='data:image/png;base64,'+base64.b64encode(open(f'{d}/google-play.png','rb').read()).decode()
+    ap='data:image/svg+xml;base64,'+base64.b64encode(open(f'{d}/app-store.svg','rb').read()).decode()
+    b='<div style="position:absolute;left:80px;right:80px;top:330px;z-index:8"><div style="font-weight:700;font-size:30px;letter-spacing:.2em">ŞİMDİ İNDİR</div><div style="font-weight:800;font-size:168px;letter-spacing:-.055em;line-height:1;margin-top:18px">ada<span style="color:#171412">\'kolay</span></div><h1 style="font-size:96px;margin-top:40px">Linke tıkla,<br>indir.</h1>'
+    b+=f'<div style="display:flex;gap:24px;margin-top:64px"><img src="{gp}" style="height:128px"><img src="{ap}" style="height:128px"></div><div style="font-size:38px;font-weight:600;margin-top:34px">Google Play ve App Store\'da "adakolay"</div>'
+    b+='<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:56px">'+''.join(f'<span style="background:#171412;color:#fff;font-weight:700;font-size:32px;padding:16px 32px;border-radius:99px">{a}</span>' for a in ['Kınalıada','Burgazada','Heybeliada','Büyükada'])+'</div></div>'
+    return frame('fire',i,n,b)

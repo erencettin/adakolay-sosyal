@@ -287,6 +287,12 @@ def _ek_scene(th,i,n,kick,title,body,icon=None,items=None):
     out=top+t+''.join(L)+'</div></body></html>'
     return out.replace('</style></head>',_EKCSS.replace('<style>','').replace('</style>','')+'</style></head>',1)
 styles.STYLE['reel_app_ekran']=_ek_scene
+REELS['reel_app_film']=[('ink','','','','sun')]*10
+NOVOICE|={'reel_app_film'}
+DUR['reel_app_film']=[3.0,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.8]
+TRANS={'reel_app_film':['fadeblack','smoothleft','smoothleft','smoothleft','smoothup','smoothleft','smoothleft','circleopen','fade']}
+import film
+styles.STYLE['reel_app_film']=lambda th,i,n,kick,title,body,icon=None,items=None: film.html(i,n,IC)
 def dur(p): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))
 def tts(text):
     h=hashlib.md5(text.encode()).hexdigest()[:10]; p=f'{TMP}/ses_{h}.mp3'
@@ -343,7 +349,7 @@ def video(name,n,Ds,starts,vo,total,seed):
         subprocess.run(['ffmpeg','-y','-v','error','-framerate',str(FPS),'-i',f'{TMP}/{name}_{i}/%03d.jpg','-vf',f'tpad=stop_mode=clone:stop_duration={hold:.3f},format=yuv420p','-t',f'{Ds[i]:.3f}','-c:v','libx264','-preset','slow','-crf','12','-r',str(FPS),c],check=True); clips.append(c)
     inp=sum([['-i',c] for c in clips],[]); f='';last='[0:v]'
     for i in range(1,n):
-        f+=f"{last}[{i}:v]xfade=transition={'smoothleft' if not vo else 'fade'}:duration={X}:offset={starts[i]:.3f}[v{i}];"; last=f'[v{i}]'
+        f+=f"{last}[{i}:v]xfade=transition={(TRANS.get(name) or ['smoothleft']*n)[i-1] if not vo else 'fade'}:duration={X}:offset={starts[i]:.3f}[v{i}];"; last=f'[v{i}]'
     silent=f'{TMP}/{name}_sessiz.mp4'
     subprocess.run(['ffmpeg','-y','-v','error']+inp+['-filter_complex',f.rstrip(';'),'-map',last,'-c:v','libx264','-preset','slow','-crf','12','-pix_fmt','yuv420p','-r',str(FPS),silent],check=True)
     # ses: sahne basina anlatim + ducking'li muzik
