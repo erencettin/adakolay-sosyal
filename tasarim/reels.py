@@ -317,7 +317,9 @@ async def render(name,sc,Ds):
             if i==0: await pg.screenshot(path=f'{TMP}/{name}_cover.png')
         await b.close()
 def music(dur_s,bpm,seed,out):
-    mf=os.environ.get('MUSIC_FILE')
+    # VARSAYILAN: kullanıcının sağladığı parça, HER reel'de 0:00'dan başlar (telifsiz sentez müzik artık kullanılmaz).
+    mf=os.environ.get('MUSIC_FILE') or os.path.join(os.path.dirname(os.path.abspath(__file__)),'muzik_parca','spring_in_my_step_silent_partner.mp3')
+    if not os.environ.get('MUSIC_SPLICE') and dur_s>26.5 and mf.endswith('spring_in_my_step_silent_partner.mp3'): os.environ['MUSIC_SPLICE']='24.9,29.43'  # 26. sn sessiz boşluğu atla
     if mf:
         sp=os.environ.get('MUSIC_SPLICE')  # "T1,T2": T1'e kadar çal, T2'den devam et (arada sessiz bölümü atlar)
         if sp:
