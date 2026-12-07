@@ -298,6 +298,12 @@ NOVOICE|={'reel_app_ilan'}
 DUR['reel_app_ilan']=[3.4,3.8,3.8,3.8,3.8,3.8,3.6,3.8]
 TRANS['reel_app_ilan']=['fadeblack','smoothleft','smoothleft','smoothleft','smoothup','smoothleft','fade']
 styles.STYLE['reel_app_ilan']=lambda th,i,n,kick,title,body,icon=None,items=None: film.html_ilan(i,n,IC)
+REELS['reel_pos_patron']=[('ink','','','','sun')]*7
+NOVOICE|={'reel_pos_patron'}
+DUR['reel_pos_patron']=[3.4,3.6,3.4,3.6,3.6,3.4,3.8]
+TRANS['reel_pos_patron']=['fadeblack','smoothleft','smoothup','smoothleft','smoothleft','fade']
+styles.STYLE['reel_pos_patron']=lambda th,i,n,kick,title,body,icon=None,items=None: film.html_pos(i,n,IC)
+if ONLY: REELS={k:v for k,v in REELS.items() if k in ONLY}
 def dur(p): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))
 def tts(text):
     h=hashlib.md5(text.encode()).hexdigest()[:10]; p=f'{TMP}/ses_{h}.mp3'

@@ -128,3 +128,36 @@ def html_ilan(i,n,IC):
         b+='<div style="position:absolute;left:80px;top:640px;width:920px;z-index:8;display:flex;flex-direction:column;gap:36px">'+''.join(f'<div style="display:flex;align-items:center;gap:30px;background:#fff;border-radius:44px;padding:56px 48px;box-shadow:0 12px 0 rgba(23,20,18,.08)"><div style="min-width:96px;height:96px;border-radius:50%;background:#171412;color:#fff;font-weight:800;font-size:54px;display:flex;align-items:center;justify-content:center">{k+1}</div><div><div style="font-weight:700;font-size:58px;letter-spacing:-.03em">{a}</div><div style="font-size:34px;color:#5a504a;margin-top:4px">{c}</div></div></div>' for k,(a,c) in enumerate(st))+'</div>'
         return frame('cream',i,n,b,'İlan')
     return cta(i,n)
+
+CHART='<g fill="#fff"><rect x="12" y="44" width="14" height="24" rx="3"/><rect x="33" y="28" width="14" height="40" rx="3"/><rect x="54" y="12" width="14" height="56" rx="3"/></g>'
+def html_pos(i,n,IC):
+    O='<span style="color:#FF5A2D">'; Z='</span>'
+    def tile(ic,x,y):
+        sv=CHART if ic=='chart' else IC[ic]
+        return f'<div class=glow style="width:520px;height:520px;left:{x-110}px;top:{y-110}px;background:#FF5A2D;opacity:.35"></div><div style="position:absolute;left:{x}px;top:{y}px;width:300px;height:300px;border-radius:84px;background:#FF5A2D;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 0 rgba(0,0,0,.25);z-index:8"><svg width="180" height="180" viewBox="0 0 80 80">{sv}</svg></div>'
+    def rows(th,items,y):
+        dark=th=='ink'; bg='rgba(255,255,255,.10)' if dark else '#fff'; bd='border:3px solid rgba(255,255,255,.22)' if dark else 'box-shadow:0 12px 0 rgba(23,20,18,.08)'
+        sub='#cfc7c0' if dark else '#5a504a'
+        o=f'<div style="position:absolute;left:80px;top:{y}px;width:920px;z-index:8;display:flex;flex-direction:column;gap:26px">'
+        for k,it in enumerate(items):
+            a,c=(it if isinstance(it,tuple) else (it,''))
+            o+=f'<div style="display:flex;align-items:center;gap:30px;background:{bg};{bd};border-radius:44px;padding:40px 46px"><div style="min-width:84px;height:84px;border-radius:50%;background:#FF5A2D;color:#fff;font-weight:800;font-size:48px;display:flex;align-items:center;justify-content:center">{k+1}</div><div><div style="font-weight:700;font-size:56px;letter-spacing:-.03em;line-height:1.1">{a}</div>'+(f'<div style="font-size:32px;color:{sub};margin-top:6px">{c}</div>' if c else '')+'</div></div>'
+        return o+'</div>'
+    def sc(th,eb,t,ic,items,gh):
+        b=title(th,eb,t)+tile(ic,80,640)+rows(th,items,1030)
+        return frame(th,i,n,b,gh)
+    if i==0:
+        b='<div class=glow style="width:700px;height:700px;right:-250px;top:300px;background:#FF5A2D"></div>'
+        b+=f'<div style="position:absolute;left:80px;top:600px;z-index:8;font-weight:800;font-size:190px;line-height:1.0;letter-spacing:-.055em">İşletmen<br>{O}cebinde.{Z}</div><div style="position:absolute;left:80px;top:1060px;z-index:8;font-size:42px;font-weight:500;color:#cfc7c0">ada\'kolay POS · Restoran, kafe, market</div>'
+        b+=''.join(pill(t,80,1170+k*112,0,'rgba(255,255,255,.10)','#fff',40) for k,t in enumerate(['Ciro ve açık masalar','19 hazır rapor','İnternet kesilse de satış sürer']))
+        return frame('ink',i,n,b)
+    if i==1: return sc('cream','1 · PATRON',f'Ciro ve açık<br>masalar {O}cebinde.{Z}','phone',['Ciro','Açık masalar','Telefonundan takip'],'01')
+    if i==2:
+        b=title('ink','2 · RAPORLAR',f'Hazır raporlarla<br>{O}işletmeni oku.{Z}')
+        b+=f'<div class=glow style="width:800px;height:800px;left:100px;top:700px;background:#FF5A2D;opacity:.4"></div><div style="position:absolute;left:0;right:0;top:640px;text-align:center;z-index:8;font-weight:800;font-size:560px;line-height:1;letter-spacing:-.07em;color:#FF5A2D">19</div><div style="position:absolute;left:0;right:0;top:1230px;text-align:center;z-index:8;font-weight:700;font-size:96px;letter-spacing:-.04em">hazır rapor</div>'
+        return frame('ink',i,n,b,'02')
+    if i==3: return sc('cream','3 · UYUM',f'Mevcut cihazlarla<br>{O}çalışır.{Z}','desk',['Windows 10 ve 11',('ÖKC / TSM bağlantısı','Cihaz desteği marka ve modele göre değişir')],'03')
+    if i==4: return sc('ink','4 · KESİNTİSİZ',f'İnternet kesilse de<br>{O}satış sürer.{Z}','wifi',['Satış devam eder','Günlük otomatik yedek'],'04')
+    if i==5: return sc('cream','5 · DESTEK',f'Türkçe destek<br>{O}yanında.{Z}','chat',['Türkçe destek',"Türkiye'de geliştirildi"],'05')
+    b='<div style="position:absolute;left:80px;right:80px;top:330px;z-index:8"><div style="font-weight:700;font-size:30px;letter-spacing:.2em">ÜCRETSİZ DENE</div><div style="font-weight:800;font-size:168px;letter-spacing:-.055em;line-height:1;margin-top:18px">ada<span style="color:#171412">\'kolay</span></div><div style="font-weight:700;font-size:70px;letter-spacing:-.04em;margin-top:24px">POS</div><h1 style="font-size:100px;margin-top:40px">Kart bilgisi<br>istenmez.</h1><div style="font-size:48px;font-weight:600;margin-top:60px">Ücretsiz demo için DM</div><div style="display:inline-block;background:#171412;color:#fff;font-weight:700;font-size:52px;padding:26px 52px;border-radius:99px;margin-top:30px">adakolay.com</div></div>'
+    return frame('fire',i,n,b)
