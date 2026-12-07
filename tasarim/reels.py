@@ -168,6 +168,15 @@ REELS['reel_pos_qr_menu']=[
  ('dark','4 · Güvence',f'İnternet kesilse de {O}satış sürer.{Z}','Günlük otomatik yedek de var:','wifi',['Satış devam eder','Günlük otomatik yedek']),
  ('orange','Ücretsiz dene',f'Kart bilgisi {K}istenmez.{Z}','Ücretsiz demo için DM · adakolay.com','check')]
 NOVOICE|={'reel_pos_qr_menu'}
+REELS['reel_pos_market']=[
+ ('dark','Market sahipleri için',f'Kasada sıra, rafta {O}stok karışık mı?{Z}','Barkodlu satışla market akışı. Hızlı tur:','bar'),
+ ('cream','1 · Barkod',f'Okut, sat, {O}stoğu izle.{Z}','Tek ekranda:','bar',['Barkodu okut','Satışı yap','Stoğu takip et']),
+ ('dark','2 · ÖKC / TSM',f'Yasal entegrasyon {O}hazır.{Z}','ÖKC/TSM entegrasyonu ile çalışır. Cihaz desteği marka ve modele göre değişir.','check'),
+ ('cream','3 · Ödeme',f'Hesap {O}istediğin gibi{Z} ödenir.','Müşteri nasıl isterse:','coin',['Nakit ve kart','Yemek kartı ve döviz']),
+ ('dark','4 · İnternet kesilse',f'Satış {O}durmaz.{Z}','Kasa çalışmaya devam eder:','wifi',['İnternet gitse de satış sürer','Günlük otomatik yedek alınır']),
+ ('cream','5 · Başlamak kolay',f'Windows 10 ve 11\'de {O}çalışır.{Z}','Takıldığında:','desk',['Windows 10 ve 11','Türkçe destek yanında']),
+ ('orange','Ücretsiz dene',f'Kart bilgisi {K}istenmez.{Z}','Ücretsiz demo için DM · adakolay.com','check')]
+NOVOICE|={'reel_pos_market'}
 REELS['reel_app_seferler_hatirlatici']=[
  ('dark','Tarifeler',f'Vapura {O}yetişecek misin?{Z}','Seferlere bak, hatırlatıcı kur.','cover'),
  ('cream','1 · İskeleleri seç',f'Nereden, {O}nereye?{Z}','Kalkış ve varış iskelesini seç.','e1'),

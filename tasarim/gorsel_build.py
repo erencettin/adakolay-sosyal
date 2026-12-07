@@ -525,6 +525,29 @@ def _story(f):
         return '<style>.story .stept{font-size:60px}.story .steps2{font-size:38px;margin-top:10px}.story .stepn{width:116px;height:116px;font-size:70px}.story .stepc{padding:44px 48px;gap:40px}.story .flow{gap:40px}.story .flow .stepc:not(:last-child)::after{left:104px;height:40px}.story .sub{font-size:42px!important}.story .mid1{justify-content:center!important;gap:40px!important}.story .c3{padding:50px 54px!important}.story .c3>div:last-child{font-size:70px!important}.story .c3>div:first-child{height:80px!important}.story .chip,.story .vis span{font-size:44px!important}</style>'+h
     return g
 for _i in range(1,7): D[f'nkb{_i}_s']=_story(D[f'nkb{_i}'])
+
+# --- 7 Aralık: SU & TÜP (post/story: koyu deniz, damacana + tüp kartları, 2 adım) ---
+_DAM='<svg viewBox="0 0 160 240" width="100%" style="max-height:100%"><rect x="58" y="6" width="44" height="30" rx="8" fill="#F8F5F2"/><path d="M50 40h60c18 14 30 36 30 70v100a22 22 0 0 1-22 22H42a22 22 0 0 1-22-22V110c0-34 12-56 30-70z" fill="#5CC4D4"/><path d="M34 120h92v50H34z" fill="#0E3B47" opacity=".25"/><path d="M60 150q10 -16 20 0t20 0" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/></svg>'
+_TUP='<svg viewBox="0 0 160 240" width="100%" style="max-height:100%"><rect x="56" y="4" width="48" height="22" rx="8" fill="#F8F5F2"/><rect x="72" y="22" width="16" height="22" fill="#F8F5F2"/><path d="M40 46h80a22 22 0 0 1 22 22v140a22 22 0 0 1-22 22H40a22 22 0 0 1-22-22V68a22 22 0 0 1 22-22z" fill="#FF5A2D"/><rect x="18" y="104" width="124" height="14" fill="#171412" opacity=".35"/><rect x="18" y="170" width="124" height="14" fill="#171412" opacity=".35"/></svg>'
+def _sutile(svg,t,s2,bg,fg): return f'<div class=sut style="background:{bg};color:{fg}"><div class=sui>{svg}</div><div class=sut1>{t}</div><div class=sut2>{s2}</div></div>'
+def _sustep(n,t): return f'<div class=sus><div class=sun>{n}</div><div class=sust>{t}</div></div>'
+D['sutup']=lambda: f"""
+<style>.sut{{flex:1;border-radius:44px;padding:34px 30px 30px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 10px 0 rgba(0,0,0,.22);position:relative;z-index:2;min-height:0}}
+.sui{{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:62%}}.sut1{{font-weight:700;font-size:54px;letter-spacing:-.03em}}.sut2{{font-size:28px;opacity:.8}}
+.sus{{display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.10);border-radius:30px;padding:22px 32px;position:relative;z-index:2}}.sun{{min-width:64px;height:64px;border-radius:50%;background:#FF5A2D;color:#fff;font-weight:700;font-size:36px;display:flex;align-items:center;justify-content:center}}.sust{{font-weight:600;font-size:42px;letter-spacing:-.02em}}
+.story .sus{{padding:34px 40px}}.story .sust{{font-size:50px}}.story .sut1{{font-size:62px}}.story .sut2{{font-size:32px}}
+.dlw{{display:flex;align-items:center;justify-content:space-between;gap:22px;position:relative;z-index:2;flex:none}}.dlw .x{{font-weight:700;font-size:46px;letter-spacing:-.03em;line-height:1.1}}.story .dlw{{flex-direction:column;align-items:flex-start;gap:26px}}.story .dlw .x{{font-size:64px}}.story .bdg img{{height:104px}}.bdg{{display:flex;gap:14px;align-items:center}}.bdg img{{height:72px}}
+.story .vis{{justify-content:flex-start!important}}.su-row{{height:410px!important;flex:none!important}}.story .su-row{{height:560px!important;flex-direction:column!important}}.story .sut{{flex-direction:row!important;justify-content:flex-start!important;gap:40px!important;padding:30px 50px!important}}.story .sui{{width:200px!important;flex:none!important;height:100%!important}}.story .sut1{{font-size:78px!important}}.sut2:empty{{display:none}}</style>
+<div class=c style="background:#0E3B47;color:#fff">
+<div class=blob style="width:900px;height:900px;left:-420px;top:-420px;background:#0F6B78"></div>
+<div class=hd>{logo('#fff')}<div class=pill>SU &amp; TÜP</div></div>
+<div style="height:46px"></div>
+<h1 style="font-size:96px">Su da tüp de<br><span style="color:#FF5A2D">birkaç dokunuşta.</span></h1>
+<div class=vis style="display:flex;flex-direction:column;gap:22px;margin-top:34px">
+<div class=su-row style="display:flex;gap:22px;flex:1;min-height:0">{_sutile(_DAM,'Damacana','','#14505e','#fff')}{_sutile(_TUP,'Tüp','','#F8F5F2','#171412')}</div>
+{_sustep(1,'Damacana ya da tüpü seç')}{_sustep(2,'Teslim saatini sen seç')}
+<div class=dlw><div class=x>Linke tıkla,<br><span style="color:#FF5A2D">indir.</span></div>{badge_row()}</div>
+</div></div>"""
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 def fmts(n):
     # carousel slaytları yalnızca gönderi, nkstory yalnızca story üretir
