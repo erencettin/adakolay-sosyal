@@ -293,10 +293,10 @@ DUR['reel_app_film']=[3.6,3.6,3.6,3.2,3.2,3.2,3.2,3.2,3.6,3.2,3.8]
 TRANS={'reel_app_film':['fadeblack','smoothleft','smoothleft','smoothleft','smoothup','smoothleft','smoothleft','smoothleft','circleopen','fade']}
 import film
 styles.STYLE['reel_app_film']=lambda th,i,n,kick,title,body,icon=None,items=None: film.html(i,n,IC)
-REELS['reel_app_ilan']=[('ink','','','','sun')]*8
+REELS['reel_app_ilan']=[('ink','','','','sun')]*7
 NOVOICE|={'reel_app_ilan'}
-DUR['reel_app_ilan']=[3.4,3.8,3.8,3.8,3.8,3.8,3.6,3.8]
-TRANS['reel_app_ilan']=['fadeblack','smoothleft','smoothleft','smoothleft','smoothup','smoothleft','fade']
+DUR['reel_app_ilan']=[3.4,3.8,3.8,3.8,3.8,3.8,3.8]
+TRANS['reel_app_ilan']=['fadeblack','smoothleft','smoothleft','smoothleft','smoothup','fade']
 styles.STYLE['reel_app_ilan']=lambda th,i,n,kick,title,body,icon=None,items=None: film.html_ilan(i,n,IC)
 REELS['reel_pos_patron']=[('ink','','','','sun')]*7
 NOVOICE|={'reel_pos_patron'}

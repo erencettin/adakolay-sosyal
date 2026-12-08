@@ -122,11 +122,6 @@ def html_ilan(i,n,IC):
         b+=call('c_onay',920,80,1280,0)
         return frame('ink',i,n,b,'03')
     if i==5: return scn('sand','4 · YAYINDA',f'İlanın yayında,<br>{O}adalı görsün.{Z}',['Yayında','Fotoğraf','Ada seçimi'],'f_ilan_det','04',True)
-    if i==6:
-        b=title('cream','ALICI İÇİN',f'Alıcıysan,<br>{O}satıcıya ulaş.{Z}')
-        st=[('İlanı bul','Adanın ilanlarına bak'),('Telefonla ulaş','Satıcıyla doğrudan görüş'),('Ödeme ve teslim','Alıcı ile satıcı arasında')]
-        b+='<div style="position:absolute;left:80px;top:640px;width:920px;z-index:8;display:flex;flex-direction:column;gap:36px">'+''.join(f'<div style="display:flex;align-items:center;gap:30px;background:#fff;border-radius:44px;padding:56px 48px;box-shadow:0 12px 0 rgba(23,20,18,.08)"><div style="min-width:96px;height:96px;border-radius:50%;background:#171412;color:#fff;font-weight:800;font-size:54px;display:flex;align-items:center;justify-content:center">{k+1}</div><div><div style="font-weight:700;font-size:58px;letter-spacing:-.03em">{a}</div><div style="font-size:34px;color:#5a504a;margin-top:4px">{c}</div></div></div>' for k,(a,c) in enumerate(st))+'</div>'
-        return frame('cream',i,n,b,'İlan')
     return cta(i,n)
 
 CHART='<g fill="#fff"><rect x="12" y="44" width="14" height="24" rx="3"/><rect x="33" y="28" width="14" height="40" rx="3"/><rect x="54" y="12" width="14" height="56" rx="3"/></g>'
