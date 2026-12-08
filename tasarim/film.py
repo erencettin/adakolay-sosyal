@@ -121,7 +121,9 @@ def html_ilan(i,n,IC):
         b+='<div style="position:absolute;left:80px;top:610px;width:920px;z-index:8;display:flex;flex-direction:column;gap:22px">'+''.join(f'<div style="display:flex;align-items:center;gap:30px;background:rgba(255,255,255,.10);border:3px solid rgba(255,255,255,.22);border-radius:40px;padding:30px 40px"><div style="min-width:88px;height:88px;border-radius:50%;background:#FF5A2D;font-weight:800;font-size:50px;display:flex;align-items:center;justify-content:center">{k+1}</div><div><div style="font-weight:700;font-size:56px;letter-spacing:-.03em">{a}</div><div style="font-size:32px;color:#cfc7c0;margin-top:4px">{c}</div></div></div>' for k,(a,c) in enumerate(st))+'</div>'
         b+=call('c_onay',920,80,1280,0)
         return frame('ink',i,n,b,'03')
-    if i==5: return scn('sand','4 · YAYINDA',f'İlanın yayında,<br>{O}adalı görsün.{Z}',['Yayında','Fotoğraf','Ada seçimi'],'f_ilan_det','04',True)
+    if i==5:
+        bb=title('sand','4 · YAYINDA',f'İlanın yayında,<br>{O}adalı görsün.{Z}')+'<div class=ring style="left:-20px;top:610px"></div>'+chiprow('sand',['Yayında','Fotoğraf','Ada seçimi'])+phone('f_ilan_det',840,120,700,5,False)
+        return frame('sand',i,n,bb,'04')
     return cta(i,n)
 
 CHART='<g fill="#fff"><rect x="12" y="44" width="14" height="24" rx="3"/><rect x="33" y="28" width="14" height="40" rx="3"/><rect x="54" y="12" width="14" height="56" rx="3"/></g>'
