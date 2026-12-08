@@ -298,6 +298,12 @@ NOVOICE|={'reel_app_ilan'}
 DUR['reel_app_ilan']=[3.4,3.8,3.8,3.8,3.8,3.8,3.8]
 TRANS['reel_app_ilan']=['fadeblack','smoothleft','smoothleft','smoothleft','smoothup','fade']
 styles.STYLE['reel_app_ilan']=lambda th,i,n,kick,title,body,icon=None,items=None: film.html_ilan(i,n,IC)
+# Story için video: aynı sahneler, link çıkartması bölgesi (alt ~270 px) boş
+REELS['reel_app_ilan_story']=[('ink','','','','sun')]*7
+NOVOICE|={'reel_app_ilan_story'}
+DUR['reel_app_ilan_story']=DUR['reel_app_ilan']
+TRANS['reel_app_ilan_story']=TRANS['reel_app_ilan']
+styles.STYLE['reel_app_ilan_story']=lambda th,i,n,kick,title,body,icon=None,items=None: film.html_ilan(i,n,IC,story=True)
 REELS['reel_pos_patron']=[('ink','','','','sun')]*7
 NOVOICE|={'reel_pos_patron'}
 DUR['reel_pos_patron']=[3.4,3.6,3.4,3.6,3.6,3.4,3.8]
