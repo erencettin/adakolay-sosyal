@@ -548,6 +548,45 @@ D['sutup']=lambda: f"""
 {_sustep(1,'Damacana ya da tüpü seç')}{_sustep(2,'Teslim saatini sen seç')}
 <div class=dlw><div class=x>Linke tıkla,<br><span style="color:#FF5A2D">indir.</span></div>{badge_row()}</div>
 </div></div>"""
+
+# --- 8 Aralık: ORTAK SEPET (app; kum zemin, avatarlar -> tek sepet) ve QR MENÜ PANELİ (POS; ink zemin, panel -> QR) ---
+def _av(c,t,x): return f'<div style="width:150px;height:150px;border-radius:50%;background:{c};color:#fff;font-weight:700;font-size:64px;display:flex;align-items:center;justify-content:center;margin-left:{x}px;border:8px solid #F3E5D8;position:relative;z-index:2">{t}</div>'
+_CART='<svg viewBox="0 0 80 80" width="150" height="150"><path d="M8 14h12l8 36h32l8-26H24" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="62" r="6" fill="#fff"/><circle cx="56" cy="62" r="6" fill="#fff"/></svg>'
+def _ostep(n,t): return f'<div style="display:flex;align-items:center;gap:26px;background:#fff;border-radius:32px;padding:24px 34px;box-shadow:0 8px 0 rgba(23,20,18,.08);position:relative;z-index:2"><div style="min-width:64px;height:64px;border-radius:50%;background:#FF5A2D;color:#fff;font-weight:700;font-size:36px;display:flex;align-items:center;justify-content:center">{n}</div><div class=ost>{t}</div></div>'
+D['ortaksepet']=lambda: f"""
+<style>.ost{{font-weight:600;font-size:42px;letter-spacing:-.02em;line-height:1.2}}.story .ost{{font-size:50px}}.story .ortr{{flex-direction:column!important;gap:40px!important}}.story .ortr .arw{{transform:rotate(90deg)}}
+.odl{{display:flex;align-items:center;justify-content:space-between;gap:22px;position:relative;z-index:2;flex:none}}.odl .x{{font-weight:700;font-size:46px;letter-spacing:-.03em;line-height:1.1}}.story .odl{{flex-direction:column;align-items:flex-start;gap:26px}}.story .odl .x{{font-size:64px}}.story .bdg img{{height:104px}}.bdg{{display:flex;gap:14px;align-items:center}}.bdg img{{height:72px}}</style>
+<div class=c style="background:#F3E5D8;color:#171412">
+<div class=blob style="width:1000px;height:1000px;right:-480px;top:-420px;background:#FFCDA0"></div>
+<div class=hd>{logo('#171412')}<div class=pill>ORTAK SEPET</div></div>
+<div style="height:40px"></div>
+<h1>Arkadaşlarınla<br><span style="color:#FF5A2D">tek sipariş.</span></h1>
+<div class=vis style="display:flex;flex-direction:column;gap:22px;margin-top:30px;justify-content:flex-end">
+<div class=ortr style="display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px;position:relative;z-index:2"><div style="display:flex">{_av('#FF5A2D','S',0)}{_av('#171412','A',-40)}{_av('#0E6F7C','M',-40)}</div><svg class=arw width="90" height="60" viewBox="0 0 90 60"><path d="M6 30h66M52 10l22 20-22 20" stroke="#171412" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="width:190px;height:190px;border-radius:56px;background:#FF5A2D;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 0 rgba(0,0,0,.14)">{_CART}</div></div>
+{_ostep(1,'Arkadaşlarınla tek siparişte birleş')}{_ostep(2,'Herkes kendi ürününü ekler')}{_ostep(3,'Kimin ne ödeyeceği hazır')}
+<div class=odl style="margin-top:6px"><div class=x>Linke tıkla,<br><span style="color:#FF5A2D">indir.</span></div>{badge_row()}</div>
+</div></div>"""
+def _qrimg():
+    import qrcode, io, base64
+    q=qrcode.QRCode(border=1,box_size=12); q.add_data('https://adakolay.com'); q.make(fit=True)
+    im=q.make_image(fill_color='#171412',back_color='white'); bb=io.BytesIO(); im.save(bb,'PNG')
+    return '<img src="data:image/png;base64,'+base64.b64encode(bb.getvalue()).decode()+'" style="width:100%;height:auto;image-rendering:pixelated">'
+_QRBIG=_qrimg()
+def _prow(t,s2): return f'<div class=qpr><div style="width:18px;height:18px;border-radius:50%;background:#FF5A2D;flex:none"></div><div><div class=qpt>{t}</div><div class=qps>{s2}</div></div></div>'
+D['qrpanel']=lambda: f"""
+<style>.qpr{{display:flex;align-items:center;gap:26px;background:#2a2420;border-radius:30px;padding:26px 34px;position:relative;z-index:2}}.qpt{{font-weight:700;font-size:44px;letter-spacing:-.03em}}.qps{{font-size:28px;color:#c9c2bc;margin-top:2px}}
+.qpw{{display:flex;gap:26px;align-items:stretch;position:relative;z-index:2;flex:1;min-height:0}}.qpc{{display:flex;flex-direction:column;gap:18px;flex:1;justify-content:center}}.qpq{{width:340px;flex:none;background:#fff;border-radius:44px;padding:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;box-shadow:0 12px 0 rgba(255,90,45,.9)}}.qpq b{{font-size:30px;font-weight:700;letter-spacing:-.02em;color:#171412;text-align:center}}
+.story .qpw{{flex-direction:column;flex:none}}.story .qpq{{width:auto;flex-direction:row;padding:40px 50px;gap:40px}}.story .qpq img{{width:340px!important;flex:none}}.story .qpq b{{font-size:48px;text-align:left}}.story .qpt{{font-size:56px}}.story .qps{{font-size:34px}}.story .qpr{{padding:34px 40px}}
+.qch{{display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:2;margin-top:22px}}.story .qch{{margin-top:40px}}.story .qch .chip{{font-size:38px!important}}</style>
+<div class=c style="background:#171412;color:#fff">
+<div class=blob style="width:900px;height:900px;left:-420px;bottom:-460px;background:#2a2420"></div>
+<div class=hd>{logo('#fff')}<div class=pill>QR MENÜ</div></div>
+<div style="height:36px"></div>
+<h1 style="font-size:88px">Menü tek panelde,<br><span style="color:#FF5A2D">misafir uygulamasız.</span></h1>
+<div class=vis style="display:flex;flex-direction:column;margin-top:30px">
+<div class=qpw><div class=qpc>{_prow('Fotoğraf ve fiyat','Tek panelden yönet')}{_prow('Alerjen bilgisi','Menüde görünür')}{_prow('Çeviri','Tek panelden ekle')}</div><div class=qpq>{_QRBIG}<b>Masaya özel<br>QR menü</b></div></div>
+<div class=qch><span class=chip style="background:#FF5A2D;color:#fff;font-size:28px">Uygulama indirmek gerekmez</span><span class=chip style="background:#fff;color:#171412;font-size:28px">Ücretsiz demo için DM · adakolay.com</span></div>
+</div></div>"""
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 def fmts(n):
     # carousel slaytları yalnızca gönderi, nkstory yalnızca story üretir
