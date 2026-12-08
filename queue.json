@@ -300,6 +300,15 @@
           "status": "pending"
         },
         {
+          "id": "reel_app_ilan_ver",
+          "type": "reel",
+          "video": "2026-12-08/reel_app_ilan_muzikli.mp4",
+          "cover": "2026-12-08/reel_app_ilan_cover.jpg",
+          "caption": "İlanını ver, adalıya ulaş. 🏷️\nAdalar uygulamasında İlanlar: adada al, adada sat.\n▪️ Kategori seç: ikinci el eşya, bisiklet ve elektrikli araç, tekne ve deniz, ücretsiz veriyorum, iş ilanları, özel ders, bakıcı ve ev işleri.\n▪️ Fotoğraf ekle: en fazla 10 fotoğraf, ilki kapak olur.\n▪️ Başlık, açıklama, fiyat ve ada / mahalleyi gir.\n▪️ Onaya gönder, ilanın yayına girsin.\n▪️ Alıcı satıcıya telefonla ulaşır; ödeme ve teslim alıcı ile satıcı arasındadır.\n\n👇 Ne satmak istersin? Yoruma yaz.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
+          "alt": "Adalar uygulamasında ilan verme adımlarını anlatan reel: kategori seç, fotoğraf ekle, bilgileri gir, onaya gönder, ilan yayında.",
+          "status": "pending"
+        },
+        {
           "id": "app_12_topluluk",
           "type": "post",
           "post": "2026-12-05/new_topluluk_post.jpg",
@@ -324,15 +333,6 @@
           "story": "2026-12-07/new_sutup_story.jpg",
           "caption": "Su da tüp de birkaç dokunuşta. 💧\nAdalar uygulamasında Su & Tüp: damacana ya da tüpü seç, teslim saatini sen seç.\nKınalıada, Burgazada, Heybeliada ve Büyükada için.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
           "alt": "Damacana ve tüp kartları ile iki adımı gösteren ada'kolay Su ve Tüp görseli: ürünü seç, teslim saatini seç.",
-          "status": "pending"
-        },
-        {
-          "id": "reel_app_ilan_ver",
-          "type": "reel",
-          "video": "2026-12-08/reel_app_ilan_muzikli.mp4",
-          "cover": "2026-12-08/reel_app_ilan_cover.jpg",
-          "caption": "İlanını ver, adalıya ulaş. 🏷️\nAdalar uygulamasında İlanlar: adada al, adada sat.\n▪️ Kategori seç: ikinci el eşya, bisiklet ve elektrikli araç, tekne ve deniz, ücretsiz veriyorum, iş ilanları, özel ders, bakıcı ve ev işleri.\n▪️ Fotoğraf ekle: en fazla 10 fotoğraf, ilki kapak olur.\n▪️ Başlık, açıklama, fiyat ve ada / mahalleyi gir.\n▪️ Onaya gönder, ilanın yayına girsin.\n▪️ Alıcı satıcıya telefonla ulaşır; ödeme ve teslim alıcı ile satıcı arasındadır.\n\n👇 Ne satmak istersin? Yoruma yaz.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
-          "alt": "Adalar uygulamasında ilan verme adımlarını anlatan reel: kategori seç, fotoğraf ekle, bilgileri gir, onaya gönder, ilan yayında.",
           "status": "pending"
         },
         {
