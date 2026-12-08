@@ -98,10 +98,15 @@ def cta(i,n):
     return frame('fire',i,n,b)
 
 CATS=['İkinci el eşya','Bisiklet &amp; elektrikli araç','Tekne &amp; deniz','Ücretsiz veriyorum','İş ilanları','Özel ders','Bakıcı &amp; ev işleri']
-def html_ilan(i,n,IC):
+def phone_c(n,w,x,y,h,fade=True):
+    cw,ch,u=img(n); r=int(w*.115)
+    return (f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:{r}px;background:#0c0c0e;padding:12px;z-index:5;overflow:hidden;'
+            f'box-shadow:0 50px 90px rgba(0,0,0,.38),0 0 0 3px rgba(255,255,255,.22) inset,0 0 0 2px rgba(0,0,0,.5);'+('-webkit-mask-image:linear-gradient(#000 86%,transparent 100%)' if fade else '')+'">'
+            f'<img src="{u}" style="width:100%;display:block;border-radius:{r-12}px {r-12}px 0 0"></div>')
+def html_ilan(i,n,IC,story=False):
     O='<span style="color:#FF5A2D">'; Z='</span>'
     def scn(th,eb,t,chips,name,gh,fade=False):
-        bb=title(th,eb,t)+'<div class=ring style="left:-20px;top:610px"></div>'+chiprow(th,chips)+phone(name,600,240,730,5,fade)
+        bb=title(th,eb,t)+'<div class=ring style="left:-20px;top:610px"></div>'+chiprow(th,chips)+(phone_c(name,680,200,700,940) if story else phone(name,600,240,730,5,fade))
         return frame(th,i,n,bb,gh)
     if i==0:
         b='<div class=glow style="width:700px;height:700px;right:-250px;top:300px;background:#FF5A2D"></div>'
@@ -111,7 +116,8 @@ def html_ilan(i,n,IC):
     if i==1:
         cols=[('#171412','#fff'),('#FF5A2D','#fff'),('#fff','#171412')]
         b=title('sand','İLANLAR · KATEGORİLER',f'Ne ilan<br>{O}verebilirsin?{Z}')
-        b+='<div style="position:absolute;left:80px;top:640px;width:920px;z-index:8;display:flex;flex-wrap:wrap;gap:30px">'+''.join(f'<div style="background:{cols[k%3][0]};color:{cols[k%3][1]};font-weight:700;font-size:56px;padding:38px 60px;border-radius:99px;box-shadow:0 10px 0 rgba(23,20,18,.16)">{c}</div>' for k,c in enumerate(CATS))+'</div>'
+        fs,pd,gp=(48,'28px 48px',22) if story else (56,'38px 60px',30)
+        b+=f'<div style="position:absolute;left:80px;top:640px;width:920px;z-index:8;display:flex;flex-wrap:wrap;gap:{gp}px">'+''.join(f'<div style="background:{cols[k%3][0]};color:{cols[k%3][1]};font-weight:700;font-size:{fs}px;padding:{pd};border-radius:99px;box-shadow:0 10px 0 rgba(23,20,18,.16)">{c}</div>' for k,c in enumerate(CATS))+'</div>'
         return frame('sand',i,n,b,'İlan')
     if i==2: return scn('sand','1 · KATEGORİ VE FOTOĞRAF',f'Kategoriyi seç,<br>{O}fotoğraf ekle.{Z}',['Kategori','10 fotoğraf','İlki kapak'],'f_ilan','01')
     if i==3: return scn('sand','2 · BİLGİLER',f'Başlık, fiyat,<br>{O}ada / mahalle.{Z}',['Başlık','Açıklama','Fiyat','Ada'],'f_ilan2','02')
@@ -122,7 +128,7 @@ def html_ilan(i,n,IC):
         b+=call('c_onay',920,80,1280,0)
         return frame('ink',i,n,b,'03')
     if i==5:
-        bb=title('sand','4 · YAYINDA',f'İlanın yayında,<br>{O}adalı görsün.{Z}')+'<div class=ring style="left:-20px;top:610px"></div>'+chiprow('sand',['Yayında','Fotoğraf','Ada seçimi'])+phone('f_ilan_det',840,120,700,5,False)
+        bb=title('sand','4 · YAYINDA',f'İlanın yayında,<br>{O}adalı görsün.{Z}')+'<div class=ring style="left:-20px;top:610px"></div>'+chiprow('sand',['Yayında','Fotoğraf','Ada seçimi'])+(phone_c('f_ilan_det',760,160,700,935,False) if story else phone('f_ilan_det',840,120,700,5,False))
         return frame('sand',i,n,bb,'04')
     return cta(i,n)
 
