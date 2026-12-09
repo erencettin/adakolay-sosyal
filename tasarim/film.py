@@ -164,3 +164,30 @@ def html_pos(i,n,IC):
     if i==5: return sc('cream','5 · DESTEK',f'Türkçe destek<br>{O}yanında.{Z}','chat',['Türkçe destek',"Türkiye'de geliştirildi"],'05')
     b='<div style="position:absolute;left:80px;right:80px;top:330px;z-index:8"><div style="font-weight:700;font-size:30px;letter-spacing:.2em">ÜCRETSİZ DENE</div><div style="font-weight:800;font-size:168px;letter-spacing:-.055em;line-height:1;margin-top:18px">ada<span style="color:#171412">\'kolay</span></div><div style="font-weight:700;font-size:70px;letter-spacing:-.04em;margin-top:24px">POS</div><h1 style="font-size:100px;margin-top:40px">Kart bilgisi<br>istenmez.</h1><div style="font-size:48px;font-weight:600;margin-top:60px">Ücretsiz demo için DM</div><div style="display:inline-block;background:#171412;color:#fff;font-weight:700;font-size:52px;padding:26px 52px;border-radius:99px;margin-top:30px">adakolay.com</div></div>'
     return frame('fire',i,n,b)
+
+def html_hava(i,n,IC):
+    O='<span style="color:#FF5A2D">'; Z='</span>'; S=lambda c:f'<span style="color:{c}">'
+    def scn(th,eb,t,chips,name,gh,w=600,top=730):
+        bb=title(th,eb,t)+f'<div class=ring style="left:-20px;top:{top-120}px"></div>'+chiprow(th,chips)+phone(name,w,(1080-w)//2,top,5)
+        return frame(th,i,n,bb,gh)
+    if i==0:
+        b='<div class=glow style="width:700px;height:700px;right:-250px;top:300px;background:#5CC4D4"></div><div class=glow style="width:600px;height:600px;left:-250px;top:1200px;background:#FF5A2D;opacity:.4"></div>'
+        b+=f'<div style="position:absolute;left:80px;top:600px;z-index:8;font-weight:800;font-size:148px;line-height:1.04;letter-spacing:-.055em">Adada hava<br>nasıl?<br>{S("#5CC4D4")}Cebinde.{Z}</div><div style="position:absolute;left:80px;top:1200px;z-index:8;font-size:42px;font-weight:500;color:#cfc7c0">Adalar uygulaması · Yeni</div>'
+        b+=''.join(pill(t,80,1290+k*112,0,'rgba(255,255,255,.10)','#fff',40).replace('box-shadow:0 10px 0 rgba(23,20,18,.18)','border:3px solid rgba(255,255,255,.35)') for k,t in enumerate(['Hava durumu','Acil numaralar']))
+        return frame('ink',i,n,b)
+    if i==1:
+        b=title('sea','1 · HAVA DURUMU',f'Seni hava<br>{S("#FF8A63")}karşılasın.{Z}')+'<div class=ring style="left:-20px;top:760px"></div>'
+        b+=chiprow('sea',['İsminin altında','Her açılışta'])
+        b+=phone('h_kesfet',600,240,880,5,True)+call('h_chip',840,120,700,-2)
+        return frame('sea',i,n,b,'01')
+    if i==2: return scn('sea','2 · LİSTE',f'Dokun, tüm<br>{S("#FF8A63")}adaları gör.{Z}',['11 yer','Dört ada','Sıcaklık'],'h_liste','02')
+    if i==3: return scn('teal','3 · YEREL HİZMETLER',f'<span style="font-size:92px">Yerel hizmetlerde<br>{S("#0E6F7C")}de yanında.{Z}</span>',['Hava durumu','Nöbetçi eczane'],'h_yerel','03')
+    if i==4:
+        b='<div class=glow style="width:800px;height:800px;left:140px;top:560px;background:#FF5A2D;opacity:.6"></div>'
+        b+=f'<div style="position:absolute;left:0;right:0;top:300px;text-align:center;z-index:8;font-weight:700;font-size:30px;letter-spacing:.2em;color:#FF5A2D">ACİL NUMARALAR</div>'
+        b+=f'<div style="position:absolute;left:0;right:0;top:420px;text-align:center;z-index:8;font-weight:800;font-size:520px;line-height:1;letter-spacing:-.07em;color:#fff">112</div>'
+        b+=f'<div style="position:absolute;left:0;right:0;top:1000px;text-align:center;z-index:8;font-weight:800;font-size:112px;line-height:1.05;letter-spacing:-.045em">Acil durumda<br>{O}tek dokunuş.{Z}</div><div style="position:absolute;left:0;right:0;top:1400px;text-align:center;z-index:8;font-size:40px;font-weight:500;color:#cfc7c0">Yalnızca gerçek acil durumlarda arayın.</div>'
+        return frame('ink',i,n,b)
+    if i==5: return scn('cream','4 · ACİL NUMARALAR',f'Önce 112,<br>{O}sonra tüm liste.{Z}',['112 Ara','22 kurum'],'h_acil','04')
+    if i==6: return scn('sand','5 · ADANA GÖRE',f'Adanı seç,<br>{O}numaralar hazır.{Z}',['Sağlık','İtfaiye','Polis'],'h_acil2','05')
+    return cta(i,n)
