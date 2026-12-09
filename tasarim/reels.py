@@ -226,6 +226,14 @@ SES={
 'reel_pos_akis':['Sipariş masada başlar, kasada biter.','Masa: garson siparişi telefondan alır.','Mutfak: adisyon yazıcıya ve ekrana düşer.','Kasa: ödeme nakit, kart, yemek kartı veya dövizle bölünür.','İnternet kesilse de satış sürer.','Ücretsiz dene. Kart bilgisi istenmez.'],
 'reel_app_gunluk':['Hepsi tek yerden gelse? Yemek, market, su, tüp.','Adanın restoranları, fırınları, marketleri kapında.','Damacana ve tüpü birkaç dokunuşla sipariş et.','Arkadaşlarınla tek siparişte birleş.','Siparişini kilit ekranından canlı takip et.','Adanı seç, sipariş ver, takip et.','Linke tıklayın, hemen indirin.']}
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
+REELS['reel_pos_mutfak']=[
+ ('dark','Restoran ve kafe sahipleri için',f'Sipariş mutfağa {O}nasıl ulaşıyor?{Z}','Garsondan mutfağa tek akış. Hızlı tur:','phone'),
+ ('cream','1 · Garson',f'Sipariş masada, {O}telefondan{Z} girilir.','Kağıt kalem olmadan:','phone',['Masa seçilir','Ürünler girilir','Adisyon açılır']),
+ ('dark','2 · Mutfak',f'Mutfak siparişi {O}anında{Z} görür.','İki seçenek:','recv',['Mutfak yazıcısından fiş çıkar','Mutfak ekranında görünür']),
+ ('cream','3 · Kasa',f'Hesap kasada {O}kapanır.{Z}','Tek adisyonda ödeme:','coin',['Nakit ve kart','Yemek kartı ve döviz']),
+ ('dark','4 · Patron',f'Günün özeti {O}cebinde.{Z}','Patron panelinden takip:','desk',['Ciroyu izle','Açık masaları gör']),
+ ('orange','Ücretsiz dene',f'Kart bilgisi {K}istenmez.{Z}','Ücretsiz demo için DM · adakolay.com','check')]
+NOVOICE|={'reel_pos_mutfak'}
 if ONLY: REELS={k:v for k,v in REELS.items() if k in ONLY}
 X=0.5; FPS=30; ANIM=2.0; VOICE='en-US-AvaMultilingualNeural'
 import hashlib, wave

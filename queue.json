@@ -572,6 +572,15 @@
           "caption": "Menü tek panelde, misafir uygulamasız. 📲\nada'kolay QR menü: masaya özel dijital menü.\n✅ Fotoğraf ve fiyat tek panelden yönetilir.\n✅ Alerjen bilgisi menüde görünür.\n✅ Çeviri tek panelden eklenir.\nMisafirin uygulama indirmesi gerekmez.\nÜcretsiz demo için DM. Kart bilgisi istenmez.\nadakolay.com\n\n#qrmenü #restoranprogramı #kafe #dijitalmenü #adakolay #pos",
           "alt": "Koyu zeminde 'Menü tek panelde, misafir uygulamasız' başlığı; fotoğraf ve fiyat, alerjen bilgisi, çeviri satırları ve masaya özel QR menü kodu.",
           "status": "pending"
+        },
+        {
+          "id": "reel_pos_mutfak",
+          "type": "reel",
+          "video": "2026-12-09/reel_pos_mutfak_muzikli.mp4",
+          "cover": "2026-12-09/reel_pos_mutfak_cover.jpg",
+          "caption": "Sipariş mutfağa nasıl ulaşıyor? 🍽️\n1️⃣ Garson: siparişi masada telefondan girer.\n2️⃣ Mutfak: fiş mutfak yazıcısından çıkar, mutfak ekranında görünür.\n3️⃣ Kasa: nakit, kart, yemek kartı ve döviz tek adisyonda ödenir.\n4️⃣ Patron: ciro ve açık masalar cebinizde.\nÜcretsiz demo için DM. Kart bilgisi istenmez.\nadakolay.com\n\n#restoranprogramı #kafeprogramı #mutfakyazıcısı #adisyon #garson #adakolay #pos",
+          "alt": "Garson telefonla sipariş girer, mutfak yazıcısı veya ekranına düşer, hesap kasada kapanır ve patron paneli anlatan 20 saniyelik müzikli ada'kolay POS reel'i.",
+          "status": "pending"
         }
       ]
     }
