@@ -203,7 +203,7 @@ def html_hava2(i,n,IC):
 .lb{position:absolute;left:88px;top:260px;font-weight:600;font-size:28px;letter-spacing:.22em;color:#FF5A2D;z-index:9}
 .h{position:absolute;left:88px;right:88px;top:318px;font-weight:600;font-size:96px;line-height:1.06;letter-spacing:-.035em;z-index:9}
 .h em{font-style:normal;color:#FF5A2D}
-.sb{position:absolute;left:88px;right:120px;top:640px;font-weight:400;font-size:38px;line-height:1.4;z-index:9;opacity:.72}
+.sb{position:absolute;left:88px;right:120px;top:560px;font-weight:400;font-size:38px;line-height:1.4;z-index:9;opacity:.72}
 .dev{position:absolute;background:#0c0c0e;z-index:5;box-shadow:0 60px 120px rgba(11,47,57,.30),0 0 0 2px rgba(255,255,255,.14) inset}
 .dev img{display:block;width:100%}
 .fc{position:absolute;z-index:8;border-radius:36px;box-shadow:0 36px 70px rgba(11,47,57,.28),0 0 0 2px rgba(11,47,57,.06)}
@@ -229,11 +229,13 @@ def html_hava2(i,n,IC):
         return fr(dark,'#fff',b)
     if i==1:
         b=tx('HAVA DURUMU',f'Seni hava<br>{E}karşılasın.{Z}','Uygulamayı açtığında, isminin altında.')
-        b+=dev('h_kesfet',700,190,820,0,4)+fc('h_chip',860,110,780,-2)
+        sc=(760-24)/1170; cx=160+12+50*sc; cy=700+12+165*sc
+        b+=dev('h_kesfet',760,160,700,0,4)
+        b+=f'<div style="position:absolute;left:{cx-10:.0f}px;top:{cy-10:.0f}px;width:{565*sc+20:.0f}px;height:{83*sc+20:.0f}px;border-radius:99px;border:5px solid #FF5A2D;box-shadow:0 0 0 8px rgba(255,90,45,.18),0 0 40px rgba(255,90,45,.45);z-index:9"></div>'
         return fr(light,NAVY,b)
     if i==2:
         b=tx('LİSTE',f'Dokun,<br>{E}tüm adalar.{Z}','Adalar ve diğer yerler, tek listede.')
-        b+=dev('h_liste',700,190,820,0,4)
+        b+=dev('h_liste',760,160,700,0,4)
         return fr(dark,'#fff',b)
     if i==3:
         b=f'<div class=lb style="color:#fff">ACİL NUMARALAR</div><div style="position:absolute;left:0;right:0;top:560px;text-align:center;font-weight:700;font-size:600px;line-height:1;letter-spacing:-.08em;color:#fff;z-index:9">112</div>'
@@ -241,11 +243,11 @@ def html_hava2(i,n,IC):
         return fr('radial-gradient(1000px 800px at 80% 0%,#E8431A 0%,transparent 60%),#B3261E','#fff',b).replace('color:#FF5A2D','color:#fff').replace('background:#FF5A2D','background:#fff')
     if i==4:
         b=tx('ACİL NUMARALAR',f'Önce 112,<br>{E}sonra tüm liste.{Z}','22 kurum, tek ekranda.')
-        b+=dev('h_acil',700,190,820,0,4)
+        b+=dev('h_acil',760,160,700,0,4)
         return fr(light,NAVY,b)
     if i==5:
         b=tx('ADANA GÖRE',f'Adanı seç,<br>{E}numaralar hazır.{Z}','Sağlık, itfaiye, polis ve daha fazlası.')
-        b+=dev('h_acil2',700,190,820,0,4)
+        b+=dev('h_acil2',760,160,700,0,4)
         return fr(dark,'#fff',b)
     d=os.path.join(_D,'rozetler')
     gp='data:image/png;base64,'+base64.b64encode(open(f'{d}/google-play.png','rb').read()).decode()
