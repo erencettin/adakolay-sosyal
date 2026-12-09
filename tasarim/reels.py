@@ -317,11 +317,11 @@ NOVOICE|={'reel_pos_patron'}
 DUR['reel_pos_patron']=[3.4,3.6,3.4,3.6,3.6,3.4,3.8]
 TRANS['reel_pos_patron']=['fadeblack','smoothleft','smoothup','smoothleft','smoothleft','fade']
 styles.STYLE['reel_pos_patron']=lambda th,i,n,kick,title,body,icon=None,items=None: film.html_pos(i,n,IC)
-REELS['reel_app_hava_acil']=[('ink','','','','sun')]*8
+REELS['reel_app_hava_acil']=[('ink','','','','sun')]*7
 NOVOICE|={'reel_app_hava_acil'}
-DUR['reel_app_hava_acil']=[3.4,3.8,3.6,3.6,3.4,3.6,3.6,4.0]
-TRANS['reel_app_hava_acil']=['fadeblack','smoothleft','smoothleft','smoothleft','circleopen','smoothleft','fade']
-styles.STYLE['reel_app_hava_acil']=lambda th,i,n,kick,title,body,icon=None,items=None: film.html_hava(i,n,IC)
+DUR['reel_app_hava_acil']=[3.6,3.6,3.4,3.6,3.4,3.6,4.0]
+TRANS['reel_app_hava_acil']=['fade','smoothleft','smoothleft','fadeblack','smoothleft','smoothleft']
+styles.STYLE['reel_app_hava_acil']=lambda th,i,n,kick,title,body,icon=None,items=None: film.html_hava2(i,n,IC)
 if ONLY: REELS={k:v for k,v in REELS.items() if k in ONLY}
 def dur(p): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))
 def tts(text):

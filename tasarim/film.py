@@ -191,3 +191,65 @@ def html_hava(i,n,IC):
     if i==5: return scn('cream','4 · ACİL NUMARALAR',f'Önce 112,<br>{O}sonra tüm liste.{Z}',['112 Ara','22 kurum'],'h_acil','04')
     if i==6: return scn('sand','5 · ADANA GÖRE',f'Adanı seç,<br>{O}numaralar hazır.{Z}',['Sağlık','İtfaiye','Polis'],'h_acil2','05')
     return cta(i,n)
+
+# ---- Hava + Acil: sade / editoryal stil (v2) ----
+def html_hava2(i,n,IC):
+    NAVY='#0B2F39'; PAPER='#F5F1EB'; OR='#FF5A2D'
+    css='''*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;font-family:'Poppins',sans-serif}
+.s{position:relative;width:1080px;height:1920px;overflow:hidden}
+.hd{position:absolute;left:88px;right:88px;top:120px;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.lg{font-weight:700;font-size:44px;letter-spacing:-.04em}.lg b{color:#FF5A2D}
+.pr{display:flex;gap:8px;width:300px}.pr i{flex:1;height:4px;border-radius:2px;background:currentColor;opacity:.18}.pr i.on{opacity:1;background:#FF5A2D}
+.lb{position:absolute;left:88px;top:260px;font-weight:600;font-size:28px;letter-spacing:.22em;color:#FF5A2D;z-index:9}
+.h{position:absolute;left:88px;right:88px;top:318px;font-weight:600;font-size:96px;line-height:1.06;letter-spacing:-.035em;z-index:9}
+.h em{font-style:normal;color:#FF5A2D}
+.sb{position:absolute;left:88px;right:120px;top:640px;font-weight:400;font-size:38px;line-height:1.4;z-index:9;opacity:.72}
+.dev{position:absolute;background:#0c0c0e;z-index:5;box-shadow:0 60px 120px rgba(11,47,57,.30),0 0 0 2px rgba(255,255,255,.14) inset}
+.dev img{display:block;width:100%}
+.fc{position:absolute;z-index:8;border-radius:36px;box-shadow:0 36px 70px rgba(11,47,57,.28),0 0 0 2px rgba(11,47,57,.06)}
+.gr{position:absolute;inset:0;background-image:url("__G__");mix-blend-mode:overlay;opacity:.35;z-index:30;pointer-events:none}
+'''.replace('__G__',GRAIN)
+    def dev(name,w,x,y,rot=0,z=5):
+        cw,ch,u=img(name); b=12; r=int(w*.12); h=int((w-2*b)*ch/cw)+2*b
+        return f'<div class=dev style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:{r}px;padding:{b}px;transform:rotate({rot}deg);z-index:{z}"><img src="{u}" style="border-radius:{r-b}px"></div>'
+    def fc(name,w,x,y,rot=0):
+        cw,ch,u=img(name); h=int(w*ch/cw)
+        return f'<img class=fc src="{u}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({rot}deg)">'
+    def fr(bg,fg,body):
+        bars=''.join(f'<i class="{"on" if k==i else ""}"></i>' for k in range(n))
+        return f'<html><head><style>{css}</style></head><body><div class=s style="background:{bg};color:{fg}"><div class=hd><div class=lg>ada<b>\'kolay</b></div><div class=pr>{bars}</div></div>{body}<div class=gr></div></div></body></html>'
+    def tx(lb,h,sb=''):
+        return f'<div class=lb>{lb}</div><div class=h>{h}</div>'+(f'<div class=sb>{sb}</div>' if sb else '')
+    E='<em>'; Z='</em>'
+    light=f'radial-gradient(900px 600px at 100% 0%,#FFE3D4 0%,transparent 60%),{PAPER}'
+    dark=f'radial-gradient(1000px 700px at 100% 100%,#14606E 0%,transparent 60%),{NAVY}'
+    if i==0:
+        b=f'<div class=lb style="top:300px">YENİ · ADALAR UYGULAMASI</div><div class=h style="top:360px;font-size:118px;line-height:1.04">Hava durumu<br>ve {E}acil<br>numaralar.{Z}</div>'
+        b+=dev('h_kesfet',560,60,1010,-5,4)+dev('h_acil',560,470,1130,4,5)
+        return fr(dark,'#fff',b)
+    if i==1:
+        b=tx('HAVA DURUMU',f'Seni hava<br>{E}karşılasın.{Z}','Uygulamayı açtığında, isminin altında.')
+        b+=dev('h_kesfet',700,190,820,0,4)+fc('h_chip',860,110,780,-2)
+        return fr(light,NAVY,b)
+    if i==2:
+        b=tx('LİSTE',f'Dokun,<br>{E}tüm adalar.{Z}','Adalar ve diğer yerler, tek listede.')
+        b+=dev('h_liste',700,190,820,0,4)
+        return fr(dark,'#fff',b)
+    if i==3:
+        b=f'<div class=lb style="color:#fff">ACİL NUMARALAR</div><div style="position:absolute;left:0;right:0;top:560px;text-align:center;font-weight:700;font-size:600px;line-height:1;letter-spacing:-.08em;color:#fff;z-index:9">112</div>'
+        b+=f'<div class=h style="top:1230px;color:#fff;font-size:104px">Acil durumda<br>tek dokunuş.</div><div class=sb style="top:1540px;color:#fff;opacity:.85">Yalnızca gerçek acil durumlarda arayın.</div>'
+        return fr('radial-gradient(1000px 800px at 80% 0%,#E8431A 0%,transparent 60%),#B3261E','#fff',b).replace('color:#FF5A2D','color:#fff').replace('background:#FF5A2D','background:#fff')
+    if i==4:
+        b=tx('ACİL NUMARALAR',f'Önce 112,<br>{E}sonra tüm liste.{Z}','22 kurum, tek ekranda.')
+        b+=dev('h_acil',700,190,820,0,4)
+        return fr(light,NAVY,b)
+    if i==5:
+        b=tx('ADANA GÖRE',f'Adanı seç,<br>{E}numaralar hazır.{Z}','Sağlık, itfaiye, polis ve daha fazlası.')
+        b+=dev('h_acil2',700,190,820,0,4)
+        return fr(dark,'#fff',b)
+    d=os.path.join(_D,'rozetler')
+    gp='data:image/png;base64,'+base64.b64encode(open(f'{d}/google-play.png','rb').read()).decode()
+    ap='data:image/svg+xml;base64,'+base64.b64encode(open(f'{d}/app-store.svg','rb').read()).decode()
+    b=f'<div class=lb style="top:380px">ŞİMDİ İNDİR</div><div class=h style="font-size:150px;top:430px;letter-spacing:-.05em">ada<span style="color:{OR}">\'kolay</span></div><div class=h style="top:740px;font-size:84px">Linke tıkla,<br>indir.</div>'
+    b+=f'<div style="position:absolute;left:88px;top:1100px;display:flex;gap:24px;z-index:9"><img src="{gp}" style="height:124px"><img src="{ap}" style="height:124px"></div><div class=sb style="top:1270px;opacity:.8">Google Play ve App Store\'da "adakolay"</div>'
+    return fr(dark,'#fff',b)
