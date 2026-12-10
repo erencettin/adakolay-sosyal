@@ -587,6 +587,19 @@ D['qrpanel']=lambda: f"""
 <div class=qpw><div class=qpc>{_prow('Fotoğraf ve fiyat','Tek panelden yönet')}{_prow('Alerjen bilgisi','Menüde görünür')}{_prow('Çeviri','Tek panelden ekle')}</div><div class=qpq>{_QRBIG}<b>Masaya özel<br>QR menü</b></div></div>
 <div class=qch><span class=chip style="background:#FF5A2D;color:#fff;font-size:28px">Uygulama indirmek gerekmez</span><span class=chip style="background:#fff;color:#171412;font-size:28px">Ücretsiz demo için DM · adakolay.com</span></div>
 </div></div>"""
+
+# --- 10 Aralık: PATRON PANELİ (POS; turuncu zemin, dev "19" rakamı) ---
+D['patron19']=lambda: f"""
+<style>.pk{{display:flex;align-items:center;gap:26px;background:#fff;color:#171412;border-radius:36px;padding:30px 40px;box-shadow:0 10px 0 rgba(23,20,18,.18);position:relative;z-index:2}}.pk b{{font-weight:700;font-size:54px;letter-spacing:-.03em;flex:1}}.pk i{{font-style:normal;font-size:50px;color:#FF5A2D;font-weight:700}}
+.big{{font-weight:700;font-size:440px;line-height:.82;letter-spacing:-.07em;color:#171412;position:relative;z-index:2}}.bigw{{display:flex;align-items:flex-end;gap:34px;position:relative;z-index:2;margin-top:30px}}.bigt{{font-weight:700;font-size:78px;line-height:1.02;letter-spacing:-.04em;color:#fff;padding-bottom:26px}}
+.story .big{{font-size:560px}}.story .bigw{{flex-direction:column;align-items:flex-start;gap:20px;margin-top:40px}}.story .bigt{{font-size:104px;padding-bottom:0}}.story .pk b{{font-size:60px}}.story .pk{{padding:38px 46px}}</style>
+<div class=c style="background:#FF5A2D;color:#fff">
+<div class=blob style="width:900px;height:900px;right:-380px;top:-420px;background:#FF7A52"></div>
+<div class=hd>{logo('#fff').replace('<b>','<b style="color:#171412">')}<div class=pill style="background:#171412">PATRON PANELİ</div></div>
+<div class=bigw><div class=big>19</div><div class=bigt>hazır rapor,<br>işletmen<br>cebinde.</div></div>
+<div class=vis style="display:flex;flex-direction:column;gap:20px;justify-content:center;margin-top:34px">
+<div class=pk style="padding:50px 44px"><b>Ciro</b><i>→</i></div><div class=pk style="padding:50px 44px"><b>Açık masalar</b><i>→</i></div>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:20px"><span class=chip style="background:#171412;color:#fff;font-size:28px">Ücretsiz demo için DM · adakolay.com</span></div></div></div>"""
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 def fmts(n):
     # carousel slaytları yalnızca gönderi, nkstory yalnızca story üretir
