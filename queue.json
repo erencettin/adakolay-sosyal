@@ -330,6 +330,23 @@
           "note": "Kullanıcı 11 Aralık için zaten paylaşıldığını bildirdi (kuyrukta pending kalmıştı)"
         },
         {
+          "id": "app_16_topluluk_paylas",
+          "type": "post",
+          "post": "2026-12-11/topluluk_paylas_1.jpg",
+          "carousel": [
+            "2026-12-11/topluluk_paylas_1.jpg",
+            "2026-12-11/topluluk_paylas_2.jpg",
+            "2026-12-11/topluluk_paylas_3.jpg",
+            "2026-12-11/topluluk_paylas_4.jpg",
+            "2026-12-11/topluluk_paylas_5.jpg"
+          ],
+          "story": "2026-12-11/topluluk_paylas_story.jpg",
+          "caption": "Adanın sesi, bir akışta. 🗣️\nTopluluk'ta paylaşmak çok kolay:\n✍️ Yaz: aklındakini ve hikâyeni anlat.\n🖼️ Fotoğraf paylaş: adanı göster.\n🎥 Video paylaş: anı hareketli aktar.\nKomşuların beğenir, yorum yapar, yeniden paylaşır. (Görseldeki gönderiler örnektir.)\n\n👇 İlk paylaşımın ne olacak? Yoruma yaz.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
+          "alt": "5 slaytlık Topluluk anlatımı: yazı, fotoğraf ve video paylaşma örnek gönderilerle; son slaytta Google Play ve App Store rozetleri.",
+          "status": "pending",
+          "note": "Kullanıcı isteğiyle hazırlandı (11 Aralık için öne alındı)"
+        },
+        {
           "id": "app_12_topluluk",
           "type": "post",
           "post": "2026-12-05/new_topluluk_post.jpg",
