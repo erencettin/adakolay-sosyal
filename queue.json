@@ -343,8 +343,13 @@
           "story": "2026-12-11/topluluk_paylas_story.jpg",
           "caption": "Adanın sesi, bir akışta. 🗣️\nTopluluk'ta paylaşmak çok kolay:\n✍️ Yaz: aklındakini ve hikâyeni anlat.\n🖼️ Fotoğraf paylaş: adanı göster.\n🎥 Video paylaş: anı hareketli aktar.\nKomşuların beğenir, yorum yapar, yeniden paylaşır. (Görseldeki gönderiler örnektir.)\n\n👇 İlk paylaşımın ne olacak? Yoruma yaz.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
           "alt": "5 slaytlık Topluluk anlatımı: yazı, fotoğraf ve video paylaşma örnek gönderilerle; son slaytta Google Play ve App Store rozetleri.",
-          "status": "pending",
-          "note": "Kullanıcı isteğiyle hazırlandı (11 Aralık için öne alındı)"
+          "status": "published",
+          "note": "Kullanıcı isteğiyle hazırlandı (11 Aralık için öne alındı)",
+          "published_at": "2026-12-11T09:58:03Z",
+          "media_id": "17886431493651954",
+          "story_id": "18114063679935884",
+          "fb_post_id": "1498479103346137_122107405287569524",
+          "fb_story_id": "2982218745467519"
         },
         {
           "id": "app_12_topluluk",
@@ -610,7 +615,12 @@
           "story": "2026-12-09/new_isletme_story.jpg",
           "caption": "Restoran, kafe, market. Tek yazılım. 🧾\nRestoran: masa ve adisyon, garson telefondan, mutfak yazıcısı ve ekranı.\nKafe: QR menü, garson çağırma, bölünmüş ödeme.\nMarket: barkodlu satış, stok takibi, ÖKC/TSM entegrasyonu.\nWindows 10 ve 11'de çalışır, Türkçe destek var.\nÜcretsiz demo için DM. Kart bilgisi istenmez.\nadakolay.com\n\n#restoranprogramı #kafeprogramı #marketprogramı #kasaprogramı #adisyon #adakolay #pos",
           "alt": "Restoran, kafe ve market için ada'kolay işletme yazılımının özelliklerini üç bantta gösteren görsel.",
-          "status": "pending"
+          "status": "published",
+          "published_at": "2026-12-11T09:58:03Z",
+          "media_id": "18138277951791993",
+          "story_id": "18006957825043149",
+          "fb_post_id": "1498479103346137_122107405467569524",
+          "fb_story_id": "2151817262100399"
         },
         {
           "id": "reel_pos_market",
