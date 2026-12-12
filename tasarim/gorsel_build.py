@@ -600,6 +600,42 @@ D['patron19']=lambda: f"""
 <div class=vis style="display:flex;flex-direction:column;gap:20px;justify-content:center;margin-top:34px">
 <div class=pk style="padding:50px 44px"><b>Ciro</b><i>→</i></div><div class=pk style="padding:50px 44px"><b>Açık masalar</b><i>→</i></div>
 <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:20px"><span class=chip style="background:#171412;color:#fff;font-size:28px">Ücretsiz demo için DM · adakolay.com</span></div></div></div>"""
+
+# --- 12 Aralık: CANLI TAKİP (app; ink zemin, dikey 4 adım ilerleme çizgisi) ve ÜCRETSİZ DENEME (POS; krem zemin, çizili kart) ---
+_CT=[('Alındı','Siparişin işletmeye ulaştı',True),('Hazırlanıyor','İşletme siparişini hazırlıyor',True),('Yolda','Tahmini varış saati ve geri sayım',True),('Teslim','Kapında',False)]
+def _ctrow(i,t,s2,on):
+    c='#FF5A2D' if on else '#3a332e'; tx='#fff' if on else '#b9b1aa'
+    ln='' if i==3 else '<div style="position:absolute;left:35px;top:72px;width:6px;height:calc(100% - 20px);background:#FF5A2D;opacity:.55"></div>'
+    return f'<div style="position:relative;display:flex;gap:34px;align-items:flex-start;padding-bottom:{0 if i==3 else 34}px">{ln}<div style="min-width:76px;height:76px;border-radius:50%;background:{c};color:#fff;font-weight:700;font-size:40px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2">{i+1}</div><div style="padding-top:2px"><div class=cts style="color:{tx}">{t}</div><div class=ctd>{s2}</div></div></div>'
+D['canlitakip']=lambda: f"""
+<style>.cts{{font-weight:700;font-size:56px;letter-spacing:-.03em;line-height:1.1}}.ctd{{font-size:30px;color:#b9b1aa;margin-top:4px}}.story .cts{{font-size:70px}}.story .ctd{{font-size:38px}}
+.ctw{{background:#221E1B;border-radius:44px;padding:46px 48px;position:relative;z-index:2}}.story .ctw{{padding:64px 60px}}
+.ctk{{display:flex;align-items:center;justify-content:space-between;gap:22px;position:relative;z-index:2;flex:none}}.ctk .x{{font-weight:700;font-size:46px;letter-spacing:-.03em;line-height:1.1}}.story .ctk{{flex-direction:column;align-items:flex-start;gap:26px}}.story .ctk .x{{font-size:64px}}.bdg{{display:flex;gap:14px;align-items:center}}.bdg img{{height:72px}}.story .bdg img{{height:104px}}</style>
+<div class=c style="background:#171412;color:#fff">
+<div class=blob style="width:900px;height:900px;right:-420px;top:-440px;background:#6B2D1B"></div>
+<div class=hd>{logo('#fff')}<div class=pill>CANLI TAKİP</div></div>
+<div style="height:40px"></div>
+<h1 style="font-size:88px">Siparişin nerede?<br><span style="color:#FF5A2D">Kilit ekranında.</span></h1>
+<div class=sub style="color:#d8d0c9;font-size:32px">Telefonunu açmadan her adımı gör. Dynamic Island'da da.</div>
+<div class=vis style="display:flex;flex-direction:column;gap:26px;justify-content:flex-end;margin-top:24px">
+<div class=ctw>{''.join(_ctrow(i,*r) for i,r in enumerate(_CT))}</div>
+<div class=ctk><div class=x>Linke tıkla,<br><span style="color:#FF5A2D">indir.</span></div>{badge_row()}</div>
+</div></div>"""
+_CARD='<svg viewBox="0 0 420 270" style="width:100%;display:block"><rect x="10" y="10" width="400" height="250" rx="34" fill="#171412"/><rect x="10" y="62" width="400" height="56" fill="#FF5A2D"/><rect x="44" y="170" width="150" height="22" rx="11" fill="#6b625b"/><rect x="44" y="208" width="90" height="16" rx="8" fill="#6b625b"/><circle cx="350" cy="196" r="26" fill="#FF5A2D" opacity=".9"/><circle cx="324" cy="196" r="26" fill="#F8F5F2" opacity=".85"/><path d="M40 246L380 30" stroke="#FF5A2D" stroke-width="22" stroke-linecap="round"/></svg>'
+def _dk(t,s2): return f'<div class=dkr><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#FF5A2D"/><path d="M18 33l10 10 19-21" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class=dkt>{t}</div><div class=dks>{s2}</div></div></div>'
+D['deneme']=lambda: f"""
+<style>.dkr{{display:flex;align-items:center;gap:26px;background:#fff;border-radius:32px;padding:26px 34px;box-shadow:0 8px 0 rgba(23,20,18,.08);position:relative;z-index:2}}.dkt{{font-weight:700;font-size:42px;letter-spacing:-.025em}}.dks{{font-size:27px;color:#6b625b;margin-top:2px}}
+.dkc{{width:560px;transform:rotate(-8deg);align-self:center;position:relative;z-index:2;filter:drop-shadow(0 18px 0 rgba(23,20,18,.10))}}.story .dkc{{width:740px;margin-top:40px}}.story .dkt{{font-size:56px}}.story .dks{{font-size:34px}}.story .dkr{{padding:36px 44px}}</style>
+<div class=c style="background:#F8F5F2;color:#171412">
+<div class=blob style="width:900px;height:900px;left:-380px;top:-420px;background:#FBD5C5"></div>
+<div class=hd>{logo('#171412')}<div class=pill>ÜCRETSİZ DENEME</div></div>
+<div style="height:34px"></div>
+<h1 style="font-size:96px">Önce dene.<br><span style="color:#FF5A2D">Kart bilgisi yok.</span></h1>
+<div class=vis style="display:flex;flex-direction:column;justify-content:space-evenly;gap:20px;margin-top:18px">
+<div class=dkc>{_CARD}</div>
+{_dk('Kart bilgisi istenmez','Ücretsiz deneme')}{_dk('Türkçe destek','Yanında')}
+<div style="display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:2"><span class=chip style="background:#171412;color:#fff;font-size:28px">Windows 10 ve 11</span><span class=chip style="background:#FF5A2D;color:#fff;font-size:28px">Ücretsiz demo için DM · adakolay.com</span></div>
+</div></div>"""
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 def fmts(n):
     # carousel slaytları yalnızca gönderi, nkstory yalnızca story üretir
