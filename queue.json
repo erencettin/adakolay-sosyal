@@ -352,6 +352,25 @@
           "fb_story_id": "2982218745467519"
         },
         {
+          "id": "reel_app_yerel_hizmetler",
+          "type": "reel",
+          "video": "2026-12-13/reel_app_yerel_hizmetler_muzikli.mp4",
+          "cover": "2026-12-13/reel_app_yerel_hizmetler_cover.jpg",
+          "caption": "Yerel Hizmetler: adada ihtiyacın olan her şey tek yerde. 🏝️\n💊 Nöbetçi eczane\n🌦️ Hava durumu\n🚨 Acil numaralar\n⛴️ Deniz taksi\n🏨 Otel / Pansiyon  🚲 Bisiklet  ✂️ Berber  🔧 Usta\nVe daha fazlası, hepsi ada'kolay'da.\n\n👇 En çok hangi hizmeti arıyorsun? Yoruma yaz.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
+          "alt": "ada'kolay uygulamasındaki Yerel Hizmetler'i anlatan müzikli kısa video: nöbetçi eczane, hava durumu, acil numaralar, deniz taksi ve kategoriler; sonda Google Play ve App Store rozetleri.",
+          "status": "pending"
+        },
+        {
+          "id": "reel_app_yerel",
+          "type": "reel",
+          "video": "2026-12-11/reel_app_yerel_muzikli.mp4",
+          "cover": "2026-12-11/reel_app_yerel_cover.jpg",
+          "caption": "Adada ihtiyacın olan kim? 🏝️\nAdalar uygulamasında Yerel Hizmetler tek listede:\n💊 Nöbetçi eczane\n🐾 Veteriner\n✂️ Berber\n🔧 Usta\nHepsi çalışma saatleriyle aynı yerde. Bülten, Topluluk, Tarifeler ve İlanlar da aynı uygulamada.\n\n👇 En çok hangi hizmeti arıyorsun? Yoruma yaz.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
+          "alt": "Adalar uygulamasındaki Yerel Hizmetler'i anlatan müzikli kısa video: nöbetçi eczane, veteriner, berber ve usta çalışma saatleriyle tek listede; sonda Google Play ve App Store rozetleri.",
+          "status": "superseded",
+          "superseded_by": "reel_app_yerel_hizmetler"
+        },
+        {
           "id": "app_12_topluluk",
           "type": "post",
           "post": "2026-12-05/new_topluluk_post.jpg",
@@ -385,15 +404,6 @@
           "story": "2026-12-08/new_ortaksepet_story.jpg",
           "caption": "Arkadaşlarınla tek sipariş. 🛒\nOrtak sepette herkes kendi ürününü ekler, siparişte birleşirsiniz:\n1️⃣ Arkadaşlarınla tek siparişte birleş.\n2️⃣ Herkes kendi ürününü ekler.\n3️⃣ Kimin ne ödeyeceği hazır.\n\n👇 Adada kiminle sipariş verirsin? Yoruma yaz.\n📌 Kaydet, adalı bir arkadaşını etiketle.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
           "alt": "Üç avatar tek bir sepet simgesinde birleşiyor; altında üç adım: tek siparişte birleş, herkes kendi ürününü ekler, kimin ne ödeyeceği hazır. Google Play ve App Store rozetleri.",
-          "status": "pending"
-        },
-        {
-          "id": "reel_app_yerel",
-          "type": "reel",
-          "video": "2026-12-11/reel_app_yerel_muzikli.mp4",
-          "cover": "2026-12-11/reel_app_yerel_cover.jpg",
-          "caption": "Adada ihtiyacın olan kim? 🏝️\nAdalar uygulamasında Yerel Hizmetler tek listede:\n💊 Nöbetçi eczane\n🐾 Veteriner\n✂️ Berber\n🔧 Usta\nHepsi çalışma saatleriyle aynı yerde. Bülten, Topluluk, Tarifeler ve İlanlar da aynı uygulamada.\n\n👇 En çok hangi hizmeti arıyorsun? Yoruma yaz.\nLink biyografide: tıkla, indir.\nGoogle Play ve App Store'da \"adakolay\".\n\n#adakolay #büyükada #heybeliada #burgazada #kınalıada",
-          "alt": "Adalar uygulamasındaki Yerel Hizmetler'i anlatan müzikli kısa video: nöbetçi eczane, veteriner, berber ve usta çalışma saatleriyle tek listede; sonda Google Play ve App Store rozetleri.",
           "status": "pending"
         },
         {
