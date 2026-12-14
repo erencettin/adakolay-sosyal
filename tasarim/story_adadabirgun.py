@@ -15,26 +15,24 @@ def badges():
 logo='data:image/jpeg;base64,'+base64.b64encode(open(os.path.join(OUT,'adadabirgun_logo.jpg'),'rb').read()).decode()
 html=f'''<html><head><style>
 *{{box-sizing:border-box;margin:0;padding:0}}body{{width:1080px;height:1920px;font-family:'Poppins',sans-serif;overflow:hidden}}
-.s{{position:relative;width:1080px;height:1920px;background:linear-gradient(180deg,#FFF6EA 0%,#FFE9D2 38%,#FFF6EA 62%);color:#171412;overflow:hidden}}
-.sun{{position:absolute;left:90px;top:-10px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,#FFD58F 0%,rgba(255,213,143,.55) 38%,rgba(255,213,143,0) 70%)}}
-.lg{{position:absolute;z-index:3;top:150px;left:0;right:0;text-align:center;font-weight:700;font-size:46px;letter-spacing:-.04em}}.lg b{{color:#FF5A2D}}
-.logo{{position:absolute;z-index:3;left:90px;top:250px;width:900px;mix-blend-mode:multiply}}
-h1{{position:absolute;z-index:3;left:70px;right:70px;top:850px;font-weight:700;font-size:86px;line-height:1.07;letter-spacing:-.035em;text-align:center}}h1 span{{color:#FF5A2D}}
-.waves{{position:absolute;left:0;bottom:0;width:1080px;height:760px;z-index:1}}
-.row{{position:absolute;z-index:3;left:0;right:0;top:1400px;display:flex;gap:16px;justify-content:center}}
-.row div{{display:flex;align-items:center;gap:14px;border:3px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;padding:20px 34px;font-weight:600;font-size:38px;background:rgba(255,255,255,.1)}}.row i{{width:16px;height:16px;border-radius:50%;background:#FFB347}}
-p{{position:absolute;z-index:3;left:0;right:0;top:1500px;font-size:42px;font-weight:500;text-align:center;color:#fff}}
-.bdg{{position:absolute;z-index:3;left:80px;right:80px;bottom:190px;display:flex;gap:24px;align-items:center;justify-content:center}}.bdg img{{height:96px}}
+.s{{position:relative;width:1080px;height:1920px;background:#171412;color:#fff;overflow:hidden}}
+.b{{position:absolute;border-radius:50%}}
+.lg{{position:absolute;z-index:3;top:150px;left:80px;font-weight:700;font-size:54px;letter-spacing:-.04em}}.lg b{{color:#FF5A2D}}
+.tag{{position:absolute;z-index:3;top:160px;right:80px;font-weight:600;font-size:30px;padding:12px 28px;border-radius:99px;background:#FF5A2D}}
+.wrap{{position:absolute;z-index:3;left:80px;top:300px;width:920px;height:600px;transform:rotate(-3deg)}}
+.wrap .sh{{position:absolute;inset:0;border-radius:80px;background:#FF5A2D;transform:translate(18px,20px)}}
+.wrap .cd{{position:absolute;inset:0;border-radius:80px;background:#fff;overflow:hidden}}.wrap img{{width:100%;height:100%;object-fit:contain;padding:30px}}
+.nm{{position:absolute;z-index:3;left:80px;right:80px;top:1010px;font-weight:600;font-size:40px;color:#FFB08F;letter-spacing:.02em}}
+h1{{position:absolute;z-index:3;left:80px;right:80px;top:1080px;font-weight:700;font-size:92px;line-height:1.06;letter-spacing:-.035em}}h1 span{{color:#FF5A2D}}
+p{{position:absolute;z-index:3;left:80px;right:80px;top:1470px;font-size:40px;color:#c9c2bc}}
+.bdg{{position:absolute;z-index:3;left:80px;bottom:190px;display:flex;gap:24px;align-items:center}}.bdg img{{height:96px}}
 </style></head><body><div class=s>
-<div class=sun></div>
-<div class=lg>ada<b>'kolay</b> Bülten</div>
-<img class=logo src="{logo}">
-<h1><span>Duyuru, etkinlik</span> ve anketler artık Bülten'de.</h1>
-<svg class=waves viewBox="0 0 1080 760" preserveAspectRatio="none">
-<path d="M0 120 C180 40 320 40 540 110 S900 190 1080 90 V760 H0Z" fill="#9FD0DC"/>
-<path d="M0 220 C200 140 360 150 560 220 S920 290 1080 200 V760 H0Z" fill="#4FA3B8"/>
-<path d="M0 330 C220 250 380 260 580 330 S930 390 1080 310 V760 H0Z" fill="#0F6B78"/>
-<path d="M0 440 C240 370 400 380 600 440 S940 490 1080 420 V760 H0Z" fill="#0E3B47"/></svg>
+<div class=b style="width:1100px;height:1100px;right:-520px;top:-380px;background:#2a2420"></div>
+<div class=b style="width:900px;height:900px;left:-450px;bottom:-330px;background:#2a2420"></div>
+<div class=lg>ada<b>'kolay</b></div><div class=tag>Bülten</div>
+<div class=wrap><div class=sh></div><div class=cd><img src="{logo}"></div></div>
+<div class=nm>adada bir gün · Neslihan &amp; Yıldız</div>
+<h1>Duyuru, etkinlik ve anketler artık <span>ada'kolay Bülten'de.</span></h1>
 <p>Adanı seç, adandan gelenleri gör.</p>
 {badges()}
 </div></body></html>'''
