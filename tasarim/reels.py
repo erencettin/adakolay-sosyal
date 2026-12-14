@@ -334,6 +334,27 @@ NOVOICE|={'reel_pos_internet'}
 DUR['reel_pos_internet']=[4.0,4.2,4.2,4.2,4.2,4.4]
 TRANS['reel_pos_internet']=['fadeblack','smoothup','smoothleft','smoothup','smoothleft']
 styles.STYLE['reel_pos_internet']=lambda th,i,n,kick,title,body,icon=None,items=None: film2.html_net(i,n,IC)
+REELS['reel_app_ortak_sepet']=[
+ ('dark','Adada arkadaşlarınla',f'Dört kişi, bir sipariş. {O}Kim ne ödeyecek?{Z}','Ortak sepet bunu kolaylaştırır:','cart'),
+ ('cream','1 · Tek sipariş',f'Herkes ayrı değil, {O}birlikte{Z} sipariş.','Arkadaşlarınla tek siparişte birleş.','check'),
+ ('sand','2 · Kendi ürünün',f'Herkes {O}kendi ürününü{Z} ekler.','Seçimini sen yap, sepete ekle.','tag'),
+ ('sea','3 · Hesap',f'Kimin ne ödeyeceği {O}hazır.{Z}','Ortak sepette hesap hazır.','coin'),
+ ('cream','Kısaca',f'Üç adımda {O}ortak sepet.{Z}','Siparişi birlikte ver:','cart',['Tek siparişte birleş','Herkes kendi ürününü ekler','Kimin ne ödeyeceği hazır']),
+ ('teal','Dört ada',f'Kınalıada, Burgazada, Heybeliada, {OT}Büyükada.{Z}','Adanı seç, birlikte sipariş ver.','pin'),
+ ('orange','Şimdi indir',f'Linke tıkla, {K}indir.{Z}','Google Play ve App Store\'da "adakolay"','check')]
+NOVOICE|={'reel_app_ortak_sepet'}
+DUR['reel_app_ortak_sepet']=[3.6,3.4,3.4,3.4,4.2,3.4,3.8]
+TRANS['reel_app_ortak_sepet']=['fade','smoothleft','smoothleft','smoothleft','smoothleft','smoothleft']
+REELS['reel_pos_okc_tsm']=[
+ ('dark','Restoran, kafe ve market sahipleri için',f'Tutarı cihaza {O}ikinci kez{Z} mi yazıyorsunuz?','Yazar kasa bağlantısı bunu bitirir:','recv'),
+ ('cream','1 · Kasada',f'Nakit ya da Kart\'a {O}basın.{Z}','Kasada ödeme tipini seçince:','coin',['Satır ve tutar cihaza gider','Fiş cihazdan çıkar']),
+ ('dark','2 · GMP-3',f'Yazar kasa POS ile {O}bağlantılı.{Z}','ada\'kolay Restoran ve Market, GMP-3 bağlantılı yazar kasa POS\'larla birlikte çalışır.','phone'),
+ ('sand','3 · TSM',f'Ödeme masada ya da {O}kapıda.{Z}','TSM ile:','pin',['Android yazar kasa POS\'ta alınır','Masada ya da kapıda']),
+ ('cream','Önemli not',f'Cihaz desteği marka ve modele {O}göre değişir.{Z}','Kurulumdan önce modelinizi bize yazın.','check'),
+ ('orange','Ücretsiz demo',f'Modelinizi {K}yazın.{Z}','Ücretsiz demo için DM · adakolay.com','check')]
+NOVOICE|={'reel_pos_okc_tsm'}
+DUR['reel_pos_okc_tsm']=[3.8,4.0,4.2,4.0,4.0,3.8]
+TRANS['reel_pos_okc_tsm']=['fade','smoothleft','smoothleft','smoothleft','smoothleft']
 if ONLY: REELS={k:v for k,v in REELS.items() if k in ONLY}
 def dur(p): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))
 def tts(text):
