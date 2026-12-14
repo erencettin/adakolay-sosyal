@@ -7,3 +7,5 @@ ada'kolay Instagram içerikleri. Dosyalar günlük klasörlerde (YYYY-MM-DD). In
 - Uygulamada olmayan özellik (ör. "etkinlik") yazılmaz; bilgi kaynağı adakolay.com.
 - Gerçek Google Play / App Store rozetleri `tasarim/rozetler/` klasörüne resmî dosya olarak konur (google-play.png|svg, app-store.png|svg); logolar kodla çizilmez.
 - Kuyruk dönüşümlüdür (post/reel); `status`: pending, published, superseded.
+
+- adakolaypos içerikleri `pos-stil/` klasöründeki stile göre üretilir (bkz. pos-stil/README.md). Telefon numarası yazılmaz; site pos.adakolay.com; CTA "DM veya yorum yapın".
