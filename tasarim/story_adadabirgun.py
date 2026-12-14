@@ -15,27 +15,26 @@ def badges():
 logo='data:image/jpeg;base64,'+base64.b64encode(open(os.path.join(OUT,'adadabirgun_logo.jpg'),'rb').read()).decode()
 html=f'''<html><head><style>
 *{{box-sizing:border-box;margin:0;padding:0}}body{{width:1080px;height:1920px;font-family:'Poppins',sans-serif;overflow:hidden}}
-.s{{position:relative;width:1080px;height:1920px;background:#F8F5F2;color:#171412;padding:140px 80px 0;overflow:hidden}}
-.b{{position:absolute;border-radius:50%}}
-.lg{{position:relative;z-index:2;font-weight:700;font-size:50px;letter-spacing:-.04em;text-align:center}}.lg b{{color:#FF5A2D}}
-.card{{position:relative;z-index:2;margin:50px auto 0;width:860px;height:520px;border-radius:80px;background:#fff;box-shadow:0 40px 80px rgba(23,20,18,.14),0 0 0 14px rgba(255,255,255,.6)}}
-.card img{{width:100%;height:100%;object-fit:contain;padding:30px}}
-.link{{position:relative;z-index:2;width:6px;height:50px;background:#FF5A2D;border-radius:3px;margin:28px auto 0}}
-.kick{{position:relative;z-index:2;display:block;width:max-content;margin:0 auto;font-weight:600;font-size:32px;padding:14px 34px;border-radius:99px;background:#FF5A2D;color:#fff}}
-h1{{position:relative;z-index:2;font-weight:700;font-size:84px;line-height:1.08;letter-spacing:-.035em;margin-top:34px;text-align:center}}h1 span{{color:#FF5A2D}}
-.row{{position:relative;z-index:2;display:flex;gap:16px;margin-top:54px;justify-content:center}}
-.row div{{display:flex;align-items:center;gap:14px;background:#171412;color:#fff;border-radius:99px;padding:24px 36px;font-weight:600;font-size:38px}}.row i{{width:16px;height:16px;border-radius:50%;background:#FF5A2D}}
-p{{position:relative;z-index:2;font-size:40px;margin-top:46px;color:#5a504a;text-align:center}}
-.bdg{{position:absolute;z-index:2;left:80px;right:80px;bottom:190px;display:flex;gap:24px;align-items:center;justify-content:center}}.bdg img{{height:96px}}
+.s{{position:relative;width:1080px;height:1920px;background:linear-gradient(180deg,#FFF6EA 0%,#FFE9D2 38%,#FFF6EA 62%);color:#171412;overflow:hidden}}
+.sun{{position:absolute;left:90px;top:-10px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,#FFD58F 0%,rgba(255,213,143,.55) 38%,rgba(255,213,143,0) 70%)}}
+.lg{{position:absolute;z-index:3;top:150px;left:0;right:0;text-align:center;font-weight:700;font-size:46px;letter-spacing:-.04em}}.lg b{{color:#FF5A2D}}
+.logo{{position:absolute;z-index:3;left:90px;top:250px;width:900px;mix-blend-mode:multiply}}
+h1{{position:absolute;z-index:3;left:70px;right:70px;top:850px;font-weight:700;font-size:86px;line-height:1.07;letter-spacing:-.035em;text-align:center}}h1 span{{color:#FF5A2D}}
+.waves{{position:absolute;left:0;bottom:0;width:1080px;height:760px;z-index:1}}
+.row{{position:absolute;z-index:3;left:0;right:0;top:1400px;display:flex;gap:16px;justify-content:center}}
+.row div{{display:flex;align-items:center;gap:14px;border:3px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;padding:20px 34px;font-weight:600;font-size:38px;background:rgba(255,255,255,.1)}}.row i{{width:16px;height:16px;border-radius:50%;background:#FFB347}}
+p{{position:absolute;z-index:3;left:0;right:0;top:1500px;font-size:42px;font-weight:500;text-align:center;color:#fff}}
+.bdg{{position:absolute;z-index:3;left:80px;right:80px;bottom:190px;display:flex;gap:24px;align-items:center;justify-content:center}}.bdg img{{height:96px}}
 </style></head><body><div class=s>
-<div class=b style="width:1100px;height:1100px;right:-520px;top:-380px;background:#FBD5C5"></div>
-<div class=b style="width:900px;height:900px;left:-450px;bottom:-300px;background:#FBD5C5;opacity:.7"></div>
-<div class=lg>ada<b>'kolay</b></div>
-<div class=card><img src="{logo}"></div>
-<div class=link></div>
-<div class=kick>Bülten</div>
-<h1>Artık <span>ada'kolay Bülten'den</span> ulaşabilirsin.</h1>
-<div class=row><div><i></i>Duyuru</div><div><i></i>Etkinlik</div><div><i></i>Anket</div></div>
+<div class=sun></div>
+<div class=lg>ada<b>'kolay</b> Bülten</div>
+<img class=logo src="{logo}">
+<h1><span>Duyuru, etkinlik</span> ve anketler artık Bülten'de.</h1>
+<svg class=waves viewBox="0 0 1080 760" preserveAspectRatio="none">
+<path d="M0 120 C180 40 320 40 540 110 S900 190 1080 90 V760 H0Z" fill="#9FD0DC"/>
+<path d="M0 220 C200 140 360 150 560 220 S920 290 1080 200 V760 H0Z" fill="#4FA3B8"/>
+<path d="M0 330 C220 250 380 260 580 330 S930 390 1080 310 V760 H0Z" fill="#0F6B78"/>
+<path d="M0 440 C240 370 400 380 600 440 S940 490 1080 420 V760 H0Z" fill="#0E3B47"/></svg>
 <p>Adanı seç, adandan gelenleri gör.</p>
 {badges()}
 </div></body></html>'''
