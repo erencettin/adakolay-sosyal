@@ -21,3 +21,7 @@ Bundan sonra adakolaypos için üretilen TÜM post, carousel, story ve reel içe
 - `build_reel.py`: `OUT=../2026-12-17 python3 build_reel.py ornek_tukendi` (yeni reel `REELS` sözlüğüne sahne listesiyle eklenir). Çıktı mp4 + `_cover.jpg`.
 - `ekran/`: gerçek POS ekran görüntüleri (pin, masa, tukendi, urun, gecmis, kasa, musteriler, egitim). Masa planında test verisindeki "365 sa" süreleri var, kullanma; temiz görüntü alınınca değiştir.
 - Post için kuyruk öğesi: `carousel` listesi + `story` (1080x1920) + caption (Facebook uyarlaması görevde yapılır).
+
+## Hashtag
+- Havuzlar ve kullanım kuralı: `hashtag.md` (gönderide #adakolay + konuya uygun 4 etiket; Facebook'ta en fazla 3).
+- Alt bilgi: İstanbul içi yerinde kurulum (Eren'in hizmet bölgesi) bio ve içeriklerde kullanılabilir.
