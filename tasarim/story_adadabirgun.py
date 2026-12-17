@@ -15,25 +15,26 @@ def badges():
 logo='data:image/jpeg;base64,'+base64.b64encode(open(os.path.join(OUT,'adadabirgun_logo.jpg'),'rb').read()).decode()
 html=f'''<html><head><style>
 *{{box-sizing:border-box;margin:0;padding:0}}body{{width:1080px;height:1920px;font-family:'Poppins',sans-serif;overflow:hidden}}
-.s{{position:relative;width:1080px;height:1920px;background:#171412;color:#fff;overflow:hidden}}
-.b{{position:absolute;border-radius:50%}}
+.s{{position:relative;width:1080px;height:1920px;background:linear-gradient(180deg,#FFFFFF 0%,#FFF6EC 45%,#FBDDC6 100%);color:#171412;overflow:hidden}}
+.ring{{position:absolute;border-radius:50%;border:2px solid rgba(255,90,45,.22)}}
+.sun{{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,170,90,.35),rgba(255,90,45,.08) 60%,transparent 72%)}}
+.wave{{position:absolute;left:0;bottom:0;width:1080px;height:520px}}
 .lg{{position:absolute;z-index:3;top:150px;left:80px;font-weight:700;font-size:54px;letter-spacing:-.04em}}.lg b{{color:#FF5A2D}}
-.tag{{position:absolute;z-index:3;top:160px;right:80px;font-weight:600;font-size:30px;padding:12px 28px;border-radius:99px;background:#FF5A2D}}
-.glow{{position:absolute;z-index:1;left:90px;top:230px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,150,70,.38),rgba(255,90,45,.12) 55%,transparent 70%)}}
-.arch{{position:absolute;z-index:3;left:150px;top:290px;width:780px;height:790px;border-radius:390px 390px 56px 56px;background:#FFFDF9;box-shadow:0 40px 90px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;overflow:hidden}}
-.arch:before{{content:"";position:absolute;inset:18px;border-radius:372px 372px 40px 40px;border:2px solid #F1D9C6}}
-.arch img{{width:600px;height:auto;margin-top:20px;mix-blend-mode:multiply}}
-.nm{{position:absolute;z-index:3;left:0;right:0;top:1118px;text-align:center;font-weight:600;font-size:34px;color:#FFB08F;letter-spacing:.14em}}
-h1{{position:absolute;z-index:3;left:80px;right:80px;top:1180px;text-align:center;font-weight:700;font-size:80px;line-height:1.08;letter-spacing:-.035em}}h1 span{{color:#FF5A2D}}
-p{{position:absolute;z-index:3;left:80px;right:80px;top:1500px;text-align:center;font-size:36px;color:#c9c2bc}}
+.tag{{position:absolute;z-index:3;top:160px;right:80px;font-weight:600;font-size:30px;padding:12px 28px;border-radius:99px;background:#FF5A2D;color:#fff}}
+.logo{{position:absolute;z-index:3;left:140px;top:330px;width:800px;mix-blend-mode:multiply}}
+.rule{{position:absolute;z-index:3;left:490px;width:100px;height:6px;border-radius:3px;background:#FF5A2D;top:1090px}}
+h1{{position:absolute;z-index:3;left:80px;right:80px;top:1150px;text-align:center;font-weight:700;font-size:74px;line-height:1.1;letter-spacing:-.035em}}h1 span{{color:#FF5A2D}}
+p{{position:absolute;z-index:3;left:80px;right:80px;top:1490px;text-align:center;font-size:36px;color:#5a504a}}
 .bdg{{position:absolute;z-index:3;left:0;right:0;bottom:190px;display:flex;gap:24px;align-items:center;justify-content:center}}.bdg img{{height:96px}}
 </style></head><body><div class=s>
-<div class=b style="width:1100px;height:1100px;right:-520px;top:-380px;background:#2a2420"></div>
-<div class=b style="width:900px;height:900px;left:-450px;bottom:-330px;background:#2a2420"></div>
+<div class=sun style="width:1300px;height:1300px;left:-110px;top:-60px"></div>
+<div class=ring style="width:1000px;height:1000px;left:40px;top:90px"></div>
+<div class=ring style="width:1240px;height:1240px;left:-80px;top:-30px"></div>
+<svg class=wave viewBox="0 0 1080 520"><path d="M0 330q135-70 270 0t270 0 270 0 270 0V520H0z" fill="#F7C9A8" opacity=".55"/><path d="M0 400q135-60 270 0t270 0 270 0 270 0V520H0z" fill="#FF5A2D" opacity=".16"/></svg>
 <div class=lg>ada<b>'kolay</b></div><div class=tag>Bülten</div>
-<div class=glow></div><div class=arch><img src="{logo}"></div>
-<div class=nm>ADADA BİR GÜN · NESLİHAN &amp; YILDIZ</div>
-<h1>Duyuru, kesinti ve anketler artık <span>ada'kolay<br>Bülten'de.</span></h1>
+<img class=logo src="{logo}">
+<div class=rule></div>
+<h1>adada bir gün duyuru, etkinlik ve anketleri artık <span>ada'kolay'da.</span></h1>
 <p>Adanı seç, adandan gelenleri gör.</p>
 {badges()}
 </div></body></html>'''
