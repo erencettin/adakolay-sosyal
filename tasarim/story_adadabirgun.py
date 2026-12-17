@@ -23,7 +23,7 @@ html=f'''<html><head><style>
 .tag{{position:absolute;z-index:3;top:160px;right:80px;font-weight:600;font-size:30px;padding:12px 28px;border-radius:99px;background:#FF5A2D;color:#fff}}
 .logo{{position:absolute;z-index:3;left:140px;top:330px;width:800px}}
 .rule{{position:absolute;z-index:3;left:490px;width:100px;height:6px;border-radius:3px;background:#FF5A2D;top:1090px}}
-h1{{position:absolute;z-index:3;left:80px;right:80px;top:1150px;text-align:center;font-weight:700;font-size:74px;line-height:1.1;letter-spacing:-.035em}}h1 span{{color:#FF5A2D}}
+h1{{position:absolute;z-index:3;left:80px;right:80px;top:1150px;text-align:center;font-weight:700;font-size:72px;line-height:1.1;letter-spacing:-.035em}}h1 span{{color:#FF5A2D}}
 p{{position:absolute;z-index:3;left:80px;right:80px;top:1490px;text-align:center;font-size:36px;color:#5a504a}}
 .bdg{{position:absolute;z-index:3;left:0;right:0;bottom:190px;display:flex;gap:24px;align-items:center;justify-content:center}}.bdg img{{height:96px}}
 </style></head><body><div class=s>
@@ -31,7 +31,7 @@ p{{position:absolute;z-index:3;left:80px;right:80px;top:1490px;text-align:center
 <div class=lg>ada<b>'kolay</b></div><div class=tag>Bülten</div>
 <img class=logo src="{logo}">
 <div class=rule></div>
-<h1>adada bir gün duyuru, etkinlik ve anketleri artık <span>ada'kolay'da.</span></h1>
+<h1>Adada Bir Gün duyuru, etkinlik ve anketleri artık <span>ada'kolay Bülten'de.</span></h1>
 <p>Adanı seç, adandan gelenleri gör.</p>
 {badges()}
 </div></body></html>'''
