@@ -37,6 +37,26 @@ REELS={
  (screen('Tükendi / Satış durumu','Tüm menü<br>tek ekranda.','tukendi.png',['Kategoriye göre listele','Tek dokunuşla tükendi yap']),4.5),
  (cta('Fiyat net,<br><em>sürpriz yok.</em>','₺719','/ay’dan · KDV dahil','Ücretsiz deneme, kart bilgisi istenmez.'),4),
 ]}
+
+# --- Gerçek ekran turu: ekran görüntüleri kırpılarak büyük gösterilir (uydurma arayüz yok) ---
+from PIL import Image as _I
+def cwin(img,crop,t="ada'kolay Restoran",W=1008):
+    x,y,w,h=crop; iw=_I.open(f'{H}/ekran/{img}').width; k=W/w
+    return (f'<div class=win style="width:{W}px;margin-left:-36px;flex-shrink:0"><div class=tb><span>{t}</span><div class=ctl><i>&#8211;</i><i>&#9633;</i><i>&#10005;</i></div></div>'
+            f'<div style="width:{W}px;height:{int(h*k)}px;overflow:hidden;flex-shrink:0"><img src="file://{H}/ekran/{img}" style="width:{int(iw*k)}px;margin-left:-{int(x*k)}px;margin-top:-{int(y*k)}px;max-width:none"></div></div>')
+def real(kick,h1,img,crop,sub='',items=()):
+    return (f'<div class=s><div class=glow></div>{logo()}<div class=kick>{kick}</div><h1 style="font-size:92px;margin-top:28px">{h1}</h1>{cwin(img,crop)}'
+            +(f'<div class=sub style="font-size:40px">{sub}</div>' if sub else '')
+            +(('<div class=ls style="margin-top:34px;gap:16px">'+''.join(f'<div class=li style="font-size:40px;padding:22px 30px">{x}</div>' for x in items)+'</div>') if items else '')+'</div>')
+REELS['reel_pos_gercek_ekran']=[
+ (hook('Restoran','Kasanız<br><em>böyle görünür.</em>','Gerçek ekranlardan kısa tur.'),3.2),
+ (real('Güvenli giriş','PIN ile<br><em>giriş.</em>','pin.png',(560,150,780,760),'Her çalışan kendi PIN kodunu girer.'),3.8),
+ (real('Tükendi / Satış durumu','Biten ürünü<br><em>tek dokunuşla</em> kapat.','tukendi.png',(236,60,780,560),'Garson telefonunda, QR Menü’de ve online siparişte de tükendi görünür.'),4.4),
+ (real('Ürünler','Menünüz<br><em>tek listede.</em>','urun.png',(236,0,1050,600),'Ürünler kod, ad ve kategoriye göre tek tabloda.'),4.2),
+ (real('Geçmiş satışlar','Her fiş<br><em>kayıt altında.</em>','gecmis.png',(264,170,1110,380),'',['Fiş no, masa veya kasiyer ara','Nakit, kart, iptal filtreleri']),4.4),
+ (real('Kasa','Kasadaki nakit<br><em>her an belli.</em>','kasa.png',(236,40,880,640),'Nakit akışı ve ödeme yöntemleri tek ekranda.'),4.2),
+ (cta('Önce dene,<br><em>kart yok.</em>','','','Ücretsiz deneme, kart bilgisi istenmez. Mevcut cihazlarınız bağlanabilir.'),4),
+]
 async def main(name):
     sc=REELS[name]; fr=[]
     async with async_playwright() as p:
