@@ -15,22 +15,22 @@ def badges():
 logo='data:image/jpeg;base64,'+base64.b64encode(open(os.path.join(OUT,'adadabirgun_logo.jpg'),'rb').read()).decode()
 html=f'''<html><head><style>
 *{{box-sizing:border-box;margin:0;padding:0}}body{{width:1080px;height:1920px;font-family:'Poppins',sans-serif;overflow:hidden}}
-.s{{position:relative;width:1080px;height:1920px;background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 52%,#FFF3E8 66%,#FBDDC6 100%);color:#171412;overflow:hidden}}
-.ring{{position:absolute;border-radius:50%;border:2px solid rgba(255,90,45,.22)}}
-.sun{{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,170,90,.35),rgba(255,90,45,.08) 60%,transparent 72%)}}
-.wave{{position:absolute;left:0;bottom:0;width:1080px;height:520px}}
+.s{{position:relative;width:1080px;height:1920px;background:#171412;color:#fff;overflow:hidden}}
+.b{{position:absolute;border-radius:50%}}
 .lg{{position:absolute;z-index:3;top:150px;left:80px;font-weight:700;font-size:54px;letter-spacing:-.04em}}.lg b{{color:#FF5A2D}}
-.tag{{position:absolute;z-index:3;top:160px;right:80px;font-weight:600;font-size:30px;padding:12px 28px;border-radius:99px;background:#FF5A2D;color:#fff}}
-.logo{{position:absolute;z-index:3;left:140px;top:330px;width:800px}}
-.rule{{position:absolute;z-index:3;left:490px;width:100px;height:6px;border-radius:3px;background:#FF5A2D;top:1090px}}
-h1{{position:absolute;z-index:3;left:80px;right:80px;top:1150px;text-align:center;font-weight:700;font-size:72px;line-height:1.1;letter-spacing:-.035em}}h1 span{{color:#FF5A2D}}
-p{{position:absolute;z-index:3;left:80px;right:80px;top:1490px;text-align:center;font-size:36px;color:#5a504a}}
-.bdg{{position:absolute;z-index:3;left:0;right:0;bottom:190px;display:flex;gap:24px;align-items:center;justify-content:center}}.bdg img{{height:96px}}
+.tag{{position:absolute;z-index:3;top:160px;right:80px;font-weight:600;font-size:30px;padding:12px 28px;border-radius:99px;background:#FF5A2D}}
+.wrap{{position:absolute;z-index:3;left:80px;top:300px;width:920px;height:600px;transform:rotate(-3deg)}}
+.wrap .sh{{position:absolute;inset:0;border-radius:80px;background:#FF5A2D;transform:translate(18px,20px)}}
+.wrap .cd{{position:absolute;inset:0;border-radius:80px;background:#fff;overflow:hidden}}.wrap img{{width:100%;height:100%;object-fit:contain;padding:14px}}
+.nm{{position:absolute;z-index:3;left:80px;right:80px;top:1010px;font-weight:600;font-size:40px;color:#FFB08F;letter-spacing:.02em}}
+h1{{position:absolute;z-index:3;left:80px;right:80px;top:1040px;font-weight:700;font-size:88px;line-height:1.06;letter-spacing:-.035em}}h1 span{{color:#FF5A2D}}
+p{{position:absolute;z-index:3;left:80px;right:80px;top:1470px;font-size:40px;color:#c9c2bc}}
+.bdg{{position:absolute;z-index:3;left:80px;bottom:190px;display:flex;gap:24px;align-items:center}}.bdg img{{height:96px}}
 </style></head><body><div class=s>
-<svg class=wave viewBox="0 0 1080 520"><path d="M0 330q135-70 270 0t270 0 270 0 270 0V520H0z" fill="#F7C9A8" opacity=".55"/><path d="M0 400q135-60 270 0t270 0 270 0 270 0V520H0z" fill="#FF5A2D" opacity=".16"/></svg>
+<div class=b style="width:1100px;height:1100px;right:-520px;top:-380px;background:#2a2420"></div>
+<div class=b style="width:900px;height:900px;left:-450px;bottom:-330px;background:#2a2420"></div>
 <div class=lg>ada<b>'kolay</b></div><div class=tag>Bülten</div>
-<img class=logo src="{logo}">
-<div class=rule></div>
+<div class=wrap><div class=sh></div><div class=cd><img src="{logo}"></div></div>
 <h1>Adada Bir Gün duyuru, etkinlik ve anketleri artık <span>ada'kolay Bülten'de.</span></h1>
 <p>Adanı seç, adandan gelenleri gör.</p>
 {badges()}
