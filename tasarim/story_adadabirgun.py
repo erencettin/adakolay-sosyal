@@ -19,20 +19,21 @@ html=f'''<html><head><style>
 .b{{position:absolute;border-radius:50%}}
 .lg{{position:absolute;z-index:3;top:150px;left:80px;font-weight:700;font-size:54px;letter-spacing:-.04em}}.lg b{{color:#FF5A2D}}
 .tag{{position:absolute;z-index:3;top:160px;right:80px;font-weight:600;font-size:30px;padding:12px 28px;border-radius:99px;background:#FF5A2D}}
-.wrap{{position:absolute;z-index:3;left:80px;top:300px;width:920px;height:600px;transform:rotate(-3deg)}}
-.wrap .sh{{position:absolute;inset:0;border-radius:80px;background:#FF5A2D;transform:translate(18px,20px)}}
-.wrap .cd{{position:absolute;inset:0;border-radius:80px;background:#fff;overflow:hidden}}.wrap img{{width:100%;height:100%;object-fit:contain;padding:30px}}
-.nm{{position:absolute;z-index:3;left:80px;right:80px;top:1010px;font-weight:600;font-size:40px;color:#FFB08F;letter-spacing:.02em}}
-h1{{position:absolute;z-index:3;left:80px;right:80px;top:1080px;font-weight:700;font-size:92px;line-height:1.06;letter-spacing:-.035em}}h1 span{{color:#FF5A2D}}
-p{{position:absolute;z-index:3;left:80px;right:80px;top:1470px;font-size:40px;color:#c9c2bc}}
-.bdg{{position:absolute;z-index:3;left:80px;bottom:190px;display:flex;gap:24px;align-items:center}}.bdg img{{height:96px}}
+.glow{{position:absolute;z-index:1;left:90px;top:230px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,150,70,.38),rgba(255,90,45,.12) 55%,transparent 70%)}}
+.arch{{position:absolute;z-index:3;left:150px;top:290px;width:780px;height:790px;border-radius:390px 390px 56px 56px;background:#FFFDF9;box-shadow:0 40px 90px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;overflow:hidden}}
+.arch:before{{content:"";position:absolute;inset:18px;border-radius:372px 372px 40px 40px;border:2px solid #F1D9C6}}
+.arch img{{width:600px;height:auto;margin-top:20px;mix-blend-mode:multiply}}
+.nm{{position:absolute;z-index:3;left:0;right:0;top:1118px;text-align:center;font-weight:600;font-size:34px;color:#FFB08F;letter-spacing:.14em}}
+h1{{position:absolute;z-index:3;left:80px;right:80px;top:1180px;text-align:center;font-weight:700;font-size:80px;line-height:1.08;letter-spacing:-.035em}}h1 span{{color:#FF5A2D}}
+p{{position:absolute;z-index:3;left:80px;right:80px;top:1500px;text-align:center;font-size:36px;color:#c9c2bc}}
+.bdg{{position:absolute;z-index:3;left:0;right:0;bottom:190px;display:flex;gap:24px;align-items:center;justify-content:center}}.bdg img{{height:96px}}
 </style></head><body><div class=s>
 <div class=b style="width:1100px;height:1100px;right:-520px;top:-380px;background:#2a2420"></div>
 <div class=b style="width:900px;height:900px;left:-450px;bottom:-330px;background:#2a2420"></div>
 <div class=lg>ada<b>'kolay</b></div><div class=tag>Bülten</div>
-<div class=wrap><div class=sh></div><div class=cd><img src="{logo}"></div></div>
-<div class=nm>adada bir gün · Neslihan &amp; Yıldız</div>
-<h1>Duyuru, etkinlik ve anketler artık <span>ada'kolay Bülten'de.</span></h1>
+<div class=glow></div><div class=arch><img src="{logo}"></div>
+<div class=nm>ADADA BİR GÜN · NESLİHAN &amp; YILDIZ</div>
+<h1>Duyuru, kesinti ve anketler artık <span>ada'kolay<br>Bülten'de.</span></h1>
 <p>Adanı seç, adandan gelenleri gör.</p>
 {badges()}
 </div></body></html>'''
