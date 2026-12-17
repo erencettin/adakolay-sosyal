@@ -17,19 +17,19 @@ html=f'''<html><head><style>
 *{{box-sizing:border-box;margin:0;padding:0}}body{{width:1080px;height:1920px;font-family:'Poppins',sans-serif;overflow:hidden}}
 .s{{position:relative;width:1080px;height:1920px;background:#171412;color:#fff;overflow:hidden}}
 .b{{position:absolute;border-radius:50%}}
-.lg{{position:absolute;z-index:3;top:150px;left:80px;font-weight:700;font-size:54px;letter-spacing:-.04em}}.lg b{{color:#FF5A2D}}
-.tag{{position:absolute;z-index:3;top:160px;right:80px;font-weight:600;font-size:30px;padding:12px 28px;border-radius:99px;background:#FF5A2D}}
-.wrap{{position:absolute;z-index:3;left:110px;top:300px;width:860px;height:728px;transform:rotate(-3deg)}}
+.lg{{position:absolute;z-index:5;top:150px;left:80px;font-weight:700;font-size:54px;letter-spacing:-.04em}}.lg b{{color:#FF5A2D}}
+.tag{{position:absolute;z-index:5;top:160px;right:80px;font-weight:600;font-size:30px;padding:12px 28px;border-radius:99px;background:#FF5A2D}}
+.wrap{{position:absolute;z-index:3;left:0;top:0;width:1080px;height:1080px}}
 .wrap .sh{{position:absolute;inset:0;border-radius:80px;background:#FF5A2D;transform:translate(18px,20px)}}
-.wrap .cd{{position:absolute;inset:0;border-radius:64px;background:#fff;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}}.wrap img{{width:100%;height:100%;object-fit:contain;padding:26px}}
+.wrap .cd{{position:absolute;inset:0;border-radius:0;background:#fff;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}}.wrap img{{width:100%;height:100%;object-fit:fill;padding:0}}
 .nm{{position:absolute;z-index:3;left:80px;right:80px;top:1010px;font-weight:600;font-size:40px;color:#FFB08F;letter-spacing:.02em}}
-h1{{position:absolute;z-index:3;left:80px;right:80px;top:1090px;font-weight:700;font-size:82px;line-height:1.06;letter-spacing:-.035em}}h1 span{{color:#FF5A2D}}
+h1{{position:absolute;z-index:3;left:80px;right:80px;top:1160px;font-weight:700;font-size:72px;line-height:1.06;letter-spacing:-.035em}}h1 span{{color:#FF5A2D}}
 p{{position:absolute;z-index:3;left:80px;right:80px;top:1500px;font-size:40px;color:#c9c2bc}}
 .bdg{{position:absolute;z-index:3;left:80px;bottom:190px;display:flex;gap:24px;align-items:center}}.bdg img{{height:96px}}
 </style></head><body><div class=s>
 <div class=b style="width:1100px;height:1100px;right:-520px;top:-380px;background:#2a2420"></div>
 <div class=b style="width:900px;height:900px;left:-450px;bottom:-330px;background:#2a2420"></div>
-<div class=lg>ada<b>'kolay</b></div><div class=tag>Bülten</div>
+<div class=lg style="color:#171412">ada<b>'kolay</b></div><div class=tag>Bülten</div>
 <div class=wrap><div class=cd><img src="{logo}"></div></div>
 <h1>Adada Bir Gün duyuru, etkinlik ve anketleri artık <span>ada'kolay Bülten'de.</span></h1>
 <p>Adanı seç, adandan gelenleri gör.</p>
