@@ -636,6 +636,24 @@ D['deneme']=lambda: f"""
 {_dk('Kart bilgisi istenmez','Ücretsiz deneme')}{_dk('Türkçe destek','Yanında')}
 <div style="display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:2"><span class=chip style="background:#171412;color:#fff;font-size:28px">Windows 10 ve 11</span><span class=chip style="background:#FF5A2D;color:#fff;font-size:28px">Ücretsiz demo için DM · adakolay.com</span></div>
 </div></div>"""
+
+# --- 19 Aralık: GÜNAYDIN (app; krem zemin, büyük turuncu güneş, 3 satırlık sabah akışı) ---
+IC2['sun']='<circle cx="40" cy="40" r="15" fill="#fff"/><g stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M40 8v10M40 62v10M8 40h10M62 40h10M17 17l7 7M56 56l7 7M63 17l-7 7M24 56l-7 7"/></g>'
+def _sb(ic,t,d): return f'<div class=sbr><svg width="104" height="104" viewBox="0 0 80 80" style="flex:none"><rect width="80" height="80" rx="24" fill="#FF5A2D"/><g transform="translate(8 8) scale(.8)">{IC2[ic]}</g></svg><div><div class=sbt>{t}</div><div class=sbd>{d}</div></div></div>'
+D['sabah']=lambda: f"""
+<style>.sbr{{display:flex;align-items:center;gap:32px;background:#fff;border-radius:38px;padding:28px 36px;box-shadow:0 10px 0 rgba(23,20,18,.08);position:relative;z-index:2}}.sbt{{font-weight:700;font-size:48px;letter-spacing:-.03em;line-height:1.1}}.sbd{{font-size:29px;color:#5a504a;margin-top:6px;line-height:1.3}}
+.story .c{{background:#FF5A2D!important;color:#171412!important}}.story .blob{{display:none}}.story .logo{{color:#171412!important}}.story .logo b{{color:#fff!important}}.story h1 span{{color:#fff!important}}.story .pill{{background:#fff!important;color:#171412!important}}.story .sub{{color:#171412!important;font-size:42px}}.story .sbk .x span{{color:#fff!important}}.story .sbr{{padding:44px 48px;gap:40px}}.sbr{{padding:36px 40px}}.sbr svg{{width:112px;height:112px}}.story .sbt{{font-size:64px}}.story .sbd{{font-size:38px}}.story .sbr svg{{width:140px;height:140px}}
+.sbk{{display:flex;align-items:center;justify-content:space-between;gap:22px;position:relative;z-index:2;flex:none}}.sbk .x{{font-weight:700;font-size:46px;letter-spacing:-.03em;line-height:1.1}}.story .sbk{{flex-direction:column;align-items:flex-start;gap:26px}}.story .sbk .x{{font-size:64px}}.bdg{{display:flex;gap:14px;align-items:center}}.bdg img{{height:72px}}.story .bdg img{{height:104px}}</style>
+<div class=c style="background:#F8F5F2;color:#171412">
+<div class=blob style="width:520px;height:520px;right:-190px;top:-230px;background:#FF5A2D"></div><div class="blob b2" style="width:720px;height:720px;left:-380px;bottom:-330px;background:#FBD5C5"></div>
+<div class=hd>{logo('#171412')}<div class=pill style="background:#171412">GÜNAYDIN</div></div>
+<div style="height:46px"></div>
+<h1 style="font-size:96px">Güne adada<br><span style="color:#FF5A2D">başla.</span></h1>
+<div class=sub>Uygulamayı açtığında üç şey seni karşılar.</div>
+<div class=vis style="display:flex;flex-direction:column;gap:22px;justify-content:flex-end;margin-top:24px">
+{_sb('sun','Hava durumu','İsminin altında seni karşılar.')}{_sb('ferry','Sıradaki sefer','İskeleni seç; Hatırlat ile kalkıştan önce bildirim gelir.')}{_sb('mega','Bülten','Seçtiğin adadan duyuru, kesinti ve anketler.')}
+<div class=sbk><div class=x>Linke tıkla,<br><span style="color:#FF5A2D">indir.</span></div>{badge_row()}</div>
+</div></div>"""
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
 def fmts(n):
     # carousel slaytları yalnızca gönderi, nkstory yalnızca story üretir

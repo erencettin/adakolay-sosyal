@@ -28,6 +28,16 @@ P['fiyat']=f'''<div class=c>{G}{head('Fiyatlar')}<h1>Fiyat net,<br><em>sürpriz 
 <div class=pcard><div class=lbl>ADA'KOLAY RESTORAN · 3 PAKET</div><div class=price style="margin-top:14px">₺719<small>/ay'dan</small></div><div class=note>Yıllık ödemede ₺7.199'dan</div></div>
 <div class=pcard><div class=lbl>ADA'KOLAY QR MENÜ</div><div style="display:flex;align-items:baseline;gap:22px;margin-top:14px"><div class=price>₺199<small>/ay</small></div><div style="font-size:34px;color:#8f857e;text-decoration:line-through">₺249</div></div><div class=note>Yıllık ₺1.992 · %20 kampanya, ilk alıma özel, 1 Ocak 2027'ye kadar</div></div></div>
 {chips('Ücretsiz deneme','Kart bilgisi istenmez','Deneme verisi korunur',bottom=140)}{FOOT}</div>'''
+P['gunsonu']=f'''<div class=c>{G}{head('Restoran · Kafe · Market')}<h1>Gün sonu hesabı<br><em>kendiliğinden çıksın.</em></h1><div class=sub>Geçmiş satışlar tek ekranda: fişi, masayı ya da kasiyeri ara.</div>{win('gecmis_ust.png')}
+<div class=list style="grid-template-columns:1fr;gap:22px;font-size:33px;margin-top:40px"><style>.li{{font-size:34px}}</style>
+<div class=li><div>Nakit ve kart satışlarını filtrele</div></div><div class=li><div>19 hazır rapor, gün sonu raporu otomatik</div></div><div class=li><div>Ciro ve açık masalar patron panelinde</div></div><div class=li><div>Günlük otomatik yedek</div></div></div>{chips('Ücretsiz deneme','Kart bilgisi istenmez','Mevcut cihazlar bağlanır',bottom=140)}{FOOT}</div>'''
+# STORY (1080x1920): koyu zemin, turuncu dev "19", 4 büyük kart, alt şerit
+SCSS='''.ch{flex:1;background:#262220;border:1.5px solid #3a3430;border-radius:20px;text-align:center;padding:22px 8px;font-weight:600;font-size:32px}.s .foot{gap:20px}.s{width:1080px;height:1920px;position:relative;background:#171412;color:#fff;overflow:hidden;padding:190px 72px 0}.s .hd{padding:0}.s .big{font-weight:700;font-size:340px;line-height:.9;letter-spacing:-.06em;color:#FF5A2D;margin-top:50px}.s .bt{font-weight:700;font-size:84px;line-height:1.05;letter-spacing:-.03em}.s .bt em{font-style:normal;color:#FF5A2D}
+.s .row{display:flex;align-items:center;gap:30px;background:#262220;border:1.5px solid #3a3430;border-radius:36px;padding:46px 40px;margin-top:28px;font-weight:600;font-size:48px;line-height:1.2}.s .row i{font-style:normal;color:#FF5A2D;font-size:54px}.s .foot{height:150px;font-size:44px}'''
+S={}
+S['gunsonu']=f'''<div class=s>{G}<div class=hd><div class=logo>ada<b>\'kolay</b></div><div class=pill>Gün sonu</div></div><div class=big>19</div><div class=bt>hazır rapor.<br><em>Gün sonu otomatik.</em></div>
+<div style="margin-top:36px"><div class=row><i>✓</i>Fiş, masa ya da kasiyer ara</div><div class=row><i>✓</i>Nakit ve kart satışlarını filtrele</div><div class=row><i>✓</i>Ciro ve açık masalar patron panelinde</div><div class=row><i>✓</i>Günlük otomatik yedek</div></div>
+<div style="position:absolute;left:72px;right:72px;bottom:190px;display:flex;gap:14px"><div class=ch>Ücretsiz deneme</div><div class=ch>Kart bilgisi istenmez</div></div><div class=foot style="bottom:0"><span>DM veya yorum yapın</span><span>pos.adakolay.com</span></div></div>'''
 async def main(only):
     async with async_playwright() as p:
         b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1080,'height':1350},device_scale_factor=2)
@@ -37,5 +47,12 @@ async def main(only):
             await pg.goto('file://'+f); await pg.wait_for_timeout(500)
             await pg.screenshot(path=f'{OUT}/{k}.png'); Image.open(f'{OUT}/{k}.png').convert('RGB').save(f'{OUT}/{k}.jpg',quality=95); os.remove(f'{OUT}/{k}.png'); os.remove(f)
             print(k)
+        sp=await b.new_page(viewport={'width':1080,'height':1920},device_scale_factor=1)
+        for k,v in S.items():
+            if only and k not in only: continue
+            f=f'{OUT}/{k}_s.html'; open(f,'w').write(f'<!doctype html><meta charset=utf-8><style>{CSS}{SCSS}body{{height:1920px}}</style><body>{v}')
+            await sp.goto('file://'+f); await sp.wait_for_timeout(500)
+            await sp.screenshot(path=f'{OUT}/{k}_s.png'); Image.open(f'{OUT}/{k}_s.png').convert('RGB').save(f'{OUT}/{k}_story.jpg',quality=93); os.remove(f'{OUT}/{k}_s.png'); os.remove(f)
+            print(k,'story')
         await b.close()
 asyncio.run(main(sys.argv[1:]))
