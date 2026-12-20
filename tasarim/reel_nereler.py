@@ -14,35 +14,59 @@ def im(name, h, fade=False):  # ekran görüntüsü kartı: yükseklik h'ye gör
     w, hh = Image.open(IMG + name + '.png').size
     return f'<img class=shot src="{uri(IMG+name+".png")}" style="height:{h}px;width:{round(w*h/hh)}px'+(';-webkit-mask-image:linear-gradient(#000 82%,transparent 100%);mask-image:linear-gradient(#000 82%,transparent 100%)' if fade else '')+'">'
 CSS = '''*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1920px;font-family:'Poppins',sans-serif;overflow:hidden;position:relative}
-.blob{position:absolute;border-radius:50%}.hd{position:absolute;left:60px;right:60px;top:190px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:700;font-size:52px;letter-spacing:-.04em}.logo b{color:#FF5A2D}.pill{font-weight:600;font-size:26px;padding:14px 30px;border-radius:99px;letter-spacing:.05em;color:#fff;background:#FF5A2D}
-h1{position:absolute;left:60px;right:60px;top:300px;font-weight:700;font-size:86px;line-height:1.05;letter-spacing:-.035em}
-.sub{position:absolute;left:60px;right:60px;top:500px;font-size:38px;line-height:1.3;font-weight:500}
-.stage{position:absolute;left:0;right:0;top:620px;display:flex;justify-content:center}
-.shot{display:block;border-radius:40px;box-shadow:0 26px 60px rgba(0,0,0,.28),0 0 0 2px rgba(0,0,0,.08)}
-.bdg{display:flex;gap:22px;align-items:center}.bdg img{height:120px}'''
-def scene(bg, fg, acc, pill, h1, sub, shot, shape='plain'):
-    return (f'<style>{CSS}</style><body style="background:{bg};color:{fg}"><div class=blob style="width:900px;height:900px;right:-420px;top:-440px;background:{acc[0]}"></div>'
-            f'<div class=hd><div class=logo style="color:{fg}">ada<b>\'kolay</b></div><div class=pill style="background:{acc[1]}">{pill}</div></div>'
-            f'<h1>{h1}</h1><div class=sub style="color:{acc[2]}">{sub}</div><div class=stage>{shot}</div></body>')
+.logo{font-weight:700;font-size:52px;letter-spacing:-.04em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}.logo b{color:#FF5A2D}
+.hd{position:absolute;left:60px;right:60px;top:170px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.pill{font-weight:600;font-size:26px;padding:14px 30px;border-radius:99px;letter-spacing:.05em;color:#fff;background:#FF5A2D}
+.ph{position:absolute;left:0;top:0;width:1080px;height:780px;overflow:hidden;border-radius:0 0 64px 64px}.ph img{width:1080px;height:780px;object-fit:cover;display:block}
+.ph:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 38%,rgba(0,0,0,0) 70%,rgba(0,0,0,.35) 100%)}
+.cr{position:absolute;right:34px;top:732px;z-index:3;font-size:19px;color:rgba(255,255,255,.85);font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.kick{position:absolute;left:60px;top:850px;font-weight:600;font-size:26px;letter-spacing:.14em;color:#FF5A2D}
+h1{position:absolute;left:60px;right:60px;top:920px;font-weight:700;font-size:96px;line-height:1.04;letter-spacing:-.04em}
+.sub{position:absolute;left:60px;right:60px;top:1150px;font-size:40px;line-height:1.35;font-weight:500}
+.ex{position:absolute;left:60px;right:60px;top:1390px;display:flex;flex-wrap:wrap;gap:18px}
+.chip{font-weight:600;font-size:34px;padding:20px 38px;border-radius:99px}
+.bdg{display:flex;gap:22px;align-items:center}.bdg img{height:120px}
+.tile{border-radius:34px;overflow:hidden;box-shadow:0 18px 40px rgba(23,20,18,.22);width:490px;height:400px}.tile img{width:100%;height:100%;object-fit:cover;display:block}'''
+def photo_scene(photo, credit, bg, fg, sub_c, kick, h1, sub, extra=''):
+    return (f'<style>{CSS}</style><body style="background:{bg};color:{fg}"><div class=ph><img src="{uri(IMG+photo+".png")}"></div>'
+            f'<div class=hd><div class=logo>ada<b>\'kolay</b></div><div class=pill>{kick[1]}</div></div><div class=cr>{credit}</div>'
+            f'<div class=kick>{kick[0]}</div><h1>{h1}</h1><div class=sub style="color:{sub_c}">{sub}</div><div class=ex>{extra}</div></body>')
+def banner_extra():
+    w, h = Image.open(IMG + 'home.png').size
+    return f'<img src="{uri(IMG+"home.png")}" style="width:960px;border-radius:36px;box-shadow:0 22px 50px rgba(0,0,0,.4);display:block">'
+def tiles():
+    t = ''.join(f'<div class=tile><img src="{uri(IMG+f"kart{i}.png")}"></div>' for i in range(1, 5))
+    return (f'<style>{CSS}</style><body style="background:#F8F5F2;color:#171412"><div style="position:absolute;width:900px;height:900px;border-radius:50%;right:-420px;top:-440px;background:#FBD5C5"></div>'
+            '<div class=hd style="top:190px"><div class=logo style="text-shadow:none;color:#171412">ada<b>\'kolay</b></div><div class=pill style="background:#171412">ADANI SEÇ</div></div>'
+            '<div style="position:absolute;left:60px;right:60px;top:330px"><div style="font-weight:700;font-size:100px;line-height:1.04;letter-spacing:-.04em">Hangi<br>adadasın?</div>'
+            '<div style="font-size:40px;line-height:1.35;font-weight:500;color:#5a504a;margin-top:26px">Adayı seç, gezilecek yerleri ve rotaları gösterelim.</div></div>'
+            f'<div style="position:absolute;left:50px;top:800px;display:grid;grid-template-columns:490px 490px;gap:30px 30px">{t}</div></body>')
+def panel():
+    return (f'<style>{CSS}</style><body style="background:#0E3B47;color:#fff"><div style="position:absolute;width:900px;height:900px;border-radius:50%;left:-460px;top:-420px;background:#0F6B78"></div>'
+            '<div class=hd style="top:190px"><div class=logo>ada<b>\'kolay</b></div><div class=pill>ADA SAYFASI</div></div>'
+            '<div style="position:absolute;left:60px;right:60px;top:330px"><div style="font-weight:700;font-size:96px;line-height:1.04;letter-spacing:-.04em">Öne çıkanlar,<br><span style="color:#FF5A2D">mutlaka görülmeli.</span></div>'
+            '<div style="font-size:40px;line-height:1.35;font-weight:500;color:#CFE3E6;margin-top:26px">Büyükada: 17 yer, 3 rota.</div></div>'
+            f'<div style="position:absolute;left:0;right:0;top:740px;display:flex;justify-content:center"><img src="{uri(IMG+"detay_panel.png")}" style="width:960px;border-radius:44px;box-shadow:0 30px 70px rgba(0,0,0,.45);display:block"></div></body>')
 def cta():
     g, a = uri(H + '/rozetler/google-play.png'), uri(H + '/rozetler/app-store.svg')
-    return (f'<style>{CSS}</style><body style="background:#171412;color:#fff"><div class=blob style="width:1000px;height:1000px;right:-460px;top:-460px;background:#6B2D1B"></div>'
+    return (f'<style>{CSS}</style><body style="background:#171412;color:#fff"><div class=ph><img src="{uri(IMG+"foto_buyukada.png")}"></div>'
             '<div class=hd><div class=logo>ada<b>\'kolay</b></div><div class=pill>ADALAR UYGULAMASI</div></div>'
-            '<div style="position:absolute;left:60px;right:60px;top:560px"><div style="font-weight:700;font-size:150px;line-height:1;letter-spacing:-.045em">Linke tıkla,<br><span style="color:#FF5A2D">indir.</span></div>'
-            f'<div class=bdg style="margin-top:70px"><img src="{g}"><img src="{a}"></div>'
-            '<div style="margin-top:56px;font-size:40px;font-weight:500;line-height:1.35;color:#d8d0c9">Google Play ve App Store\'da<br>"adakolay".</div>'
-            '<div style="margin-top:56px;display:flex;flex-wrap:wrap;gap:14px">'
+            '<div style="position:absolute;left:60px;right:60px;top:860px"><div style="font-weight:700;font-size:140px;line-height:1;letter-spacing:-.045em">Linke tıkla,<br><span style="color:#FF5A2D">indir.</span></div>'
+            f'<div class=bdg style="margin-top:60px"><img src="{g}"><img src="{a}"></div>'
+            '<div style="margin-top:44px;font-size:38px;font-weight:500;line-height:1.35;color:#d8d0c9">Google Play ve App Store\'da "adakolay".</div>'
+            '<div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:14px">'
             + ''.join(f'<span style="background:#262220;border:1.5px solid #3a3430;border-radius:99px;padding:14px 28px;font-weight:600;font-size:30px">{x}</span>' for x in ['Kınalıada', 'Burgazada', 'Heybeliada', 'Büyükada']) + '</div></div></body>')
-INK = ('#6B2D1B', '#FF5A2D', '#d8d0c9'); CREAM = ('#FBD5C5', '#171412', '#5a504a'); SEA = ('#0F6B78', '#FF5A2D', '#CFE3E6'); SAND = ('#E9CDB5', '#171412', '#5a504a')
-# (süre, html)
+ORG = '<span style="color:#FF5A2D">%s</span>'
 S = [
- (3.2, scene('#171412', '#fff', INK, 'GEZİ REHBERİ', 'Adada nereyi<br><span style="color:#FF5A2D">gezmeli?</span>', 'Uygulamada yeni: Nereleri gezmeliyim?', '<div style="display:flex;flex-direction:column;gap:34px;align-items:center">' + im('home', 225) + ''.join(f'<div style="width:960px;background:#262220;border:1.5px solid #3a3430;border-radius:36px;padding:62px 52px;font-weight:700;font-size:66px;letter-spacing:-.03em"><span style="color:#FF5A2D">{n}</span> &nbsp;{t}</div>' for n, t in [('1', 'Tarihi yerler'), ('2', 'Manzaralar'), ('3', 'Rotalar')]) + '</div>')),
- (4.0, scene('#F8F5F2', '#171412', CREAM, 'ADANI SEÇ', 'Önce adanı<br><span style="color:#FF5A2D">seç.</span>', 'Gezilecek yerleri ve rotaları gösterelim.', im('ada', 1000))),
- (3.8, scene('#0E3B47', '#fff', SEA, 'ADA SAYFASI', 'Her ada için<br><span style="color:#FF5A2D">yerler ve rotalar.</span>', 'Büyükada: 17 yer, 3 rota.', im('detay', 1000, True))),
- (3.6, scene('#F8F5F2', '#171412', CREAM, 'ADAYI TANI', 'Adayı tanı:<br><span style="color:#FF5A2D">27 sayfa.</span>', 'Tarihçe ve tarihi yapılar.', im('tur', 1000, True))),
- (4.0, scene('#F3E5D8', '#171412', SAND, 'TARİHİ YAPILAR', 'Tarihi yapılar,<br><span style="color:#FF5A2D">fotoğrafla.</span>', 'Büyükada İskelesi: haritada göster.', im('iskele', 1000, True))),
- (3.8, scene('#171412', '#fff', INK, 'HİKÂYELİ YERLER', 'Taş Mektep gibi<br><span style="color:#FF5A2D">hikâyeli yerler.</span>', 'Her yerin kısa tarihi, görseliyle.', im('tas', 1000, True))),
+ (3.4, photo_scene('foto_buyukada', '', '#171412', '#fff', '#d8d0c9', ('GEZİ REHBERİ', 'YENİ'), 'Adada nereyi<br>' + ORG % 'gezmeli?', 'Uygulamada artık bir gezi rehberi var.', banner_extra())),
+ (4.0, tiles()),
+ (3.8, panel()),
+ (3.8, photo_scene('foto_prens', 'Görsel: Wikimedia Commons, Kamu Malı, Duja', '#F8F5F2', '#171412', '#5a504a', ('ADAYI TANI', 'TARİHÇE'), 'Adayı tanı:<br>' + ORG % '27 sayfa.', 'Tarihçe ve tarihi yapılar, sayfa sayfa.',
+        f'<img src="{uri(IMG+"ada_karti.png")}" style="width:960px;border-radius:36px;box-shadow:0 18px 44px rgba(23,20,18,.18);display:block">')),
+ (4.0, photo_scene('foto_iskele', 'Görsel: Wikimedia Commons, CC BY-SA 3.0, Darwinek', '#F3E5D8', '#171412', '#5a504a', ('TARİHİ YAPI', 'TARİHİ YAPILAR'), 'Büyükada<br>' + ORG % 'İskelesi.', 'Adaya vapurla gelenler önce burada karşılanır.',
+        '<span class=chip style="background:#171412;color:#fff">Tarihi yapı</span><span class=chip style="background:#fff;color:#171412;box-shadow:0 8px 0 rgba(23,20,18,.08)">Haritada göster</span>')),
+ (3.8, photo_scene('foto_tas', 'Görsel: Wikimedia Commons, CC BY-SA 4.0, Dogaozmenn', '#171412', '#fff', '#d8d0c9', ('TARİHİ YAPI', 'HİKÂYELİ YERLER'), 'Taş<br>' + ORG % 'Mektep.', 'Restorasyonu 2023\'te tamamlandı; yapı şimdi sergi salonu ve kitap kafe.',
+        '<span class=chip style="background:#FF5A2D;color:#fff">Tarihi yapı</span><span class=chip style="background:#262220;border:1.5px solid #3a3430">Haritada göster</span>')),
  (3.4, cta()),
 ]
 def run(c): subprocess.run(c, check=True)
