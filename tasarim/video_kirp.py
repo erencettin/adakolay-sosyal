@@ -31,53 +31,60 @@ def cta_html():
             '<div class=cta><div class=big>Önce<br><em>dene.</em></div><div class=t>Ücretsiz deneme.<br>Kart bilgisi istenmez.<br>Windows 10 ve 11\'de çalışır.</div></div>'
             '<div class=bar><span>Ücretsiz demo için DM</span><span>pos.adakolay.com</span></div>')
 
-# beat: (kısa ad, pill, başlık, [maddeler], kaynak_t, cx, cw, süre)  | CTA: ('cta',süre)
+# beat: (kısa ad, pill, başlık, [maddeler], kaynak_t, cx, cw, BAR sayısı)  | CTA: ('cta',) = müziğin doğal bitişi (son 2 bar)
 REELS = {
  'reklam': [  # EN İYİ: tüm akışı 24 sn'de gösterir, kancayla açar, CTA ile kapanır
-  ('b1','KASA PROGRAMI','Kasa programınız<br><em>bunları yapıyor mu?</em>',['Restoran, kafe ve büfe için','Kasa bilgisayarında çalışır'],5.5,0,1280,3.4),
-  ('b2','SİPARİŞ','Sipariş kasadan<br><em>böyle girilir.</em>',['Porsiyon ve seçenek seç','Yarım, bir, bir buçuk; acılı, acısız'],16,0,960,4.6),
-  ('b3','MASALAR','Masalar:<br><em>liste ya da kroki.</em>',['Boş, dolu, hesap yazıldı','Uzun süredir açık masa ayrı renkte'],39,40,1200,4.6),
-  ('b4','MUTFAK','Mutfak ve<br><em>paket servis.</em>',['Sıcaklar mutfağa, içecekler bara','Mutfak ekranı tarayıcıda açılır'],53,60,1200,4.6),
-  ('b5','GARSON','Garson uygulaması<br><em>cebinde.</em>',['Kendi PIN koduyla girer','Siparişi masada yazar'],99,460,820,4.6),
-  ('cta',3.6)],
+  ('b1','KASA PROGRAMI','Kasa programınız<br><em>bunları yapıyor mu?</em>',['Restoran, kafe ve büfe için','Kasa bilgisayarında çalışır'],5.5,0,1280,2),
+  ('b2','SİPARİŞ','Sipariş kasadan<br><em>böyle girilir.</em>',['Porsiyon ve seçenek seç','Yarım, bir, bir buçuk; acılı, acısız'],16,0,960,2),
+  ('b3','MASALAR','Masalar:<br><em>liste ya da kroki.</em>',['Boş, dolu, hesap yazıldı','Uzun süredir açık masa ayrı renkte'],39,40,1200,2),
+  ('b4','MUTFAK','Mutfak ve<br><em>paket servis.</em>',['Sıcaklar mutfağa, içecekler bara','Mutfak ekranı tarayıcıda açılır'],53,60,1200,2),
+  ('b5','GARSON','Garson uygulaması<br><em>cebinde.</em>',['Kendi PIN koduyla girer','Siparişi masada yazar'],99,460,820,2),
+  ('cta',)],
  'cep': [
-  ('c1','GARSON','Sipariş masada<br><em>telefondan girilir.</em>',['Kendi PIN koduyla girer','Siparişi masada yazar'],98,460,820,5.0),
-  ('c2','GARSON','Yemek hazır,<br><em>telefon titrer.</em>',['Yemek hazır olunca telefon titrer','İnternet kesilse de sipariş alır'],108,460,820,4.8),
-  ('c3','PATRON','Dükkânda değilsin?<br><em>Kasayı yine gör.</em>',['Günün cirosu, açık adisyonlar','İptal ve ikramda bildirim'],118,480,800,5.0),
-  ('c4','PATRON','Birden fazla şube,<br><em>tek telefonda.</em>',['Fiyatı uzaktan değiştirin','Birden fazla şubeyi görün'],125,480,800,4.8),
-  ('cta',3.6)],
+  ('c1','GARSON','Sipariş masada<br><em>telefondan girilir.</em>',['Kendi PIN koduyla girer','Siparişi masada yazar'],98,460,820,2),
+  ('c2','GARSON','Yemek hazır,<br><em>telefon titrer.</em>',['Yemek hazır olunca telefon titrer','İnternet kesilse de sipariş alır'],108,460,820,2),
+  ('c3','PATRON','Dükkânda değilsin?<br><em>Kasayı yine gör.</em>',['Günün cirosu, açık adisyonlar','İptal ve ikramda bildirim'],118,480,800,2),
+  ('c4','PATRON','Birden fazla şube,<br><em>tek telefonda.</em>',['Fiyatı uzaktan değiştirin','Birden fazla şubeyi görün'],125,480,800,2),
+  ('cta',)],
  'hesap': [
-  ('h1','ÖDEME','Hesabı bölmek<br><em>kasada sorun olmasın.</em>',['Kişi başı bölme','Nakit, kredi kartı, yemek kartı'],68,0,1240,5.2),
-  ('h2','ÖDEME','Ürün seçerek<br><em>kendi fişi.</em>',['Ürün seçerek kendi fişi','Dolar, euro, sterlin ile ödeme'],74,0,1240,4.4),
-  ('h3','GÜN SONU','Gün sonu ve<br><em>raporlar.</em>',['Saatlik satış, ürün satışı','Garson satışı, iptal · ikram · indirim'],86,20,1240,5.6),
-  ('cta',3.6)],
+  ('h1','ÖDEME','Hesabı bölmek<br><em>kasada sorun olmasın.</em>',['Kişi başı bölme','Nakit, kredi kartı, yemek kartı'],68,0,1240,2),
+  ('h2','ÖDEME','Ürün seçerek<br><em>kendi fişi.</em>',['Ürün seçerek kendi fişi','Dolar, euro, sterlin ile ödeme'],74,0,1240,2),
+  ('h3','GÜN SONU','Gün sonu ve<br><em>raporlar.</em>',['Saatlik satış, ürün satışı','Garson satışı, iptal · ikram · indirim'],86,20,1240,3),
+  ('cta',)],
 }
 def run(c): subprocess.run(c, check=True)
 async def shots(pg, name, html):
     await pg.set_content(f'<html><body>{html}</body></html>'); await pg.wait_for_timeout(400)
     await pg.screenshot(path=f'{W}/{name}.png')
+GR = lambda n: 0.09 + 0.51 * n          # müzik ritim ızgarası (beat n); 4 beat = 1 bar
+END_S, END_E = GR(284), 149.30           # müziğin doğal finali: beat 284'ten dosya sonuna (2 bar + sönüm)
 def make(name, beats):
-    segs = []; durs = []
+    fd = 0.3; segs = []; durs = []; cum = 0; E = END_E - END_S
     for i, b in enumerate(beats):
         out = f'{W}/{name}_{i}.mp4'
         if b[0] == 'cta':
-            run(['ffmpeg','-y','-v','error','-loop','1','-i',f'{W}/{name}_{i}.png','-t',str(b[1]),'-r','30','-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-crf','17',out]); d = b[1]
+            d = E
+            run(['ffmpeg','-y','-v','error','-loop','1','-i',f'{W}/{name}_{i}.png','-t',f'{d:.3f}','-r','30','-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-crf','17',out])
         else:
-            _, pill, h1, bl, t0, cx, cw, d = b
+            _, pill, h1, bl, t0, cx, cw, bars = b
+            L = GR(4*(cum+bars)) - (GR(4*cum) if cum else 0); cum += bars; d = L + fd   # kesimler bar sınırında
             vh = round(VW * 720 / cw / 2) * 2
             fc = f'[1:v]crop={cw}:720:{cx}:0,scale={VW}:{vh}:flags=lanczos[v];[0:v][v]overlay=40:{VY}'
-            run(['ffmpeg','-y','-v','error','-loop','1','-i',f'{W}/{name}_{i}.png','-ss',str(t0),'-t',str(d),'-i',SRC,'-filter_complex',fc,'-an','-r','30','-t',str(d),'-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-crf','17',out])
+            run(['ffmpeg','-y','-v','error','-loop','1','-i',f'{W}/{name}_{i}.png','-ss',str(t0),'-t',f'{d:.3f}','-i',SRC,'-filter_complex',fc,'-an','-r','30','-t',f'{d:.3f}','-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-crf','17',out])
         segs.append(out); durs.append(d)
-    fd = 0.3; ins = [];
-    for s in segs: ins += ['-i', s]
+    ins = []
+    for s_ in segs: ins += ['-i', s_]
     fc = ''; cur = '[0:v]'; off = 0
     for i in range(1, len(segs)):
         off += durs[i-1] - fd
         nxt = f'[x{i}]'
-        fc += f'{cur}[{i}:v]xfade=transition=fade:duration={fd}:offset={off:.2f}{nxt};'; cur = nxt
-    total = sum(durs) - fd * (len(segs)-1)
+        fc += f'{cur}[{i}:v]xfade=transition=fade:duration={fd}:offset={off:.3f}{nxt};'; cur = nxt
+    T = GR(4*cum); total = T + E
+    n = len(segs)
+    af = (f'[{n}:a]atrim=0:{T:.3f},asetpts=PTS-STARTPTS,afade=t=out:st={T-0.05:.3f}:d=0.05[m];'
+          f'[{n}:a]atrim={END_S:.3f}:{END_E:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st={E-0.3:.3f}:d=0.3[e];[m][e]concat=n=2:v=0:a=1[a]')
     mp4 = f'{OUT}/reel_pos_{name}_muzikli.mp4'
-    run(['ffmpeg','-y','-v','error',*ins,'-i',MUSIC,'-filter_complex',fc.rstrip(';')+f';[{len(segs)}:a]atrim=0:{total:.2f},afade=t=out:st={total-1:.2f}:d=1,asetpts=PTS-STARTPTS[a]','-map',cur,'-map','[a]','-t',f'{total:.2f}','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',mp4])
+    run(['ffmpeg','-y','-v','error',*ins,'-i',MUSIC,'-filter_complex',fc.rstrip(';')+';'+af,'-map',cur,'-map','[a]','-t',f'{total:.3f}','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',mp4])
     run(['ffmpeg','-y','-v','error','-ss','2.2','-i',mp4,'-frames:v','1','-q:v','2',f'{OUT}/reel_pos_{name}_cover.jpg'])
     print(name, round(total,1), 's')
 async def main(which):
