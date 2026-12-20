@@ -21,11 +21,11 @@ h1{position:absolute;left:40px;right:40px;top:330px;font-weight:700;font-size:84
 .cta .t{font-weight:600;font-size:52px;line-height:1.2}.bar{position:absolute;left:0;right:0;top:1500px;height:130px;background:#FF5A2D;display:flex;align-items:center;justify-content:space-between;padding:0 60px;font-weight:700;font-size:42px}
 '''
 VY = 690; VW = 1000  # video bloğu: x=40, y=VY, genişlik 1000
-def bg_html(pill, h1, bullets, vh):
+def bg_html(pill, h1, bullets, vh, vw=VW):
     li = ''.join(f'<div class=li><div>{b}</div></div>' for b in bullets)
     by = VY + vh + 60
     return (f'<style>{CSS}</style><div class=glow></div><div class=hd><div class=logo>ada<b>\'kolay</b></div><div class=pill>{pill}</div></div>'
-            f'<h1>{h1}</h1><div class=card style="top:{VY-4}px;width:{VW+8}px;height:{vh+8}px;left:36px"></div><div class=bl style="top:{by}px">{li}</div>')
+            f'<h1>{h1}</h1><div class=card style="top:{VY-4}px;width:{vw+8}px;height:{vh+8}px;left:{(1080-vw)//2-4}px"></div><div class=bl style="top:{by}px">{li}</div>')
 def cta_html():
     return (f'<style>{CSS}</style><div class=glow></div><div class=hd><div class=logo>ada<b>\'kolay</b></div><div class=pill>ÜCRETSİZ DENEME</div></div>'
             '<div class=cta><div class=big>14 gün<br><em>ücretsiz</em><br>deneyin.</div><div class=t>Kart bilgisi istemiyoruz.<br>pos.adakolay.com adresine girin<br>ya da bizi arayın.</div></div>'
@@ -38,12 +38,12 @@ REELS = {
  'reklam': [  # EN İYİ: kasa programı + sipariş + patron cebinizde; anlatımlı + müzikli finalle biter
   ('a1','KASA PROGRAMI','Restoran, kafe<br>ve büfe için<br><em>kasa programı.</em>',['Kasa bilgisayarında çalışır'],0.0,5.95,0,1280),
   ('a2','SİPARİŞ','Sipariş kasadan<br><em>böyle girilir.</em>',['Solda masanın adisyonu','Ortada menü grupları, sağda ürünler'],12.8,20.2,0,960),
-  ('a5','PATRON','Patron uygulamasıyla<br><em>kasa cebinizde.</em>',['Dükkânda olmadığınız saatlerde de görürsünüz','Günün cirosu ve açık adisyonlar cebinizde'],112.6,121.3,480,800),
+  ('a5','PATRON','Günün cirosu ve<br><em>açık adisyonlar.</em>',['Hepsi cebinizde','İptal ve ikramda bildirim gelir'],118.4,123.45,40,720),
   ('cta',)],
  'cep': [
   ('c1','GARSON','Garson uygulaması<br><em>telefonda, tablette.</em>',['Kendi şifresiyle girer, siparişi masada yazar','Kasaya gidip gelmez'],96.4,105.9,460,820),
   ('c2','GARSON','Yemek çıkınca<br><em>telefon titrer.</em>',['Mutfak yemeği çıkarınca telefon titrer','İnternet kesilse bile sipariş almaya devam eder'],106.0,111.3,460,820),
-  ('c4','PATRON','Birden fazla şube,<br><em>fiyatı uzaktan değiştir.</em>',['İptal ve ikramda bildirim gelir','Şubeleri yan yana görürsünüz'],121.4,128.5,480,800),
+  ('c4','PATRON','Birden fazla şube,<br><em>yan yana.</em>',['Günün cirosu, açık adisyonlar cebinizde','İptal ve ikramda bildirim gelir'],118.4,128.5,40,720),
   ('cta',)],
  'hesap': [
   ('h1','ÖDEME','Hesap almak<br><em>da kolay.</em>',['Tutarı yazıp ödeme türüne basarsınız','Hesabı kişi sayısına ya da ürüne göre bölersiniz'],66.0,75.9,0,1240),
@@ -69,8 +69,8 @@ def make(name, beats):
             run(['ffmpeg','-y','-v','error','-loop','1','-i',f'{W}/{name}_{i}.png','-t',f'{d:.3f}','-r','30','-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-crf','17',out])
         else:
             _, pill, h1, bl, t0, t1, cx, cw = b; d = t1 - t0
-            vh = round(VW * 720 / cw / 2) * 2
-            fc = f'[1:v]crop={cw}:720:{cx}:0,scale={VW}:{vh}:flags=lanczos[v];[0:v][v]overlay=40:{VY}'
+            vw = 760 if cw <= 720 else VW; vh = round(vw * 720 / cw / 2) * 2
+            fc = f'[1:v]crop={cw}:720:{cx}:0,scale={vw}:{vh}:flags=lanczos[v];[0:v][v]overlay={(1080-vw)//2}:{VY}'
             run(['ffmpeg','-y','-v','error','-loop','1','-i',f'{W}/{name}_{i}.png','-ss',f'{t0}','-t',f'{d:.3f}','-i',SRC,'-filter_complex',fc,'-an','-r','30','-t',f'{d:.3f}','-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-crf','17',out])
         aud = f'{W}/{name}_{i}.wav'
         fade = f',afade=t=in:d=0.04' + (f',afade=t=out:st={d-0.35:.3f}:d=0.35' if i == len(beats)-1 else '')
@@ -100,8 +100,8 @@ async def main(which):
                 if bt[0] == 'cta': await shots(pg, f'{name}_{i}', cta_html())
                 elif bt[0] == 'cta0': await shots(pg, f'{name}_{i}', cta0_html())
                 else:
-                    cw = bt[7]; vh = round(VW*720/cw/2)*2
-                    await shots(pg, f'{name}_{i}', bg_html(bt[1], bt[2], bt[3], vh))
+                    cw = bt[7]; vw = 760 if cw <= 720 else VW; vh = round(vw*720/cw/2)*2
+                    await shots(pg, f'{name}_{i}', bg_html(bt[1], bt[2], bt[3], vh, vw))
         await b.close()
     for name, beats in REELS.items():
         if which and name not in which: continue
