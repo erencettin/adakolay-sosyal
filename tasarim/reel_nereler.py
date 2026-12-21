@@ -41,12 +41,13 @@ def tiles():
             '<div style="position:absolute;left:60px;right:60px;top:330px"><div style="font-weight:700;font-size:100px;line-height:1.04;letter-spacing:-.04em">Hangi<br>adadasın?</div>'
             '<div style="font-size:40px;line-height:1.35;font-weight:500;color:#5a504a;margin-top:26px">Adayı seç, gezilecek yerleri ve rotaları gösterelim.</div></div>'
             f'<div style="position:absolute;left:50px;top:800px;display:grid;grid-template-columns:490px 490px;gap:30px 30px">{t}</div></body>')
-def panel():
-    return (f'<style>{CSS}</style><body style="background:#0E3B47;color:#fff"><div style="position:absolute;width:900px;height:900px;border-radius:50%;left:-460px;top:-420px;background:#0F6B78"></div>'
-            '<div class=hd style="top:190px"><div class=logo>ada<b>\'kolay</b></div><div class=pill>ADA SAYFASI</div></div>'
-            '<div style="position:absolute;left:60px;right:60px;top:330px"><div style="font-weight:700;font-size:96px;line-height:1.04;letter-spacing:-.04em">Öne çıkanlar,<br><span style="color:#FF5A2D">mutlaka görülmeli.</span></div>'
-            '<div style="font-size:40px;line-height:1.35;font-weight:500;color:#CFE3E6;margin-top:26px">Büyükada: 21 yer, 3 rota. Adayı tanı: 27 sayfa.</div></div>'
-            f'<div style="position:absolute;left:0;right:0;top:740px;display:flex;justify-content:center"><img src="{uri(IMG+"detay_panel.png")}" style="width:960px;border-radius:44px;box-shadow:0 30px 70px rgba(0,0,0,.45);display:block"></div></body>')
+def panel(img='detay_panel', pill='ADA SAYFASI', l1='Öne çıkanlar,', l2='mutlaka görülmeli.', sub='Büyükada: 21 yer, 3 rota. Adayı tanı: 27 sayfa.', bg='#0E3B47', blob='#0F6B78', fg='#fff', sc='#CFE3E6'):
+    lg = 'color:#171412;text-shadow:none' if fg != '#fff' else ''
+    return (f'<style>{CSS}</style><body style="background:{bg};color:{fg}"><div style="position:absolute;width:900px;height:900px;border-radius:50%;left:-460px;top:-420px;background:{blob}"></div>'
+            f'<div class=hd><div class=logo style="{lg}">ada<b>\'kolay</b></div><div class=pill>{pill}</div></div>'
+            f'<div style="position:absolute;left:60px;right:60px;top:330px"><div style="font-weight:700;font-size:96px;line-height:1.04;letter-spacing:-.04em">{l1}<br><span style="color:#FF5A2D">{l2}</span></div>'
+            f'<div style="font-size:40px;line-height:1.35;font-weight:500;color:{sc};margin-top:26px">{sub}</div></div>'
+            f'<div style="position:absolute;left:0;right:0;top:760px;display:flex;justify-content:center"><img src="{uri(IMG+img+".png")}" style="width:960px;border-radius:44px;box-shadow:0 30px 70px rgba(0,0,0,.35);display:block"></div></body>')
 def cta():
     g, a = uri(H + '/rozetler/google-play.png'), uri(H + '/rozetler/app-store.svg')
     return (f'<style>{CSS}</style><body style="background:#171412;color:#fff"><div class=ph><img src="{uri(IMG+"foto_buyukada.png")}"></div>'
@@ -57,24 +58,13 @@ def cta():
             '<div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:14px">'
             + ''.join(f'<span style="background:#262220;border:1.5px solid #3a3430;border-radius:99px;padding:14px 28px;font-weight:600;font-size:30px">{x}</span>' for x in ['Kınalıada', 'Burgazada', 'Heybeliada', 'Büyükada']) + '</div></div></body>')
 ORG = '<span style="color:#FF5A2D">%s</span>'
-def islands():
-    u = ''
-    for h, t in [('hey', 'Adayı tanı · 12 sayfa'), ('bur', 'Adayı tanı · 11 sayfa'), ('kin', 'Adayı tanı · 11 sayfa')]:
-        u += (f'<div style="position:relative;width:960px"><img src="{uri(IMG+"hero_"+h+".png")}" style="width:960px;border-radius:36px;display:block;box-shadow:0 18px 40px rgba(23,20,18,.22)">'
-              f'<span style="position:absolute;right:22px;bottom:20px;background:#fff;color:#171412;font-weight:600;font-size:28px;padding:12px 26px;border-radius:99px">{t}</span></div>')
-    return (f'<style>{CSS}</style><body style="background:#F8F5F2;color:#171412"><div style="position:absolute;width:900px;height:900px;border-radius:50%;right:-420px;top:-440px;background:#FBD5C5"></div>'
-            '<div class=hd style="top:190px"><div class=logo style="text-shadow:none;color:#171412">ada<b>\'kolay</b></div><div class=pill style="background:#171412">HER ADANIN REHBERİ</div></div>'
-            '<div style="position:absolute;left:60px;right:60px;top:330px"><div style="font-weight:700;font-size:96px;line-height:1.04;letter-spacing:-.04em">Dört ada,<br><span style="color:#FF5A2D">dört rehber.</span></div></div>'
-            f'<div style="position:absolute;left:60px;top:700px;display:flex;flex-direction:column;gap:34px">{u}</div></body>')
 S = [
  (3.4, photo_scene('foto_buyukada', '', '#171412', '#fff', '#d8d0c9', ('GEZİ REHBERİ', 'YENİ'), 'Adada nereyi<br>' + ORG % 'gezmeli?', 'Uygulamada artık bir gezi rehberi var.', banner_extra())),
  (4.0, tiles()),
- (3.8, panel()),
- (4.0, photo_scene('foto_iskele', 'Görsel: Wikimedia Commons, CC BY-SA 3.0, Darwinek', '#F3E5D8', '#171412', '#5a504a', ('TARİHİ YAPI', 'TARİHİ YERLER'), 'Büyükada<br>' + ORG % 'İskelesi.', 'Adaya vapurla gelenler önce burada karşılanır.',
-        '<span class=chip style="background:#171412;color:#fff">Tarihi yapı</span><span class=chip style="background:#fff;color:#171412;box-shadow:0 8px 0 rgba(23,20,18,.08)">Haritada göster</span>')),
- (3.8, photo_scene('foto_saray', 'Görsel: Wikimedia Commons, CC BY-SA 4.0, Metuboy', '#171412', '#fff', '#d8d0c9', ('TARİHİ YAPI', 'TARİHİ YERLER'), 'Splendid<br>' + ORG % 'Palace Oteli.', 'Adanın görkemli yazlık otel dönemini temsil eder.',
-        '<span class=chip style="background:#FF5A2D;color:#fff">Tarihi yapı</span><span class=chip style="background:#262220;border:1.5px solid #3a3430">Haritada göster</span>')),
- (4.0, islands()),
+ (3.4, panel('detay_panel', 'BÜYÜKADA', 'Büyükada:', '21 yer, 3 rota.', 'Adayı tanı: 27 sayfa tarihçe ve tarihi yapılar.')),
+ (3.4, panel('panel_hey', 'HEYBELİADA', 'Heybeliada:', '7 yer, 1 rota.', 'Adayı tanı: 12 sayfa tarihçe ve tarihi yapılar.', '#F8F5F2', '#FBD5C5', '#171412', '#5a504a')),
+ (3.4, panel('panel_bur', 'BURGAZADA', 'Burgazada:', '4 yer, 1 rota.', 'Adayı tanı: 11 sayfa tarihçe ve tarihi yapılar.', '#171412', '#2a2420')),
+ (3.4, panel('panel_kin', 'KINALIADA', 'Kınalıada:', '5 yer, 1 rota.', 'Adayı tanı: 11 sayfa tarihçe ve tarihi yapılar.', '#F3E5D8', '#FBD5C5', '#171412', '#5a504a')),
  (3.4, cta()),
 ]
 def run(c): subprocess.run(c, check=True)
