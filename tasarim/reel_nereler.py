@@ -35,19 +35,17 @@ def banner_extra():
     w, h = Image.open(IMG + 'home.png').size
     return f'<img src="{uri(IMG+"home.png")}" style="width:960px;border-radius:36px;box-shadow:0 22px 50px rgba(0,0,0,.4);display:block">'
 def tiles():
-    t = ''.join(f'<div class=tile><img src="{uri(IMG+f"kart{i}.png")}"></div>' for i in range(1, 5))
     return (f'<style>{CSS}</style><body style="background:#F8F5F2;color:#171412"><div style="position:absolute;width:900px;height:900px;border-radius:50%;right:-420px;top:-440px;background:#FBD5C5"></div>'
-            '<div class=hd style="top:190px"><div class=logo style="text-shadow:none;color:#171412">ada<b>\'kolay</b></div><div class=pill style="background:#171412">ADANI SEÇ</div></div>'
-            '<div style="position:absolute;left:60px;right:60px;top:330px"><div style="font-weight:700;font-size:100px;line-height:1.04;letter-spacing:-.04em">Hangi<br>adadasın?</div>'
-            '<div style="font-size:40px;line-height:1.35;font-weight:500;color:#5a504a;margin-top:26px">Adayı seç, gezilecek yerleri ve rotaları gösterelim.</div></div>'
-            f'<div style="position:absolute;left:50px;top:800px;display:grid;grid-template-columns:490px 490px;gap:30px 30px">{t}</div></body>')
+            '<div class=hd style="top:170px"><div class=logo style="text-shadow:none;color:#171412">ada<b>\'kolay</b></div><div class=pill style="background:#171412">ADANI SEÇ</div></div>'
+            '<div style="position:absolute;left:60px;right:60px;top:300px;font-weight:700;font-size:96px;line-height:1.04;letter-spacing:-.04em">Hangi <span style="color:#FF5A2D">adadasın?</span></div>'
+            f'<div style="position:absolute;left:0;right:0;top:450px;display:flex;justify-content:center"><img src="{uri(IMG+"ada_liste.png")}" style="width:740px;border-radius:36px;box-shadow:0 22px 50px rgba(23,20,18,.2);display:block"></div></body>')
 def panel(img='detay_panel', pill='ADA SAYFASI', l1='Öne çıkanlar,', l2='mutlaka görülmeli.', sub='Büyükada: 21 yer, 3 rota. Adayı tanı: 27 sayfa.', bg='#0E3B47', blob='#0F6B78', fg='#fff', sc='#CFE3E6'):
     lg = 'color:#171412;text-shadow:none' if fg != '#fff' else ''
     return (f'<style>{CSS}</style><body style="background:{bg};color:{fg}"><div style="position:absolute;width:900px;height:900px;border-radius:50%;left:-460px;top:-420px;background:{blob}"></div>'
             f'<div class=hd><div class=logo style="{lg}">ada<b>\'kolay</b></div><div class=pill>{pill}</div></div>'
             f'<div style="position:absolute;left:60px;right:60px;top:330px"><div style="font-weight:700;font-size:96px;line-height:1.04;letter-spacing:-.04em">{l1}<br><span style="color:#FF5A2D">{l2}</span></div>'
             f'<div style="font-size:40px;line-height:1.35;font-weight:500;color:{sc};margin-top:26px">{sub}</div></div>'
-            f'<div style="position:absolute;left:0;right:0;top:760px;display:flex;justify-content:center"><img src="{uri(IMG+img+".png")}" style="width:960px;border-radius:44px;box-shadow:0 30px 70px rgba(0,0,0,.35);display:block"></div></body>')
+            f'<div style="position:absolute;left:0;right:0;top:790px;display:flex;justify-content:center"><img src="{uri(IMG+img+".png")}" style="width:930px;border-radius:44px;box-shadow:0 30px 70px rgba(0,0,0,.35);display:block"></div></body>')
 def cta():
     g, a = uri(H + '/rozetler/google-play.png'), uri(H + '/rozetler/app-store.svg')
     return (f'<style>{CSS}</style><body style="background:#171412;color:#fff"><div class=ph><img src="{uri(IMG+"foto_buyukada.png")}"></div>'
