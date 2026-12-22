@@ -45,7 +45,7 @@ def panel(img='detay_panel', pill='ADA SAYFASI', l1='Öne çıkanlar,', l2='mutl
             f'<div class=hd><div class=logo style="{lg}">ada<b>\'kolay</b></div><div class=pill>{pill}</div></div>'
             f'<div style="position:absolute;left:60px;right:60px;top:330px"><div style="font-weight:700;font-size:96px;line-height:1.04;letter-spacing:-.04em">{l1}<br><span style="color:#FF5A2D">{l2}</span></div>'
             f'<div style="font-size:40px;line-height:1.35;font-weight:500;color:{sc};margin-top:26px">{sub}</div></div>'
-            f'<div style="position:absolute;left:0;right:0;top:790px;display:flex;justify-content:center"><img src="{uri(IMG+img+".png")}" style="width:930px;border-radius:44px;box-shadow:0 30px 70px rgba(0,0,0,.35);display:block"></div></body>')
+            f'<div style="position:absolute;left:0;right:0;top:790px;display:flex;justify-content:center"><img src="{uri(IMG+img+".png")}" style="width:930px;filter:drop-shadow(0 26px 40px rgba(0,0,0,.35));display:block"></div></body>')
 def cta():
     g, a = uri(H + '/rozetler/google-play.png'), uri(H + '/rozetler/app-store.svg')
     return (f'<style>{CSS}</style><body style="background:#171412;color:#fff"><div class=ph><img src="{uri(IMG+"foto_buyukada.png")}"></div>'
